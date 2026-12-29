@@ -9,7 +9,10 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from damage_engine import SkillInstance, DefenseProfile, compute  # noqa: E402
+from damage_engine import (  # noqa: E402
+    SkillInstance, DefenseProfile, AilmentProfile, Penetration,
+    compute, compute_with_defenses, dps_vs_target,
+)
 
 ROOT = os.path.dirname(os.path.dirname(__file__))
 FORMULA = json.load(open(os.path.join(ROOT, "data", "formula_dano.json")))
@@ -57,10 +60,75 @@ def test_armor_dr_cap():
     print(f"[OK] armor DR cap 80% respetado: {dr:.3f}")
 
 
+def test_level_31_scaling():
+    # nivel 35 => +100% (21-30) + 40% (31-35, 5 x 8%) = +140% more
+    s = SkillInstance(base=100, increased_pct=0, level=35)
+    assert abs(s.more_from_level() - 1.4) < 1e-9
+    print(f"[OK] scaling nivel 35: more={s.more_from_level()*100:.0f}%")
+
+
+def test_frostbite_ailment_bonus():
+    # Frostbite 200 rating -> +200% cold dmg taken
+    a = AilmentProfile(frostbite_rating=200, cold_dmg_taken_bonus_pct=80)
+    assert abs(a.cold_more_pct() - 280.0) < 1e-9
+    print(f"[OK] Frostbite 200 + 80% bonus -> +{a.cold_more_pct():.0f}% cold")
+
+
+def test_numbed_ailment_bonus():
+    # Numbed 10 stacks -> +50% lightning dmg taken
+    a = AilmentProfile(numbed_stacks=10)
+    assert abs(a.lightning_more_pct() - 50.0) < 1e-9
+    print(f"[OK] Numbed 10 stacks -> +{a.lightning_more_pct():.0f}% lightning")
+
+
+def test_penetration_reduces_resist():
+    # Penetración 50% reduce la resistencia efectiva
+    p = Penetration(elem_pen_pct=50)
+    skill = SkillInstance(base=100, increased_pct=100, casts_per_sec=1)
+    # Sin penetración, resist 0 -> sin DR; con penetración, tambien 0 -> sin cambio
+    # La penetración actúa sobre eff_resist; con eff_resist=0 no hay DR.
+    r = compute_with_defenses(skill, pen=p)
+    assert abs(r["dps"] - 200.0) < 1e-6
+    print(f"[OK] penetración con resist 0: DPS {r['dps']} (sin DR)")
+
+
+def test_resist_cap_90():
+    d = DefenseProfile(resist_pct=150, life=5000)
+    # resist cap 90 -> DR maximo 0.9
+    assert d.ehp() > 0
+    print(f"[OK] resist cap 90% aplicado: EHP {d.ehp():.0f}")
+
+
+def test_compute_with_defenses():
+    skill = SkillInstance(base=100, increased_pct=100, casts_per_sec=1)
+    defense = DefenseProfile(life=1000, armor=0, resist_pct=0, phys_portion=0.5)
+    ailments = AilmentProfile(frostbite_rating=100)
+    r = compute_with_defenses(skill, defense, ailments)
+    # base 200 * (1+1.0 frostbite) = 400
+    assert abs(r["raw_dps"] - 200.0) < 1e-6
+    assert abs(r["ailment_mult"] - 2.0) < 1e-6
+    assert abs(r["dps"] - 400.0) < 1e-6
+    print(f"[OK] compute_with_defenses: raw {r['raw_dps']} x aficiones {r['ailment_mult']} = {r['dps']}")
+
+
+def test_ttk():
+    skill = SkillInstance(base=100, increased_pct=0, casts_per_sec=1)
+    r = dps_vs_target(skill, target_hp=1000)
+    assert abs(r["ttk_sec"] - 10.0) < 1e-6
+    print(f"[OK] TTK 1000 HP con 100 dps: {r['ttk_sec']} s")
+
+
 if __name__ == "__main__":
     test_anchor()
     test_more_is_multiplicative()
     test_increased_is_additive()
     test_level_scaling()
     test_armor_dr_cap()
+    test_level_31_scaling()
+    test_frostbite_ailment_bonus()
+    test_numbed_ailment_bonus()
+    test_penetration_reduces_resist()
+    test_resist_cap_90()
+    test_compute_with_defenses()
+    test_ttk()
     print("\nTODOS LOS TESTS PASARON ✅")

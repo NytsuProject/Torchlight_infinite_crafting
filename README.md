@@ -51,12 +51,15 @@ Torchlight_infinite_crafting/
 │   ├── legendarios_ss14.json      # 5 legendarios nuevos SS14 (stats + drop)
 │   ├── followers.json             # Sistema de Followers (4 especies, origin/ultimate)
 │   ├── skills_ss14.json           # Skills activos nuevos SS14 con descripciones
-│   └── builds.json                # 6 builds de ejemplo (dos con marca de nerf dic-2026)
+│   ├── builds.json                # 6 builds de ejemplo (dos con marca de nerf dic-2026)
+│   ├── builds_replica.json        # ✅ NUEVA: builds REPLICA COMPLETA (talentes/nodos, soportes lvl, gear crafteo+affixes+corrosion, pactspirits, followers, memories, insignias, prisms, curses)
+│   └── replicas/                  # ✅ Guías markdown detalladas para replicar cada build en el juego
 ├── lab/                           # ⚙️ Motor de cálculo y simulación (Python, runnable)
-│   ├── damage_engine.py           # Implementación verificada de la fórmula de daño
-│   ├── simulador.py               # CLI: DPS de un build + simulación Monte Carlo
+│   ├── damage_engine.py           # Fórmula de daño VERIFICADA + fidelidad: aficiones (Frostbite/Numbed), penetración, defensas, DR, DoT
+│   ├── simulador.py               # CLI: DPS + Monte Carlo (aficiones/pen) + sensibilidad + TTK
+│   ├── render_replica.py          # ✅ Genera guías markdown de replica completa desde builds_replica.json
 │   ├── builds_ejemplo.json        # Builds de ejemplo anclados a fuentes
-│   └── tests.py                   # Tests que validan el motor contra el ejemplo oficial
+│   └── tests.py                   # Tests que validan el motor contra el ejemplo oficial + nueva fidelidad
 ├── web/                           # 🌐 Sitio web estático (GitHub Pages listo)
 │   ├── index.html
 │   ├── README.md
@@ -73,14 +76,29 @@ Torchlight_infinite_crafting/
 
 ## 🚀 Cómo usar el laboratorio
 
-1. **Alimenta la fuente de verdad**: el laboratorio (ver `docs/prompt_laboratorio.md`) investiga y vuelca
+1. **Alimenta la fuente de verdad**: el laboratorio (ver `docs/prompt_laboratorio.md`) investiga y vuelva
    datos verificados a `data/*.json`.
 2. **Genera builds**: `python lab/simulador.py --build lab/builds_ejemplo.json` produce DPS + simulación.
 3. **Verifica el motor**: `python lab/tests.py` (debe pasar contra el ejemplo canónico de daño).
-4. **Sincroniza la web**: `python scripts/sync_data.py` regenera `web/assets/js/data.js`.
-5. **Despliega**: sube el repo a GitHub y activa **Settings → Pages → branch `main` / `(root)`**.
+4. **Replica completa**: `python lab/render_replica.py` genera guías markdown con **absolutamente toda la
+   información para replicar un build en el juego** (talentes + nodos, skills + soportes con nivel, gear con
+   crafteo/affixes/corrosion, pactspirits/mascotas, followers, memories, insignias, prisms, curses) en
+   `data/replicas/`. Los datos lisos viven en `data/builds_replica.json`.
+5. **Sincroniza la web**: `python scripts/sync_data.py` regenera `web/assets/js/data.js`.
+6. **Despliega**: sube el repo a GitHub y activa **Settings → Pages → branch `main` / `(root)`**.
    La carpeta `web/` es el sitio. Tabs: Inicio · Héroes · Builds · Calculadora · Sistemas · Parches ·
    **Novedades SS14** (legendarios, followers, skills, tier list) · Simulador · Fuentes.
+
+### 📐 Fidelidad del motor (lab/damage_engine.py)
+
+El motor reproduce la fórmula canónica (Increased aditivo · More multiplicativo · Gain post-capas) y añade
+los sistemas que determinan el daño real en SS14:
+
+- **Aficiones**: *Frostbite* (rating → +% cold dmg taken) y *Numbed* (stacks → +% lightning dmg taken).
+- **Penetración**: elemental + erosión (reduce resistencias efectivas).
+- **Defensas**: armadura (DR `A/(A·0.9+30000)`, cap 80%), resistencias (cap 75%/90%), evasión y bloqueo → EHP.
+- **Nivel de skill**: +10% more (21-30) / +8% (31+), crit, cast speed, effectiveness.
+- **Simulador**: Monte Carlo con varianza de crit/rolls/aficiones, sensibilidad por estadística y TTK.
 
 ---
 

@@ -1,0 +1,7 @@
+# Caché Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Articulos generados grandes (el zip se regenera en empaquetar.sh)
+Torchlight_infinite_lab.zip
