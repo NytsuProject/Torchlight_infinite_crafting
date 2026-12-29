@@ -1,0 +1,70 @@
+{
+ "fuente": "TLI-Dummy-Lab refdata",
+ "rarities": [
+  {
+   "id": "normal",
+   "name": "Normal",
+   "refdataTags": [
+    "Normal"
+   ],
+   "qualities": [
+    1
+   ],
+   "skillTier": "I",
+   "skillSlots": 1,
+   "initialSupports": 0
+  },
+  {
+   "id": "magic",
+   "name": "Magic",
+   "refdataTags": [
+    "Magic"
+   ],
+   "qualities": [
+    2
+   ],
+   "skillTier": "I",
+   "skillSlots": 2,
+   "initialSupports": 0
+  },
+  {
+   "id": "rare",
+   "name": "Rare",
+   "refdataTags": [
+    "Rare"
+   ],
+   "qualities": [
+    3
+   ],
+   "skillTier": "II",
+   "skillSlots": 2,
+   "initialSupports": 1
+  },
+  {
+   "id": "legendary",
+   "name": "Legendary",
+   "refdataTags": [
+    "Legendary"
+   ],
+   "qualities": [
+    100
+   ],
+   "skillTier": "III",
+   "skillSlots": 2,
+   "initialSupports": 2
+  },
+  {
+   "id": "ult",
+   "name": "ULT",
+   "refdataTags": [
+    "ULT"
+   ],
+   "qualities": [
+    110
+   ],
+   "skillTier": "III",
+   "skillSlots": 2,
+   "initialSupports": 2
+  }
+ ]
+}
