@@ -66,8 +66,14 @@ Torchlight_infinite_crafting/
 │   └── assets/js/calculator.js    # Fórmula de daño en JS (espejo de lab/)
 └── scripts/
     ├── sync_data.py               # data/*.json → web/assets/js/data.js (fuente única)
+    ├── build_lab_catalog.py       # Compila el catálogo desde fuentes locales
+    ├── verify_assets.py           # Verifica archivos/IDs, sin descargar artwork
     └── empaquetar.sh              # Crea el .zip de entrega
 ```
+
+`npx`/dependencias no son necesarias para la web. La prueba del modelo se ejecuta con
+`node tests/lab_model.test.cjs`; la procedencia y los límites de las imágenes están en
+`docs/RECURSOS_Y_DATOS.md`.
 
 ---
 
@@ -77,10 +83,12 @@ Torchlight_infinite_crafting/
    datos verificados a `data/*.json`.
 2. **Genera builds**: `python lab/simulador.py --build lab/builds_ejemplo.json` produce DPS + simulación.
 3. **Verifica el motor**: `python lab/tests.py` (debe pasar contra el ejemplo canónico de daño).
-4. **Sincroniza la web**: `python scripts/sync_data.py` regenera `web/assets/js/data.js`.
-5. **Despliega**: sube el repo a GitHub y activa **Settings → Pages → branch `main` / `(root)`**.
-   La carpeta `web/` es el sitio. Tabs: Inicio · Héroes · Builds · Calculadora · Sistemas · Parches ·
-   **Novedades SS14** (legendarios, followers, skills, tier list) · Simulador · Fuentes.
+4. **Sincroniza la web**: `python scripts/sync_data.py` regenera `web/assets/js/data.js` y las copias
+   bajo demanda. Si cambian las fuentes del catálogo, ejecuta antes `build_lab_catalog.py`.
+5. **Prueba**: `node tests/lab_model.test.cjs`, `python lab/tests.py` y `python scripts/verify_assets.py`.
+6. **Despliega**: sube el repo a GitHub y activa **Settings → Pages → branch `main` / `(root)`**.
+   La carpeta `web/` es el sitio. Incluye Biblioteca, Laboratorio, Mis builds, Base de datos,
+   Comparador y Archivo theorycrafting (Calculadora, Simulador, Sistemas, Parches, Novedades y Fuentes).
 
 ---
 

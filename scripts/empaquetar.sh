@@ -16,6 +16,9 @@ zip -r "$OUT" . \
   -x '__pycache__/*' \
   -x '*.pyc' \
   -x '.pytest_cache/*' \
+  -x 'scripts/__pycache__/*' \
+  -x 'lab/__pycache__/*' \
+  -x 'tests/__pycache__/*' \
   -x 'Torchlight_infinite_lab.zip' \
   -x 'node_modules/*' \
   -x '.DS_Store'
