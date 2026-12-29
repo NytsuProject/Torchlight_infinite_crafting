@@ -80,8 +80,29 @@
     return `<div class="inspector-section-heading"><div><span class="eyebrow">01 / DOSSIER</span><h2>La propuesta completa</h2><p>Una lectura visual de la build generada por el diseñador local.</p></div><span class="data-chip">${esc(current.metadata && current.metadata.dataStatus || "propuesta")}</span></div>
       <div class="inspector-kpis"><div><span>PUNTOS</span><b>${spent}<small> / ${esc(current.talents.pointsAvailable == null ? "—" : current.talents.pointsAvailable)}</small></b></div><div><span>HABILIDADES</span><b>${current.skills.length}<small> / 5</small></b></div><div><span>EQUIPO</span><b>${gearCount}<small> piezas</small></b></div><div><span>SISTEMAS</span><b>${systemCount}<small> activos</small></b></div></div>
       <div class="inspector-two-col"><section class="inspector-panel"><div class="panel-heading"><span class="eyebrow">PERSONAJE</span><h3>${esc(current.hero && current.hero.name || "Sin héroe")}</h3></div><div class="trait-summary">${asset(A().buildPortrait(current), current.name, "summary-trait-portrait")}<div><b>${esc(current.trait && current.trait.name || "Trait pendiente")}</b><p>${esc(current.trait && current.trait.mechanics || "No hay mecánica documentada.")}</p></div></div><button class="text-button" data-action="inspector-tab" data-tab="traits">Abrir progresión del trait ${icon("arrow")}</button></section>
-      <section class="inspector-panel"><div class="panel-heading"><span class="eyebrow">LECTURA DEL DISEÑADOR</span><h3>Decisiones y límites</h3></div><ul class="assumption-list">${list(current.metadata && current.metadata.assumptions).map(item => `<li>${icon("info")}<span>${esc(item)}</span></li>`).join("") || `<li>${icon("info")}<span>Consulta las fuentes y el estado de cada registro.</span></li>`}</ul><div class="detail-note">${icon("info")} No se muestra un DPS inventado. Abre cada skill para leer sus niveles y efectos publicados.</div></section></div>
+      <section class="inspector-panel"><div class="panel-heading"><span class="eyebrow">LECTURA DEL DISEÑADOR</span><h3>Decisiones y límites</h3></div><ul class="assumption-list">${list(current.metadata && current.metadata.assumptions).map(item => `<li>${icon("info")}<span>${esc(item)}</span></li>`).join("") || `<li>${icon("info")}<span>Consulta las fuentes y el estado de cada registro.</span></li>`}</ul>${summaryBenchmark(current)}</section></div>
       ${validation.warnings.length ? `<div class="warning-copy">${icon("alert")} ${validation.warnings.length} advertencia(s) de datos pendientes; revisa el detalle antes de usar la propuesta en el juego.</div>` : ""}`;
+  }
+
+  function fmtNum(value) {
+    const n = Number(value);
+    if (!isFinite(n) || n === 0) return "—";
+    const abs = Math.abs(n);
+    if (abs >= 1e9) return (n / 1e9).toFixed(2) + "B";
+    if (abs >= 1e6) return (n / 1e6).toFixed(2) + "M";
+    if (abs >= 1e3) return (n / 1e3).toFixed(2) + "K";
+    return String(n);
+  }
+
+  function summaryBenchmark(current) {
+    const bench = current.stats && current.stats.benchmark;
+    const dps = bench && bench.dps;
+    const ehp = bench && bench.ehp;
+    if ((dps == null || dps === 0) && (ehp == null || ehp === 0)) {
+      return `<div class="detail-note">${icon("info")} No hay benchmark de daño calculado para esta build. Abre cada skill para leer sus niveles y efectos publicados.</div>`;
+    }
+    const fuente = bench && bench.fuente ? `<p class="bench-fuente">${icon("info")} ${esc(bench.fuente)}</p>` : "";
+    return `<div class="bench-panel"><div class="panel-heading"><span class="eyebrow">DAMAGE TEÓRICO</span><h3>Benchmark calculado</h3></div><div class="bench-kpis"><div><span>DPS</span><b>${fmtNum(dps)}<small> dps</small></b></div><div><span>EHP</span><b>${fmtNum(ehp)}<small> hp</small></b></div></div>${fuente}</div>`;
   }
 
   function skillsView(current) {
