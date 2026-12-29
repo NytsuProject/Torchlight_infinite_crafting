@@ -1,0 +1,56 @@
+{
+  "visto_en": "2026-12-29",
+  "nota": "Builds de EJEMPLO anclados a fuentes de tier list de SS14. Los numeros de estimacion son PENDIENTES hasta correr verificacion_matematica + simulacion_teorica con datos reales de affixes. No usar como guia final sin validar contra patch notes vigentes.",
+  "builds": [
+    {
+      "id": "youga3_hounds_fangs",
+      "hero": "Youga",
+      "trait": "The Ultimate One",
+      "tier": "S",
+      "tier_tipo": "community_snapshot",
+      "stage": ["league_start", "endgame"],
+      "key_skill": "Hound's Fangs (Spell Tangle + Clockwork Core)",
+      "fuentes": ["tlifaq", "vhpg"],
+      "notas": "Youga 3 es nuevo en SS14; validar tras parche de balance. Crits reducen cooldowns del Core.",
+      "componentes": {
+        "active_skills": ["Hound's Fangs"],
+        "support_skills": ["PENDIENTE"],
+        "pactspirits": ["Witch of the Night (Combat, +Spell Damage)"],
+        "divinity_slates": ["PENDIENTE"],
+        "legendary_gear": ["On the Sublime (wand, SS14)"],
+        "followers": ["PENDIENTE (Tartarus Skill)"],
+        "scaling": {"primary": "spell", "tags": ["Spell", "Projectile"]}
+      },
+      "skill": {
+        "base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": 1.0, "skill_type": "spell",
+        "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 21
+      },
+      "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
+    },
+    {
+      "id": "erika1_wind_stalker",
+      "hero": "Erika",
+      "trait": "Wind Stalker",
+      "tier": "S",
+      "tier_tipo": "community_snapshot",
+      "stage": ["league_start", "mapping"],
+      "key_skill": "Static Strike / ataque movil",
+      "fuentes": ["tlifaq", "vhpg"],
+      "notas": "Confiable por velocidad y attack speed al moverse/esquivar.",
+      "componentes": {
+        "active_skills": ["PENDIENTE"],
+        "support_skills": ["PENDIENTE"],
+        "pactspirits": ["PENDIENTE"],
+        "divinity_slates": ["PENDIENTE"],
+        "legendary_gear": ["PENDIENTE"],
+        "followers": ["PENDIENTE"],
+        "scaling": {"primary": "attack", "tags": ["Attack", "Melee"]}
+      },
+      "skill": {
+        "base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": "PENDIENTE", "skill_type": "attack",
+        "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 20
+      },
+      "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
+    }
+  ]
+}

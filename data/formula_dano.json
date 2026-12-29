@@ -1,0 +1,44 @@
+{
+  "visto_en": "2026-12-29",
+  "fuente": ["tlicompendium", "tliwiki", "oficial_tlidb"],
+  "confianza": "alta",
+  "formula": {
+    "orden": [
+      "base_damage",
+      "(1 + sum(increased))",
+      "product(1 + more_i)",
+      "(1 + sum(gain))",
+      "crit_multiplier (si crit)"
+    ],
+    "reglas": {
+      "increased": "Porcentajes aditivos entre si (rendimientos decrecientes).",
+      "more": "Porcentajes MULTIPLICATIVOS entre buckets distintos. No sumarlos.",
+      "gain": "Dano extra anadido DESPUES de resolverse las capas previas (no es flat ni conversion).",
+      "attack": "Daño = (base_arma + added) x effectiveness.",
+      "spell": "Daño = base_gema + (added x effectiveness).",
+      "flat": "Entra al bucket base y luego escala con inc/more. No se multiplica flat-con-flat.",
+      "skill_level": "1-20 normal; 21-30 cada nivel +10% more; 31+ cada nivel +8% more.",
+      "crit": "Daño x Crit Multiplier (p.ej. 200% => el crit hace el doble que non-crit).",
+      "hit_rate": "attack/cast speed; cuidado con coste de mana.",
+      "resistencias": "Cap 75% (90% con pasivas). Penetracion reduce resistencia efectiva en el calculo.",
+      "armadura": "DR = Armor / (Armor x 0.9 + 30000); max 80%; solo 60% aplica a no-fisico.",
+      "tipos_dano": ["Physical", "Fire", "Cold", "Lightning", "Erosion"],
+      "formas_dano": ["Hit", "DoT", "Secondary", "Reflect"],
+      "conversion": "Solo Hit puede convertir tipo de dano. Convertido benefit de ambos tipos."
+    }
+  },
+  "ejemplo_ancla": {
+    "descripcion": "Ice Lances Lv8 (debe reproducir ~1263 DPS en lab/tests.py). Nota: en TLI '300% damage' mostrado ya incluye el 100% base, por eso increased_pct=200 da factor x3.",
+    "base": 100,
+    "added": 26.5,
+    "increased_pct": 200,
+    "more_pct": [30, 28],
+    "gain_pct": 0,
+    "skill_type": "spell",
+    "effectiveness": 1.0,
+    "casts_per_sec": 2,
+    "esperado_por_cast": 631.5,
+    "esperado_dps": 1263,
+    "fuente": "tlicompendium"
+  }
+}

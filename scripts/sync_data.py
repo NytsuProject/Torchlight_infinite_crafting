@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""
+sync_data.py — Fuente única de verdad.
+
+Lee todos los JSON de data/ (+ lab/builds_ejemplo.json) y genera
+web/assets/js/data.js con `window.TLI_DATA = {...}`.
+
+La web NO tiene datos hardcodeados: todo viene de aqui. Tras editar data/,
+corre este script y despliega.
+"""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+DATA_FILES = {
+    "heroes": "data/heroes.json",
+    "sistemas": "data/sistemas.json",
+    "formula": "data/formula_dano.json",
+    "parche": "data/parche_ss14.json",
+    "proximos": "data/proximos.json",
+    "fuentes": "data/fuentes.json",
+    "builds": "data/builds.json",
+}
+
+
+def load(rel):
+    with open(os.path.join(ROOT, rel), "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def main():
+    data = {}
+    for key, rel in DATA_FILES.items():
+        data[key] = load(rel)
+
+    out_dir = os.path.join(ROOT, "web", "assets", "js")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "data.js")
+
+    header = (
+        "// AUTO-GENERADO por scripts/sync_data.py — NO EDITAR A MANO.\n"
+        "// Fuente unica de verdad: data/*.json\n"
+        "window.TLI_DATA = "
+    )
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(header)
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write(";\n")
+
+    print(f"[OK] Generado {out_path}")
+    print(f"     heroes={len(data['heroes'].get('heroes', []))}, "
+          f"builds={len(data['builds'].get('builds', []))}, "
+          f"sistemas={len(data['sistemas'].get('sistemas', []))}")
+
+
+if __name__ == "__main__":
+    main()

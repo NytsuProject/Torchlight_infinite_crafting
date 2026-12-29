@@ -1,0 +1,42 @@
+{
+  "temporada": "SS14 Tartarus",
+  "inicio": "2026-10-16",
+  "fuente_principal": "oficial_tlidb",
+  "visto_en": "2026-12-29",
+  "resumen_lanzamiento": {
+    "nuevo_trait": "Youga 3 The Ultimate One (Clockwork Core + Spell Tangles; crits reducen cooldowns).",
+    "followers": "Sistema de prision 16 celdas; Letters of Introduction; Tartarus Skills (4 especies: wolf, rat, lion, elephant).",
+    "afterlight": "Pasa a nucleo con talent constellation propia.",
+    "pactspirits_nuevos": ["Witch of the Night (Combat, +Spell Damage)", "Twin Inquisitors (Drop, +drop Warden's Caches)"],
+    "skills_nuevos": "7 active skills (Psionic Missile, Moon's Dawn, Lightning Beam...) + ~50 support skills.",
+    "legendarios_nuevos": ["First Aember (gloves)", "Realm Beyond Reach (necklace)", "Immolating World (amulet?)", "On the Sublime (wand)", "(5to PENDIENTE)"],
+    "divine_ascent": "Expandido a 150 pisos; reward Battle Pactspirit movido piso 35->50.",
+    "supreme_showdown": "Nuevo mecanica Star's Fall.",
+    "compasses": "Nuevo Night Watch compass y war compass; legendarios drop desde T8; Black Tide cap 9->8.",
+    "qol": "Trading Post filtros con save/import/export; nueva pestana stat-source; gamepad para map selection."
+  },
+  "balance_diciembre_2026": {
+    "fuente": "reddit_tli + tlfaq + vhpg",
+    "confianza": "media",
+    "global": "Cambio system-wide: buff a drive impact contra perfect parry.",
+    "nerfs": [
+      {"objetivo": "Rehan 2 Seething Silhouette", "detalle": "Berserk damage +20-44% -> +10-34%; Fury's Onslaught 50-78% -> 40-68%."},
+      {"objetivo": "Selena 2 Dance of the Deep", "detalle": "Terra skill damage +0-20% -> -20-0%; Silencing Severance -30% MS solo 2s tras trigger."},
+      {"objetivo": "Rosa 2 Unsullied Blade", "detalle": "Elemental dmg 5-9% -> 4-8% por enemigo (cap 50-90% -> 40-80%); Born to Cleanse 20-48% -> 10-34%."},
+      {"objetivo": "Sage Licorice Note", "detalle": "Razor Leaf y Scattered Spore debilitados; Everlasting Nectar cap 60-100% -> 30-70%."},
+      {"objetivo": "Zonas/Domains", "detalle": "Thorns Domain, Tidal Spring, Hand of the Abyss, Thunderstorm Zone: dano reducido."},
+      {"objetivo": "Whirlwind / Berserking Blade", "detalle": "Dexterity ya no es atributo principal; Arrow Rain projectile speed cap 200%."},
+      {"objetivo": "Freeze builds", "detalle": "Freeze rings nerfeados (Gemma 2 no afectada en pruebas)."},
+      {"objetivo": "Cold builds", "detalle": "Max Frostbite rating movido a Ultimate affix en anillos; mas dificil de conseguir."}
+    ],
+    "buffs": [
+      {"objetivo": "Meteor", "detalle": "Base damage 332-616 -> 465-863."},
+      {"objetivo": "Electric Overload", "detalle": "Lightning bonus 15% -> 16%."},
+      {"objetivo": "Youga 3 The Ultimate One", "detalle": "Trait nuevo; Cheat Death ~20s CD afectado por CDR."}
+    ],
+    "reworks": [
+      {"objetivo": "Thea 1 Wisdom of the Gods", "detalle": "Rework alrededor del sistema Blessing (stacks, freeze immunity, dmg reduction)."}
+    ]
+  },
+  "afecta_builds": ["rehan2", "selena2", "rosa2", "sage1", "thea1", "youga3"]
+}
