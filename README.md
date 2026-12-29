@@ -70,13 +70,24 @@ Torchlight_infinite_crafting/
 └── scripts/
     ├── sync_data.py               # data/*.json → web/assets/js/data.js (fuente única)
     ├── build_lab_catalog.py       # Compila el catálogo desde fuentes locales
-    ├── verify_assets.py           # Verifica archivos/IDs, sin descargar artwork
+    ├── import_reference_assets.mjs # Importa arte/manifiesto local de TLI-Dummy-Lab
+    ├── verify_assets.py           # Verifica archivos/IDs/coordenadas, sin descargar artwork
     └── empaquetar.sh              # Crea el .zip de entrega
 ```
 
+Las pruebas del modelo y de assets están en `tests/lab_model.test.cjs` y `tests/lab_assets.test.cjs`.
+
 `npx`/dependencias no son necesarias para la web. La prueba del modelo se ejecuta con
-`node tests/lab_model.test.cjs`; la procedencia y los límites de las imágenes están en
-`docs/RECURSOS_Y_DATOS.md`.
+`node tests/lab_model.test.cjs` y la auditoría de recursos con `node tests/lab_assets.test.cjs`;
+la procedencia y los límites de las imágenes están en `docs/RECURSOS_Y_DATOS.md`.
+
+## SPA de propuestas y recursos locales
+
+`web/index.html` abre el Diseñador IA, Mis builds, Catálogo, Fuentes y el inspector de builds.
+El diseñador genera propuestas con reglas locales; se pueden inspeccionar, exportar en JSON y
+compartir como enlaces autocontenidos en solo lectura. Los recursos de TLI-Dummy-Lab se sirven
+desde `web/assets/reference/tli/` y el manifiesto separado `data/reference_assets.json` registra
+procedencia y fallbacks. No se sobrescriben los datos SS14 ni se cargan CDN remotos automáticamente.
 
 ---
 
@@ -92,10 +103,12 @@ Torchlight_infinite_crafting/
    `data/replicas/`. Los datos lisos viven en `data/builds_replica.json`.
 5. **Sincroniza la web**: `python scripts/sync_data.py` regenera `web/assets/js/data.js` y las copias
    bajo demanda. Si cambian las fuentes del catálogo, ejecuta antes `build_lab_catalog.py`.
-6. **Prueba**: `node tests/lab_model.test.cjs`, `python lab/tests.py` y `python scripts/verify_assets.py`.
+6. **Prueba**: `node tests/lab_model.test.cjs`, `node tests/lab_assets.test.cjs`,
+   `python lab/tests.py` y `python scripts/verify_assets.py`.
 7. **Despliega**: sube el repo a GitHub y activa **Settings → Pages → branch `main` / `(root)`**.
-   La carpeta `web/` es el sitio. Incluye Biblioteca, Laboratorio, Mis builds, Base de datos,
-   Comparador y Archivo theorycrafting (Calculadora, Simulador, Sistemas, Parches, Novedades y Fuentes).
+   La carpeta `web/` es el sitio. La SPA incluye Diseñador IA, Mis builds, Catálogo, Fuentes e
+   inspector; el laboratorio, las réplicas y las herramientas theorycrafting (Calculadora, Simulador,
+   Sistemas, Parches, Novedades y Fuentes) conservan sus propios datos.
 
 ### 📐 Fidelidad del motor (lab/damage_engine.py)
 

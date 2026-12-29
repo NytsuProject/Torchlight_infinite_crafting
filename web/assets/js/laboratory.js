@@ -228,12 +228,37 @@
   function saveCraftingStep() { const build = state().current; if (!build) return; const operation = document.querySelector("#craft-operation").value.trim(); if (!operation) { toast("Indica la operación.", "error"); return; } const step = { operation, details: document.querySelector("#craft-details").value.trim(), date: document.querySelector("#craft-date").value, source: "user-entry" }; build.crafting.push(step); const slot = document.querySelector("#craft-slot").value; if (slot !== "general" && build.equipment.items[slot]) { const item = build.equipment.items[slot]; item.crafting = item.crafting || []; if (Array.isArray(item.crafting)) item.crafting.push(step); else item.crafting.steps = list(item.crafting.steps).concat(step); } commit(); close(); toast("Paso registrado sin simular el crafteo.", "success"); }
 
   function systemOptions(key) { if (key === "pactspirits") return list(catalog().pactspirits); if (key === "divinitySlates") return list(catalog().slates); if (key === "kismets") return list(catalog().kismets); if (key === "memories") return list(catalog().heroMemories); if (key === "followers") return list(catalog().followers); return []; }
-  function findSystemRecord(key, item) { return systemOptions(key).find(record => record.id === item.id || record.name === item.name || record.name === item.rawName) || item; }
+  function findSystemRecord(key, item) {
+    if (key === "divinitySlates" && M().findSlate) {
+      const resolved = M().findSlate(catalog(), item, item && item.name);
+      return resolved.record || item;
+    }
+    return systemOptions(key).find(record => record.id === item.id || record.name === item.name || record.name === item.rawName) || item;
+  }
   function labSystems(build) {
     return `<div class="lab-section-heading"><div><span class="eyebrow">06 / CAPAS ADICIONALES</span><h2>Sistemas complementarios</h2><p>Pactos, slates, Kismets, memorias y followers comparten el modelo y el inspector.</p></div></div><div class="system-editor-grid">${M().SYSTEM_KEYS.map(key => { const values = list(build.systems[key]); const options = systemOptions(key); return `<section class="system-editor-section"><header><div><span class="system-icon">${icon(key === "pactspirits" ? "flame" : key === "followers" ? "shield" : "info")}</span><span><h3>${esc(A().systemLabel(key))}</h3><p>${options.length ? `${options.length} registros disponibles` : "Catálogo no verificado en este snapshot"}</p></span></div><button class="button secondary small" data-action="add-system" data-key="${key}" ${options.length ? "" : "disabled"}>${icon("plus")} Añadir</button></header><div class="selected-system-list">${values.length ? values.map((item, index) => `<article class="selected-system-row"><button class="system-info-button" data-action="system-info" data-key="${key}" data-index="${index}"><span class="system-glyph small">${icon("info")}</span><span><b>${esc(item.name)}</b><small>${esc(item.catalogStatus || "configurado")}</small></span></button><label>Nv.<input type="number" min="1" data-change="system-level" data-key="${key}" data-index="${index}" value="${item.level == null ? "" : esc(item.level)}" placeholder="—"></label><button class="icon-button danger" data-action="remove-system" data-key="${key}" data-index="${index}" aria-label="Retirar">${icon("trash")}</button></article>`).join("") : `<p class="muted">Ningún elemento configurado.</p>`}</div>${!options.length ? `<div class="inline-note">No se añadirán registros inventados.</div>` : ""}</section>`; }).join("")}</div>`;
   }
-  function openSystemPicker(key) { const records = systemOptions(key); if (!records.length) { toast("No hay un catálogo verificado para este sistema.", "error"); return; } modal(`Añadir ${A().systemLabel(key)}`, `<label class="search-field modal-search">${icon("search")}<input data-modal-search="systems" placeholder="Buscar…"></label><div class="picker-list">${records.map(record => `<button class="picker-row" data-action="pick-system" data-key="${key}" data-id="${esc(record.id)}"><span class="system-glyph small">${icon(key === "pactspirits" ? "flame" : "shield")}</span><span><b>${esc(record.name)}</b><small>${esc(record.pool || record.style || record.kind || `${list(record.levels).length} niveles`)}</small></span>${icon("plus")}</button>`).join("")}</div>`, { wide: true }); }
-  function pickSystem(key, id) { const record = systemOptions(key).find(item => item.id === id); const build = state().current; if (!record || !build) return; build.systems[key].push({ id: record.id, name: record.name, rawName: record.name, config: record.name, level: null, catalogStatus: "linked" }); commit(); close(); toast(`${record.name} añadido.`, "success"); }
+  function openSystemPicker(key) {
+    const records = systemOptions(key);
+    if (!records.length) { toast("No hay un catálogo verificado para este sistema.", "error"); return; }
+    modal(`Añadir ${A().systemLabel(key)}`, `<label class="search-field modal-search">${icon("search")}<input data-modal-search="systems" placeholder="Buscar…"></label><div class="picker-list">${records.map((record, index) => `<button class="picker-row" data-action="pick-system" data-key="${key}" data-id="${esc(record.id)}" data-index="${index}"><span class="system-glyph small">${icon(key === "pactspirits" ? "flame" : "shield")}</span><span><b>${esc(record.name)}</b><small>${esc(record.pool || record.style || record.kind || `${list(record.levels).length} niveles`)}</small></span>${icon("plus")}</button>`).join("")}</div>`, { wide: true });
+  }
+  function pickSystem(key, id, index) {
+    const records = systemOptions(key);
+    const indexed = Number.isInteger(index) ? records[index] : null;
+    const record = key === "divinitySlates"
+      ? indexed && indexed.id === id ? indexed : M().findSlate(catalog(), { id }, id).record
+      : records.find(item => item.id === id);
+    const build = state().current;
+    if (!record || !build) return;
+    build.systems[key].push({
+      id: record.id, name: record.name, rawName: record.name, config: record.name, level: null, catalogStatus: "linked",
+      ...(key === "divinitySlates" && record.pool ? { pool: record.pool } : {}),
+      ...(key === "divinitySlates" && record.kind ? { kind: record.kind } : {}),
+      ...(key === "divinitySlates" && record.effect != null ? { effect: record.effect } : {}),
+    });
+    commit(); close(); toast(`${record.name} añadido.`, "success");
+  }
   function openSystemDetail(key, item) {
     const catalogRecord = findSystemRecord(key, item) || {}; const record = { ...catalogRecord, ...item }; if (!record.name) return; const levels = list(record.levels); const nodes = list(record.nodes); const lines = [...list(record.baseStats), ...list(record.fixedAffixes), ...list(record.lines)]; const body = `<div class="system-detail-head"><span class="system-glyph">${icon(key === "pactspirits" ? "flame" : "shield")}</span><div><span class="eyebrow">${esc(A().systemLabel(key)).toUpperCase()}</span><h3>${esc(record.name)}</h3><p>${esc(record.pool || record.style || record.kind || record.source || "")}</p></div></div>${item && (item.config || item.level != null) ? `<dl class="stat-list"><div><dt>Configuración</dt><dd>${esc(item.config || item.rawName || "No registrada")}</dd></div><div><dt>Nivel elegido</dt><dd>${esc(item.level == null ? "No registrado" : item.level)}</dd></div></dl>` : ""}${record.effect ? `<div class="effect-list"><p>${esc(record.effect)}</p></div>` : ""}${lines.length ? `<div class="effect-list">${lines.map(line => `<p>${esc(line && line.text || line)}</p>`).join("")}</div>` : ""}${record.skills && list(record.skills).length ? `<div class="tag-row">${list(record.skills).map(skill => `<span>${esc(skill)}</span>`).join("")}</div>` : ""}${levels.length ? `<section class="detail-section"><h4>Niveles publicados</h4><div class="level-accordion">${levels.map(level => `<details><summary>Nivel ${esc(level.level)}</summary><div class="effect-list">${list(level.lines || level.text).map(line => `<p>${esc(line)}</p>`).join("")}</div></details>`).join("")}</div></section>` : ""}${nodes.length ? `<section class="detail-section"><h4>Nodos del pacto</h4><div class="effect-list">${nodes.map(node => `<p><b>${esc(node.name || "Nodo")}</b> · ${esc(list(node.lines).join(" · "))}</p>`).join("")}</div></section>` : ""}<div class="detail-note">${icon("info")} ${esc(record.dataStatus || "Datos de la instantánea comunitaria; revisa la versión antes de usarlos en competición.")}</div>`;
     modal(record.name, body, { wide: true, footer: `<button class="button secondary" data-action="close-modal">Cerrar</button>` });
@@ -316,7 +341,7 @@
     if (action === "new-custom-item") { openCustomItem(element.dataset.slot); return true; }
     if (action === "create-custom-item") { createCustomItem(element.dataset.slot); return true; }
     if (action === "add-system") { openSystemPicker(element.dataset.key); return true; }
-    if (action === "pick-system") { pickSystem(element.dataset.key, element.dataset.id); return true; }
+    if (action === "pick-system") { pickSystem(element.dataset.key, element.dataset.id, Number(element.dataset.index)); return true; }
     if (action === "remove-system") { if (current && !current.readOnly) { current.systems[element.dataset.key].splice(Number(element.dataset.index), 1); commit(); } return true; }
     if (action === "system-info") { const values = build && build.systems[element.dataset.key]; const item = values && values[Number(element.dataset.index)]; if (item) openSystemDetail(element.dataset.key, item); return true; }
     if (action === "add-manual-stat") { openManualStat(); return true; }

@@ -56,7 +56,7 @@ def main():
 
     # The large curated catalog is loaded on demand instead of inflating the
     # initial data.js bundle. Copy a minified deployment artifact into web/.
-    for filename in ("lab_catalog.json", "asset_manifest.json"):
+    for filename in ("lab_catalog.json", "asset_manifest.json", "reference_assets.json"):
         source = os.path.join(ROOT, "data", filename)
         if not os.path.exists(source):
             continue

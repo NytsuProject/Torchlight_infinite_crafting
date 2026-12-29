@@ -99,7 +99,7 @@
       candidate.id = candidate.id || Model.uid();
       candidate.owner = "local";
       candidate.author = candidate.author || "Tú";
-      candidate.readOnly = false;
+      candidate.readOnly = options.preserveReadOnly ? Boolean(candidate.readOnly) : false;
       candidate.updatedAt = new Date().toISOString();
       if (!candidate.createdAt) candidate.createdAt = candidate.updatedAt;
       candidate.metadata = Object.assign({}, candidate.metadata, { source: candidate.metadata.source || "local", dataStatus: "saved" });

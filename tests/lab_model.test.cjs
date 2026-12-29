@@ -98,6 +98,33 @@ function checkPersistenceAndSharing() {
   console.log("OK persistencia, migración, JSON, share exacto, duplicado y comparador");
 }
 
+function checkSlateIdentity() {
+  const repeated = catalog.slates.find(record => catalog.slates.filter(other => other.id === record.id).length > 1 && new Set(catalog.slates.filter(other => other.id === record.id).map(other => other.effect)).size > 1);
+  assert(repeated, "expected repeated slate IDs with different effects");
+  const partial = Model.findSlate(catalog, { id: repeated.id, name: repeated.name });
+  assert.equal(partial.record, null);
+  assert.equal(partial.ambiguous, true);
+  assert.equal(Model.findSystem(catalog, "divinitySlates", "Divinity Slate"), null);
+  const exact = Model.findSlate(catalog, repeated, repeated.name);
+  assert.equal(exact.record.effect, repeated.effect);
+  const customName = Model.findSlate(catalog, { ...repeated, name: "Nombre de propuesta" }, repeated.name);
+  assert.equal(customName.record.effect, repeated.effect);
+
+  const legacy = {
+    id: "slate-ambiguous-test", name: "Slate identity test", hero: "Rehan", trait: "Marksman",
+    componentes: { divinity_slates: [{ id: repeated.id, name: repeated.name }] },
+  };
+  const migrated = Model.normalizeBuild(legacy, catalog).systems.divinitySlates[0];
+  assert.equal(migrated.catalogStatus, "ambiguous");
+  assert.equal(migrated.pool, undefined);
+  assert.equal(migrated.kind, undefined);
+  assert.equal(migrated.effect, undefined);
+  const migratedExact = Model.normalizeBuild({ ...legacy, componentes: { divinity_slates: [repeated] } }, catalog).systems.divinitySlates[0];
+  assert.equal(migratedExact.effect, repeated.effect);
+  assert.equal(migratedExact.pool, repeated.pool);
+  console.log("OK slate identity is composite and ambiguous IDs are not guessed");
+}
+
 function checkValidation() {
   const build = makeBuild();
   build.skills = Array.from({ length: 6 }, () => Model.skillFromName(catalog.skills.find(item => item.category === "active").name, 1, catalog));
@@ -109,5 +136,6 @@ function checkValidation() {
 
 checkCatalog();
 checkPersistenceAndSharing();
+checkSlateIdentity();
 checkValidation();
 console.log("TODOS LOS TESTS DEL LABORATORIO PASARON");
