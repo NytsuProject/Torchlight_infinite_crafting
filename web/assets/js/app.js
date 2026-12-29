@@ -97,9 +97,9 @@
   /* ---------- BUILDS ---------- */
   function renderBuilds(c) {
     c.appendChild(el(`<h2 class="section">Builds</h2>`));
-    c.appendChild(el(`<p class="lead">Builds de ejemplo anclados a fuentes de tier list de SS14. ` +
-      `Las estimaciones de DPS/EHP quedan como <b>PENDIENTE</b> hasta correr verificación matemática ` +
-      `y simulación con datos reales de affixes.</p>`));
+    c.appendChild(el(`<p class="lead">Builds verificados de SS14 con daños base reales (wiki). Los DPS/EHP son ` +
+      `<b>benchmark calculados</b> por el motor <code>lab/damage_engine.py</code> con gearing de referencia; ` +
+      `recalibra con tu gear real usando la <b>Calculadora</b> y el <b>Simulador</b>.</p>`));
     const builds = D.builds.builds || [];
     const tb = el(`<div class="toolbar">
       <select id="fhero"><option value="">Todos los héroes</option></select>
@@ -121,18 +121,25 @@
   }
   function buildCard(b) {
     const comp = b.componentes || {};
-    const list = (arr) => (Array.isArray(arr) ? arr : []).map(x => `<span class="tag">${x}</span>`).join("") || '<span class="tag">PENDIENTE</span>';
+    const list = (arr) => (Array.isArray(arr) ? arr : []).map(x => `<span class="tag">${x}</span>`).join("") || '<span class="tag">—</span>';
     const est = b.estimacion || {};
+    const fmtN = (n) => (typeof n === "number" ? n.toLocaleString("es") : (n || "—"));
+    const talentos = comp.talentos ? `<div class="stat"><span class="k">Talentos</span><span class="v">${(comp.talentos.arboles||[]).join(", ")}${comp.talentos.nodos_clave ? " · " + comp.talentos.nodos_clave.join(", ") : ""}</span></div>` : "";
+    const nerf = b.afectado_dic2026 ? `<span class="tag nerf">nerf dic-26</span>` : "";
     return el(`<div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3>${b.hero} · ${b.trait}</h3><span class="badge ${b.tier}">${b.tier}</span></div>
-      <p><b>Key skill:</b> ${b.key_skill}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h3>${b.hero} · ${b.trait} ${nerf}</h3><span class="badge ${b.tier}">${b.tier}</span></div>
+      <p><b>Skill:</b> ${b.key_skill}</p>
       <div class="stat"><span class="k">Etapa</span><span class="v">${(b.stage||[]).join(", ")}</span></div>
-      <div class="stat"><span class="k">Active</span><span class="v">${list(comp.active_skills)}</span></div>
+      <div class="stat"><span class="k">Supports</span><span class="v">${list(comp.support_skills)}</span></div>
       <div class="stat"><span class="k">Pactspirits</span><span class="v">${list(comp.pactspirits)}</span></div>
+      <div class="stat"><span class="k">Slates</span><span class="v">${list(comp.divinity_slates)}</span></div>
       <div class="stat"><span class="k">Legendarios</span><span class="v">${list(comp.legendary_gear)}</span></div>
+      <div class="stat"><span class="k">Followers</span><span class="v">${list(comp.followers)}</span></div>
+      ${talentos}
       <div class="stat"><span class="k">Scaling</span><span class="v">${comp.scaling ? comp.scaling.primary : "—"}</span></div>
-      <div class="stat"><span class="k">DPS est.</span><span class="v">${est.dps || "PENDIENTE"}</span></div>
+      <div class="stat"><span class="k">DPS (calculado)</span><span class="v" style="color:var(--accent);font-weight:700">${fmtN(est.dps)}</span></div>
+      <div class="stat"><span class="k">EHP (calculado)</span><span class="v">${fmtN(est.ehp)}</span></div>
       <div class="stat"><span class="k">Confianza</span><span class="v"><span class="badge ${est.confianza||"baja"}">${est.confianza||"baja"}</span></span></div>
       <p class="note">${b.notas || ""}</p>
       <p class="note">Fuentes: ${(b.fuentes||[]).join(", ")}</p>
