@@ -53,13 +53,16 @@ Torchlight_infinite_crafting/
 │   ├── skills_ss14.json           # Skills activos nuevos SS14 con descripciones
 │   ├── builds.json                # 6 builds de ejemplo (dos con marca de nerf dic-2026)
 │   ├── builds_replica.json        # ✅ NUEVA: builds REPLICA COMPLETA (talentes/nodos, soportes lvl, gear crafteo+affixes+corrosion, pactspirits, followers, memories, insignias, prisms, curses)
-│   └── replicas/                  # ✅ Guías markdown detalladas para replicar cada build en el juego
+│   ├── replicas/                  # ✅ Guías markdown detalladas para replicar cada build en el juego
+│   └── refdata_tli_dummy_lab/     # ✅ DATOS DE REFERENCIA REALES (importados de TLI-Dummy-Lab): skills (289), soportes (497), talentos (30 árboles), pactspirits (181), followers, daño base por nivel, defaults/caps
 ├── lab/                           # ⚙️ Motor de cálculo y simulación (Python, runnable)
 │   ├── damage_engine.py           # Fórmula de daño VERIFICADA + fidelidad: aficiones (Frostbite/Numbed), penetración, defensas, DR, DoT
+│   ├── build_model.py             # ✅ MODELO DE BUILDS por modificadores con condiciones (inspirado en TLI-Dummy-Lab) + refdata real del juego
+│   ├── crear_build.py             # ✅ CLI para CREAR builds: --lookup/--search skill real + --mod modificadores + condiciones
 │   ├── simulador.py               # CLI: DPS + Monte Carlo (aficiones/pen) + sensibilidad + TTK
 │   ├── render_replica.py          # ✅ Genera guías markdown de replica completa desde builds_replica.json
 │   ├── builds_ejemplo.json        # Builds de ejemplo anclados a fuentes
-│   └── tests.py                   # Tests que validan el motor contra el ejemplo oficial + nueva fidelidad
+│   └── tests.py                   # Tests que validan el motor contra el ejemplo oficial + nueva fidelidad + build_model
 ├── web/                           # 🌐 Sitio web estático (GitHub Pages listo)
 │   ├── index.html
 │   ├── README.md
@@ -85,7 +88,12 @@ Torchlight_infinite_crafting/
 1. **Alimenta la fuente de verdad**: el laboratorio (ver `docs/prompt_laboratorio.md`) investiga y vuelva
    datos verificados a `data/*.json`.
 2. **Genera builds**: `python lab/simulador.py --build lab/builds_ejemplo.json` produce DPS + simulación.
-3. **Verifica el motor**: `python lab/tests.py` (debe pasar contra el ejemplo canónico de daño).
+3. **Crea builds (nuevo modelo, datos reales)**: `python lab/crear_build.py --lookup "Ice Lances"`
+   para ver el daño base real del juego, y `python lab/crear_build.py --skill "Ice Lances" --mod
+   "Weapon:damage:increased:400" ...` para armar un build con modificadores y condiciones. El modelo
+   (`lab/build_model.py`) usa la refdata importada de TLI-Dummy-Lab (289 skills, 497 soportes, 30
+   árboles de talento, 181 pactspirits).
+4. **Verifica el motor**: `python lab/tests.py` (debe pasar contra el ejemplo canónico de daño).
 4. **Replica completa**: `python lab/render_replica.py` genera guías markdown con **absolutamente toda la
    información para replicar un build en el juego** (talentes + nodos, skills + soportes con nivel, gear con
    crafteo/affixes/corrosion, pactspirits/mascotas, followers, memories, insignias, prisms, curses) en

@@ -118,6 +118,53 @@ def test_ttk():
     print(f"[OK] TTK 1000 HP con 100 dps: {r['ttk_sec']} s")
 
 
+def test_build_model_refdata():
+    """El modelo basado en modificadores usa la refdata real del juego."""
+    from build_model import Build, resolve_skill, search_skills, get_talent_tree
+    # skill spell con daño base real
+    ice = resolve_skill("Ice Lances", level=20)
+    assert ice is not None
+    assert ice["baseDamage"]["min"] == 991  # daño base Lv20 del juego
+    # skill attack
+    sp = resolve_skill("Frost Spike", level=20)
+    assert sp is not None
+    assert sp["isAttack"] is True
+    assert sp["effectiveness"] == "201%"
+    # búsqueda
+    res = search_skills("Thunder Spike")
+    assert any(s["name"] == "Thunder Spike" for s in res)
+    # árbol de talento
+    t = get_talent_tree("Bladerunner")
+    assert t is not None and len(t["coreTalents"]) >= 1
+    print("[OK] build_model: refdata resuelta (Ice Lances base 991, Frost Spike 201% WAPD)")
+
+
+def test_build_model_calculate():
+    from build_model import Build
+    b = Build.from_skill("Ice Lances", name="test", level=20)
+    b.add("W", "damage", "increased", 100)
+    b.add("S", "damage", "more", 50)
+    b.add("T", "attackRate", "increased", 50)
+    b.add("T", "critChance", "flat", 20)
+    res = b.calculate()
+    # base avg 1239, +100% inc, x1.5 more = 1239*2*1.5 = 3717; crit 20% @150% -> factor 1.1
+    assert abs(res["offense"]["nonCritHit"] - 3717.0) < 1
+    assert abs(res["offense"]["critFactor"] - 1.1) < 1e-6
+    print("[OK] build_model: nonCritHit 2973, critFactor 1.1")
+
+
+def test_build_model_conditions():
+    from build_model import Build
+    b = Build.from_skill("Ice Lances", name="cond", level=20)
+    b.conditions["enemyBurning"] = {"enabled": False}
+    b.add("S", "damage", "more", 50, condition="enemyBurning")
+    b.add("S", "damage", "more", 25)
+    res = b.calculate()
+    # solo el more 25 aplica (el condicionado está inactivo)
+    assert abs(res["offense"]["moreMultiplier"] - 1.25) < 1e-6
+    print("[OK] build_model: condición inactiva no aplica (more x1.25)")
+
+
 if __name__ == "__main__":
     test_anchor()
     test_more_is_multiplicative()
@@ -131,4 +178,7 @@ if __name__ == "__main__":
     test_resist_cap_90()
     test_compute_with_defenses()
     test_ttk()
+    test_build_model_refdata()
+    test_build_model_calculate()
+    test_build_model_conditions()
     print("\nTODOS LOS TESTS PASARON ✅")

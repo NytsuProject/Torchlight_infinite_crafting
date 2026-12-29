@@ -1,0 +1,1273 @@
+{
+ "fuente": "TLI-Dummy-Lab refdata",
+ "contar": 181,
+ "pactspirits": [
+  {
+   "name": "Awooawoo - Violet",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Increases Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/awooawoo-violet.webp"
+  },
+  {
+   "name": "Traveling Lizard - Green Leaf",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Increases Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/traveling-lizard-green-leaf.webp"
+  },
+  {
+   "name": "Red Umbrella",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Increases Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/red-umbrella.webp"
+  },
+  {
+   "name": "Idling Weasel - Shallow sea",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Increases Double Attack, Attack Damage, and Multistrike",
+   "icon": "./src/assets/tli/pactspirits/idling-weasel-shallow-sea.webp"
+  },
+  {
+   "name": "Plaintive Ball of Thread - Violet",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Increases Double Attack, Attack Damage, and Multistrike",
+   "icon": "./src/assets/tli/pactspirits/plaintive-ball-of-thread-violet.webp"
+  },
+  {
+   "name": "Fog Scorpion",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Increases Double Attack, Attack Damage, and Multistrike",
+   "icon": "./src/assets/tli/pactspirits/fog-scorpion.webp"
+  },
+  {
+   "name": "Awooawoo - Drizzle",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Increases Projectile Damage, Projectile Speed, and Attack Critical Strike",
+   "icon": "./src/assets/tli/pactspirits/awooawoo-drizzle.webp"
+  },
+  {
+   "name": "Traveling Lizard - Violet",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Increases Projectile Damage, Projectile Speed, and Attack Critical Strike",
+   "icon": "./src/assets/tli/pactspirits/traveling-lizard-violet.webp"
+  },
+  {
+   "name": "Flower Whisperer",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Increases Projectile Damage, Projectile Speed, and Attack Critical Strike",
+   "icon": "./src/assets/tli/pactspirits/flower-whisperer.webp"
+  },
+  {
+   "name": "Luluri - Amethyst",
+   "category": "Spell",
+   "rarity": "Magic",
+   "description": "Increases Mana Restoration, Spell Damage, and Critical Strike damage",
+   "icon": "./src/assets/tli/pactspirits/luluri-amethyst.webp"
+  },
+  {
+   "name": "Hell Cavalry - Glow",
+   "category": "Spell",
+   "rarity": "Rare",
+   "description": "Increases Mana Restoration, Spell Damage, and Critical Strike damage",
+   "icon": "./src/assets/tli/pactspirits/hell-cavalry-glow.webp"
+  },
+  {
+   "name": "The Bone worm's Daughter",
+   "category": "Spell",
+   "rarity": "Legendary",
+   "description": "Increases Mana Restoration, Spell Damage, and Critical Strike damage",
+   "icon": "./src/assets/tli/pactspirits/the-bone-worm-s-daughter.webp"
+  },
+  {
+   "name": "Luluri - Maple",
+   "category": "Spell",
+   "rarity": "Magic",
+   "description": "Increases double Spell, Spell Damage, and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/luluri-maple.webp"
+  },
+  {
+   "name": "Winter Darer - Shallow Sea",
+   "category": "Spell",
+   "rarity": "Rare",
+   "description": "Increases double Spell, Spell Damage, and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/winter-darer-shallow-sea.webp"
+  },
+  {
+   "name": "Starcatcher",
+   "category": "Spell",
+   "rarity": "Legendary",
+   "description": "Increases double Spell, Spell Damage, and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/starcatcher.webp"
+  },
+  {
+   "name": "Idling Weasel - Sprouts",
+   "category": "Spell",
+   "rarity": "Magic",
+   "description": "Increases Elemental Damage, Elemental Piercing, and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/idling-weasel-sprouts.webp"
+  },
+  {
+   "name": "Cloudgatherer - Violet",
+   "category": "Spell",
+   "rarity": "Rare",
+   "description": "Increases Elemental Damage, Elemental Piercing, and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/cloudgatherer-violet.webp"
+  },
+  {
+   "name": "Dreamweaver",
+   "category": "Spell",
+   "rarity": "Legendary",
+   "description": "Increases Elemental Damage, Elemental Piercing, and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/dreamweaver.webp"
+  },
+  {
+   "name": "Awooawoo - Amber",
+   "category": "Persistent",
+   "rarity": "Magic",
+   "description": "Increases Damage Over Time, Ailment Chance, and Damage Affliction",
+   "icon": "./src/assets/tli/pactspirits/awooawoo-amber.webp"
+  },
+  {
+   "name": "Greedy Chestnut - Lotus Leaf",
+   "category": "Persistent",
+   "rarity": "Rare",
+   "description": "Increases Damage Over Time, Ailment Chance, and Damage Affliction",
+   "icon": "./src/assets/tli/pactspirits/greedy-chestnut-lotus-leaf.webp"
+  },
+  {
+   "name": "Fire Swordsman",
+   "category": "Persistent",
+   "rarity": "Legendary",
+   "description": "Increases Damage Over Time, Ailment Chance, and Damage Affliction",
+   "icon": "./src/assets/tli/pactspirits/fire-swordsman.webp"
+  },
+  {
+   "name": "Idling Weasel - Abyss",
+   "category": "Persistent",
+   "rarity": "Magic",
+   "description": "Increases Ailment Chance, Ailment Damage, and Ailment Duration",
+   "icon": "./src/assets/tli/pactspirits/idling-weasel-abyss.webp"
+  },
+  {
+   "name": "Greedy Chestnut - Emerald",
+   "category": "Persistent",
+   "rarity": "Rare",
+   "description": "Increases Ailment Chance, Ailment Damage, and Ailment Duration",
+   "icon": "./src/assets/tli/pactspirits/greedy-chestnut-emerald.webp"
+  },
+  {
+   "name": "Crossroad Walker",
+   "category": "Persistent",
+   "rarity": "Legendary",
+   "description": "Increases Ailment Chance, Ailment Damage, and Ailment Duration",
+   "icon": "./src/assets/tli/pactspirits/crossroad-walker.webp"
+  },
+  {
+   "name": "Luluri - Golden Leaf",
+   "category": "Persistent",
+   "rarity": "Magic",
+   "description": "Increases Damage Over Time, Skill Duration, and Damage Affliction",
+   "icon": "./src/assets/tli/pactspirits/luluri-golden-leaf.webp"
+  },
+  {
+   "name": "Greedy Chestnut - Radiance",
+   "category": "Persistent",
+   "rarity": "Rare",
+   "description": "Increases Damage Over Time, Skill Duration, and Damage Affliction",
+   "icon": "./src/assets/tli/pactspirits/greedy-chestnut-radiance.webp"
+  },
+  {
+   "name": "Firewing",
+   "category": "Persistent",
+   "rarity": "Legendary",
+   "description": "Increases Damage Over Time, Skill Duration, and Damage Affliction",
+   "icon": "./src/assets/tli/pactspirits/firewing.webp"
+  },
+  {
+   "name": "Spiny Snail - Flower",
+   "category": "Summon",
+   "rarity": "Magic",
+   "description": "Increases Servant Damage, Servant Speed, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/spiny-snail-flower.webp"
+  },
+  {
+   "name": "Winter Darer",
+   "category": "Summon",
+   "rarity": "Rare",
+   "description": "Increases Servant Damage, Servant Speed, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/winter-darer.webp"
+  },
+  {
+   "name": "Mechanical Throne",
+   "category": "Summon",
+   "rarity": "Legendary",
+   "description": "Increases Servant Damage, Servant Speed, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/mechanical-throne.webp"
+  },
+  {
+   "name": "Explorer Otter - Olive",
+   "category": "Summon",
+   "rarity": "Magic",
+   "description": "Increases Servant Buff, Servant Cooldown, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/explorer-otter-olive.webp"
+  },
+  {
+   "name": "Greedy Chestnut - Lotus Root",
+   "category": "Summon",
+   "rarity": "Rare",
+   "description": "Increases Servant Buff, Servant Cooldown, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/greedy-chestnut-lotus-root.webp"
+  },
+  {
+   "name": "Drapion Lady",
+   "category": "Summon",
+   "rarity": "Legendary",
+   "description": "Increases Servant Buff, Servant Cooldown, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/drapion-lady.webp"
+  },
+  {
+   "name": "Spiny Snail - Iris",
+   "category": "Summon",
+   "rarity": "Magic",
+   "description": "Increases Servant Damage, Servant Speed, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/spiny-snail-iris.webp"
+  },
+  {
+   "name": "Cloudgatherer - Sparkle",
+   "category": "Summon",
+   "rarity": "Rare",
+   "description": "Increases Servant Damage, Servant Speed, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/cloudgatherer-sparkle.webp"
+  },
+  {
+   "name": "Whisperwind Leaves",
+   "category": "Summon",
+   "rarity": "Legendary",
+   "description": "Increases Servant Damage, Servant Speed, and Servant Life",
+   "icon": "./src/assets/tli/pactspirits/whisperwind-leaves.webp"
+  },
+  {
+   "name": "Explorer Otter - Mudstone",
+   "category": "Survival",
+   "rarity": "Magic",
+   "description": "Increases Maximum Life, Mana Restoration, and XP Balance",
+   "icon": "./src/assets/tli/pactspirits/explorer-otter-mudstone.webp"
+  },
+  {
+   "name": "Plaintive Ball of Thread",
+   "category": "Survival",
+   "rarity": "Rare",
+   "description": "Increases Maximum Life, Mana Restoration, and XP Balance",
+   "icon": "./src/assets/tli/pactspirits/plaintive-ball-of-thread.webp"
+  },
+  {
+   "name": "Anthem",
+   "category": "Survival",
+   "rarity": "Legendary",
+   "description": "Increases Maximum Life, Mana Restoration, and XP Balance",
+   "icon": "./src/assets/tli/pactspirits/anthem.webp"
+  },
+  {
+   "name": "Explorer Otter - Rock",
+   "category": "Survival",
+   "rarity": "Magic",
+   "description": "Increases Max Energy Shield, Mana Restoration, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/explorer-otter-rock.webp"
+  },
+  {
+   "name": "Traveling Lizard - Ocean",
+   "category": "Survival",
+   "rarity": "Rare",
+   "description": "Increases Max Energy Shield, Mana Restoration, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/traveling-lizard-ocean.webp"
+  },
+  {
+   "name": "Spirit Bless",
+   "category": "Survival",
+   "rarity": "Legendary",
+   "description": "Increases Max Energy Shield, Mana Restoration, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/spirit-bless.webp"
+  },
+  {
+   "name": "Explorer Otter - Quicksand",
+   "category": "Survival",
+   "rarity": "Magic",
+   "description": "Increases Elemental Resistance, damage avoidance, and XP protection",
+   "icon": "./src/assets/tli/pactspirits/explorer-otter-quicksand.webp"
+  },
+  {
+   "name": "Traveling Lizard - Flower",
+   "category": "Survival",
+   "rarity": "Rare",
+   "description": "Increases Elemental Resistance, damage avoidance, and XP protection",
+   "icon": "./src/assets/tli/pactspirits/traveling-lizard-flower.webp"
+  },
+  {
+   "name": "Preserver of Eternity",
+   "category": "Survival",
+   "rarity": "Legendary",
+   "description": "Increases Elemental Resistance, damage avoidance, and XP protection",
+   "icon": "./src/assets/tli/pactspirits/preserver-of-eternity.webp"
+  },
+  {
+   "name": "Spiny Snail - Cloudless Sky",
+   "category": "Survival",
+   "rarity": "Magic",
+   "description": "Increases Elemental Resistance, damage mitigation, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/spiny-snail-cloudless-sky.webp"
+  },
+  {
+   "name": "Hell Cavalry",
+   "category": "Survival",
+   "rarity": "Rare",
+   "description": "Increases Elemental Resistance, damage mitigation, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/hell-cavalry.webp"
+  },
+  {
+   "name": "Knight of Pale Blue",
+   "category": "Survival",
+   "rarity": "Legendary",
+   "description": "Increases Elemental Resistance, damage mitigation, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/knight-of-pale-blue.webp"
+  },
+  {
+   "name": "Idling Weasel - Cherry Blossom",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/idling-weasel-cherry-blossom.webp"
+  },
+  {
+   "name": "Cloudgatherer - Sky",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/cloudgatherer-sky.webp"
+  },
+  {
+   "name": "Captain Shadow",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/captain-shadow.webp"
+  },
+  {
+   "name": "Luluri - Green Leaf",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/luluri-green-leaf.webp"
+  },
+  {
+   "name": "Plaintive Ball of Thread - Flower",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/plaintive-ball-of-thread-flower.webp"
+  },
+  {
+   "name": "Eternity Summoner",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/eternity-summoner.webp"
+  },
+  {
+   "name": "Happy Chonky",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/happy-chonky.webp"
+  },
+  {
+   "name": "Cloudgatherer - Surging Gold",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/cloudgatherer-surging-gold.webp"
+  },
+  {
+   "name": "Chalk Spirit",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/chalk-spirit.webp"
+  },
+  {
+   "name": "Happy Chonky - Ember",
+   "category": "Fire",
+   "rarity": "Magic",
+   "description": "+ Fire Damage; + Fire Penetration; + Fire Area",
+   "icon": "./src/assets/tli/pactspirits/happy-chonky-ember.webp"
+  },
+  {
+   "name": "Winter Darer - Lava",
+   "category": "Fire",
+   "rarity": "Rare",
+   "description": "+ Fire Damage; + Fire Penetration; + Fire Area",
+   "icon": "./src/assets/tli/pactspirits/winter-darer-lava.webp"
+  },
+  {
+   "name": "Melting Flames",
+   "category": "Fire",
+   "rarity": "Legendary",
+   "description": "+ Fire Damage; + Fire Penetration; + Fire Area",
+   "icon": "./src/assets/tli/pactspirits/melting-flames.webp"
+  },
+  {
+   "name": "Awooawoo - White Mist",
+   "category": "Cold",
+   "rarity": "Magic",
+   "description": "Increases Cold Damage, Cold Penetration, and Max Frostbite Rating",
+   "icon": "./src/assets/tli/pactspirits/awooawoo-white-mist.webp"
+  },
+  {
+   "name": "Hell Cavalry - Crushed Ice",
+   "category": "Cold",
+   "rarity": "Rare",
+   "description": "Increases Cold Damage, Cold Penetration, and Max Frostbite Rating",
+   "icon": "./src/assets/tli/pactspirits/hell-cavalry-crushed-ice.webp"
+  },
+  {
+   "name": "Ice Puppet",
+   "category": "Cold",
+   "rarity": "Legendary",
+   "description": "Increases Cold Damage, Cold Penetration, and Max Frostbite Rating",
+   "icon": "./src/assets/tli/pactspirits/ice-puppet.webp"
+  },
+  {
+   "name": "Happy Chonky - Electrify",
+   "category": "Lightning",
+   "rarity": "Magic",
+   "description": "+ Lightning Damage; + Lightning Penetration; + Attack and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/happy-chonky-electrify.webp"
+  },
+  {
+   "name": "Hell Cavalry - Muffled Thunder",
+   "category": "Lightning",
+   "rarity": "Rare",
+   "description": "+ Lightning Damage; + Lightning Penetration; + Attack and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/hell-cavalry-muffled-thunder.webp"
+  },
+  {
+   "name": "Bitter Thunder",
+   "category": "Lightning",
+   "rarity": "Legendary",
+   "description": "+ Lightning Damage; + Lightning Penetration; + Attack and Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/bitter-thunder.webp"
+  },
+  {
+   "name": "Happy Chonky - Emerald",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/happy-chonky-emerald.webp"
+  },
+  {
+   "name": "Plaintive Ball of Thread - Gold Leaf",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/plaintive-ball-of-thread-gold-leaf.webp"
+  },
+  {
+   "name": "Starfish Chanter",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/starfish-chanter.webp"
+  },
+  {
+   "name": "Idling Weasel - Sparkle",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/idling-weasel-sparkle.webp"
+  },
+  {
+   "name": "Cloudgatherer - Sky's Dome",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/cloudgatherer-sky-s-dome.webp"
+  },
+  {
+   "name": "Kong",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/kong.webp"
+  },
+  {
+   "name": "Happy Chonky - Sun",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/happy-chonky-sun.webp"
+  },
+  {
+   "name": "Plaintive Ball of Thread - Frost",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/plaintive-ball-of-thread-frost.webp"
+  },
+  {
+   "name": "Corgi Fighter No.32",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/corgi-fighter-no-32.webp"
+  },
+  {
+   "name": "Spiny Snail - Cloud",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/spiny-snail-cloud.webp"
+  },
+  {
+   "name": "Hell Cavalry - Sea",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/hell-cavalry-sea.webp"
+  },
+  {
+   "name": "Heart-binding Rose",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/heart-binding-rose.webp"
+  },
+  {
+   "name": "Spiny Snail - Green",
+   "category": "Survival",
+   "rarity": "Magic",
+   "description": "Increases Elemental Resistance, Mana Restoration, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/spiny-snail-green.webp"
+  },
+  {
+   "name": "Winter Darer - Rock",
+   "category": "Survival",
+   "rarity": "Rare",
+   "description": "Increases Elemental Resistance, Mana Restoration, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/winter-darer-rock.webp"
+  },
+  {
+   "name": "Warbler of Plum Blossoms",
+   "category": "Survival",
+   "rarity": "Legendary",
+   "description": "Increases Elemental Resistance, Mana Restoration, and XP bonus",
+   "icon": "./src/assets/tli/pactspirits/warbler-of-plum-blossoms.webp"
+  },
+  {
+   "name": "Spiny Snail - Flame",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Increases damage, weakens the Cursed enemies, and has a Curse effect",
+   "icon": "./src/assets/tli/pactspirits/spiny-snail-flame.webp"
+  },
+  {
+   "name": "Winter Darer - Sky",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Increases damage, weakens the Cursed enemies, and has a Curse effect",
+   "icon": "./src/assets/tli/pactspirits/winter-darer-sky.webp"
+  },
+  {
+   "name": "Poisoned Omen",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Increases damage, weakens the Cursed enemies, and has a Curse effect",
+   "icon": "./src/assets/tli/pactspirits/poisoned-omen.webp"
+  },
+  {
+   "name": "Shocket",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/shocket.webp"
+  },
+  {
+   "name": "Letice",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/letice.webp"
+  },
+  {
+   "name": "Monument Knight",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/monument-knight.webp"
+  },
+  {
+   "name": "Shocket - Violet",
+   "category": "Persistent",
+   "rarity": "Magic",
+   "description": "Increases Reaping Cooldown, Damage Over Time, and Damage Affliction.",
+   "icon": "./src/assets/tli/pactspirits/shocket-violet.webp"
+  },
+  {
+   "name": "Letice - Flame",
+   "category": "Persistent",
+   "rarity": "Rare",
+   "description": "Increases Reaping Cooldown, Damage Over Time, and Damage Affliction.",
+   "icon": "./src/assets/tli/pactspirits/letice-flame.webp"
+  },
+  {
+   "name": "Abyssal King Soul",
+   "category": "Persistent",
+   "rarity": "Legendary",
+   "description": "Increases Reaping Cooldown, Damage Over Time, and Damage Affliction.",
+   "icon": "./src/assets/tli/pactspirits/abyssal-king-soul.webp"
+  },
+  {
+   "name": "Shocket - Pale",
+   "category": "Summon",
+   "rarity": "Magic",
+   "description": "Increases Spirit Magus seal removal, damage, and skill duration.",
+   "icon": "./src/assets/tli/pactspirits/shocket-pale.webp"
+  },
+  {
+   "name": "Letice - Amethyst",
+   "category": "Summon",
+   "rarity": "Rare",
+   "description": "Increases Spirit Magus seal removal, damage, and skill duration.",
+   "icon": "./src/assets/tli/pactspirits/letice-amethyst.webp"
+  },
+  {
+   "name": "Scale of Original Sin",
+   "category": "Summon",
+   "rarity": "Legendary",
+   "description": "Increases Spirit Magus seal removal, damage, and skill duration.",
+   "icon": "./src/assets/tli/pactspirits/scale-of-original-sin.webp"
+  },
+  {
+   "name": "Fluffhead Hare",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/fluffhead-hare.webp"
+  },
+  {
+   "name": "Shocket - Dark Night",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/shocket-dark-night.webp"
+  },
+  {
+   "name": "Letice - Frost",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/letice-frost.webp"
+  },
+  {
+   "name": "Shepherd",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/shepherd.webp"
+  },
+  {
+   "name": "Shocket - Green Leaf",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Increases Damage, Attack Block, Spell Block",
+   "icon": "./src/assets/tli/pactspirits/shocket-green-leaf.webp"
+  },
+  {
+   "name": "Letice - Withered Leaf",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Increases Damage, Attack Block, Spell Block",
+   "icon": "./src/assets/tli/pactspirits/letice-withered-leaf.webp"
+  },
+  {
+   "name": "Raging Sands of Eternal Night",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Increases Damage, Attack Block, Spell Block",
+   "icon": "./src/assets/tli/pactspirits/raging-sands-of-eternal-night.webp"
+  },
+  {
+   "name": "Awooawoo - Blue Sky",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Increases Damage, Erosion Resistance, and Crowd Control Effects",
+   "icon": "./src/assets/tli/pactspirits/awooawoo-blue-sky.webp"
+  },
+  {
+   "name": "Hell Cavalry - Twilight",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Increases Damage, Erosion Resistance, and Crowd Control Effects",
+   "icon": "./src/assets/tli/pactspirits/hell-cavalry-twilight.webp"
+  },
+  {
+   "name": "Witch Antelope of Lust",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Increases Damage, Erosion Resistance, and Crowd Control Effects",
+   "icon": "./src/assets/tli/pactspirits/witch-antelope-of-lust.webp"
+  },
+  {
+   "name": "Happy Chonky - Violet",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/happy-chonky-violet.webp"
+  },
+  {
+   "name": "First Mate of the Furious Sea - Silent Night",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/first-mate-of-the-furious-sea-silent-night.webp"
+  },
+  {
+   "name": "Mistville Orphan",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/mistville-orphan.webp"
+  },
+  {
+   "name": "Idling Weasel - Sandstone",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Increases Attack and Cast Speed, Lightning Damage, and Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/idling-weasel-sandstone.webp"
+  },
+  {
+   "name": "First Mate of the Furious Sea - Rock",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Increases Attack and Cast Speed, Lightning Damage, and Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/first-mate-of-the-furious-sea-rock.webp"
+  },
+  {
+   "name": "Backup Power",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Increases Attack and Cast Speed, Lightning Damage, and Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/backup-power.webp"
+  },
+  {
+   "name": "Luluri - Shallow Sea",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Warcry Duration, Warcry Skill Cooldown, Warcry Effect",
+   "icon": "./src/assets/tli/pactspirits/luluri-shallow-sea.webp"
+  },
+  {
+   "name": "First Mate of the Furious Sea - Sky",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Warcry Duration, Warcry Skill Cooldown, Warcry Effect",
+   "icon": "./src/assets/tli/pactspirits/first-mate-of-the-furious-sea-sky.webp"
+  },
+  {
+   "name": "Captain Kitty of the Furious Sea",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Warcry Duration, Warcry Skill Cooldown, Warcry Effect",
+   "icon": "./src/assets/tli/pactspirits/captain-kitty-of-the-furious-sea.webp"
+  },
+  {
+   "name": "Feasting Samurai - Honey",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Knockback Distance, Projectile Speed, Projectile Damage",
+   "icon": "./src/assets/tli/pactspirits/feasting-samurai-honey.webp"
+  },
+  {
+   "name": "Dragon Plant - Truffle",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Knockback Distance, Projectile Speed, Projectile Damage",
+   "icon": "./src/assets/tli/pactspirits/dragon-plant-truffle.webp"
+  },
+  {
+   "name": "Iron Lion",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Knockback Distance, Projectile Speed, Projectile Damage",
+   "icon": "./src/assets/tli/pactspirits/iron-lion.webp"
+  },
+  {
+   "name": "Feasting Samurai",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/feasting-samurai.webp"
+  },
+  {
+   "name": "Dragon Plant",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/dragon-plant.webp"
+  },
+  {
+   "name": "Alice 1",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/alice-1.webp"
+  },
+  {
+   "name": "Feasting Samurai - Mint",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/feasting-samurai-mint.webp"
+  },
+  {
+   "name": "Dragon Plant - Lettuce",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/dragon-plant-lettuce.webp"
+  },
+  {
+   "name": "Rainbowpaint Owl",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/rainbowpaint-owl.webp"
+  },
+  {
+   "name": "Feasting Samurai - Orange",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Increases Attack and Cast Speed, Channeled Damage, and Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/feasting-samurai-orange.webp"
+  },
+  {
+   "name": "Dragon Plant - Kale",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Increases Attack and Cast Speed, Channeled Damage, and Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/dragon-plant-kale.webp"
+  },
+  {
+   "name": "Swaying Bonnie",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Increases Attack and Cast Speed, Channeled Damage, and Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/swaying-bonnie.webp"
+  },
+  {
+   "name": "Feasting Samurai - Garlic",
+   "category": "Summon",
+   "rarity": "Magic",
+   "description": "Servant Damage, Servant Damage, Servant Speed",
+   "icon": "./src/assets/tli/pactspirits/feasting-samurai-garlic.webp"
+  },
+  {
+   "name": "Dragon Plant - Onion",
+   "category": "Summon",
+   "rarity": "Rare",
+   "description": "Servant Damage, Servant Damage, Servant Speed",
+   "icon": "./src/assets/tli/pactspirits/dragon-plant-onion.webp"
+  },
+  {
+   "name": "Sprite of Silent Vale",
+   "category": "Summon",
+   "rarity": "Legendary",
+   "description": "Servant Damage, Servant Damage, Servant Speed",
+   "icon": "./src/assets/tli/pactspirits/sprite-of-silent-vale.webp"
+  },
+  {
+   "name": "Sprouting Grass",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/sprouting-grass.webp"
+  },
+  {
+   "name": "Benign Bug - Barbie Pink",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/benign-bug-barbie-pink.webp"
+  },
+  {
+   "name": "Jestress",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/jestress.webp"
+  },
+  {
+   "name": "Sprouting Grass - Purple Sand",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/sprouting-grass-purple-sand.webp"
+  },
+  {
+   "name": "Benign Bug",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/benign-bug.webp"
+  },
+  {
+   "name": "Doro-Doro Dorothy",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/doro-doro-dorothy.webp"
+  },
+  {
+   "name": "Sprouting Grass - White Porcelain",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/sprouting-grass-white-porcelain.webp"
+  },
+  {
+   "name": "Benign Bug - Merciless Silver",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/benign-bug-merciless-silver.webp"
+  },
+  {
+   "name": "Moonshadow Guide",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/moonshadow-guide.webp"
+  },
+  {
+   "name": "Sprouting Grass - Green Porcelain",
+   "category": "Erosion",
+   "rarity": "Magic",
+   "description": "Erosion Damage, Erosion Damage, Erosion Penetration",
+   "icon": "./src/assets/tli/pactspirits/sprouting-grass-green-porcelain.webp"
+  },
+  {
+   "name": "Benign Bug - Ghost Light Yellow",
+   "category": "Erosion",
+   "rarity": "Rare",
+   "description": "Erosion Damage, Erosion Damage, Erosion Penetration",
+   "icon": "./src/assets/tli/pactspirits/benign-bug-ghost-light-yellow.webp"
+  },
+  {
+   "name": "Portrait of a Fallen Saintess",
+   "category": "Erosion",
+   "rarity": "Legendary",
+   "description": "Erosion Damage, Erosion Damage, Erosion Penetration",
+   "icon": "./src/assets/tli/pactspirits/portrait-of-a-fallen-saintess.webp"
+  },
+  {
+   "name": "Lumidrake",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/lumidrake.webp"
+  },
+  {
+   "name": "Shro-Shroom",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/shro-shroom.webp"
+  },
+  {
+   "name": "Prof. SOURCE",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/prof-source.webp"
+  },
+  {
+   "name": "Sprouting Grass - Black Porcelain",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/sprouting-grass-black-porcelain.webp"
+  },
+  {
+   "name": "Shro-Shroom - Boletus",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/shro-shroom-boletus.webp"
+  },
+  {
+   "name": "Valkyrie's Night Patrol",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/valkyrie-s-night-patrol.webp"
+  },
+  {
+   "name": "Lumidrake - Fluorescence",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/lumidrake-fluorescence.webp"
+  },
+  {
+   "name": "Benign Bug - Tolerant Green",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/benign-bug-tolerant-green.webp"
+  },
+  {
+   "name": "Azure Gunslinger",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/azure-gunslinger.webp"
+  },
+  {
+   "name": "Lumidrake - Glow",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/lumidrake-glow.webp"
+  },
+  {
+   "name": "Shro-Shroom - Lurid Bolete",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/shro-shroom-lurid-bolete.webp"
+  },
+  {
+   "name": "Key of Overrealm",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/key-of-overrealm.webp"
+  },
+  {
+   "name": "Lumidrake - Aurora",
+   "category": "Spell",
+   "rarity": "Magic",
+   "description": "Spell Damage, Spell Critical Strike, Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/lumidrake-aurora.webp"
+  },
+  {
+   "name": "Shro-Shroom - Oyster Mushroom",
+   "category": "Spell",
+   "rarity": "Rare",
+   "description": "Spell Damage, Spell Critical Strike, Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/shro-shroom-oyster-mushroom.webp"
+  },
+  {
+   "name": "Squiddle",
+   "category": "Spell",
+   "rarity": "Legendary",
+   "description": "Spell Damage, Spell Critical Strike, Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/squiddle.webp"
+  },
+  {
+   "name": "Lumidrake - Candlelight",
+   "category": "Attack",
+   "rarity": "Magic",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/lumidrake-candlelight.webp"
+  },
+  {
+   "name": "Shro-Shroom - Gloom Shroom",
+   "category": "Attack",
+   "rarity": "Rare",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/shro-shroom-gloom-shroom.webp"
+  },
+  {
+   "name": "Kitty Express",
+   "category": "Attack",
+   "rarity": "Legendary",
+   "description": "Attack Damage, Attack Critical Strike, and Attack Speed",
+   "icon": "./src/assets/tli/pactspirits/kitty-express.webp"
+  },
+  {
+   "name": "Lumidrake - Flare",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/lumidrake-flare.webp"
+  },
+  {
+   "name": "Bird Nest",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/bird-nest.webp"
+  },
+  {
+   "name": "Intern Shelley",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/intern-shelley.webp"
+  },
+  {
+   "name": "Meowth",
+   "category": "Elixir",
+   "rarity": "Magic",
+   "description": "Damage, Damage, Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/meowth.webp"
+  },
+  {
+   "name": "Miss Melancholy",
+   "category": "Elixir",
+   "rarity": "Rare",
+   "description": "Damage, Damage, Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/miss-melancholy.webp"
+  },
+  {
+   "name": "Elixir Fairies",
+   "category": "Elixir",
+   "rarity": "Legendary",
+   "description": "Damage, Damage, Movement Speed",
+   "icon": "./src/assets/tli/pactspirits/elixir-fairies.webp"
+  },
+  {
+   "name": "Meowth - Violet",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/meowth-violet.webp"
+  },
+  {
+   "name": "Miss Melancholy - Cyan",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/miss-melancholy-cyan.webp"
+  },
+  {
+   "name": "Avatar of Moon",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/avatar-of-moon.webp"
+  },
+  {
+   "name": "Meowth - Nightfire",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/meowth-nightfire.webp"
+  },
+  {
+   "name": "Miss Melancholy - Pink",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/miss-melancholy-pink.webp"
+  },
+  {
+   "name": "Twilight Sparks",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/twilight-sparks.webp"
+  },
+  {
+   "name": "Meowth - Jade",
+   "category": "Spell",
+   "rarity": "Magic",
+   "description": "Terra Damage, Terra Charge, Terra Area",
+   "icon": "./src/assets/tli/pactspirits/meowth-jade.webp"
+  },
+  {
+   "name": "Miss Melancholy - Bone",
+   "category": "Spell",
+   "rarity": "Rare",
+   "description": "Terra Damage, Terra Charge, Terra Area",
+   "icon": "./src/assets/tli/pactspirits/miss-melancholy-bone.webp"
+  },
+  {
+   "name": "Icemirror",
+   "category": "Spell",
+   "rarity": "Legendary",
+   "description": "Terra Damage, Terra Charge, Terra Area",
+   "icon": "./src/assets/tli/pactspirits/icemirror.webp"
+  },
+  {
+   "name": "Meowth - Aurora",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/meowth-aurora.webp"
+  },
+  {
+   "name": "Miss Melancholy - Azure",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/miss-melancholy-azure.webp"
+  },
+  {
+   "name": "Lady Obituary",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/lady-obituary.webp"
+  },
+  {
+   "name": "Ripplepop",
+   "category": "Spell",
+   "rarity": "Magic",
+   "description": "Spell Damage, Spell Critical Strike, Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/ripplepop.webp"
+  },
+  {
+   "name": "Heartbloom",
+   "category": "Spell",
+   "rarity": "Rare",
+   "description": "Spell Damage, Spell Critical Strike, Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/heartbloom.webp"
+  },
+  {
+   "name": "Witch of the Night",
+   "category": "Spell",
+   "rarity": "Legendary",
+   "description": "Spell Damage, Spell Critical Strike, Cast Speed",
+   "icon": "./src/assets/tli/pactspirits/witch-of-the-night.webp"
+  },
+  {
+   "name": "Ripplepop - Taro",
+   "category": "Drop",
+   "rarity": "Magic",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/ripplepop-taro.webp"
+  },
+  {
+   "name": "Heartbloom - Iris",
+   "category": "Drop",
+   "rarity": "Rare",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/heartbloom-iris.webp"
+  },
+  {
+   "name": "Twin Inquisitors",
+   "category": "Drop",
+   "rarity": "Legendary",
+   "description": "Increases Drop Quantity",
+   "icon": "./src/assets/tli/pactspirits/twin-inquisitors.webp"
+  }
+ ]
+}

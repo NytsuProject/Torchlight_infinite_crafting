@@ -1,0 +1,1944 @@
+{
+ "fuente": "TLI-Dummy-Lab skill-timing",
+ "contar": 289,
+ "skills": {
+  "Leap Attack": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 2,
+   "range": null
+  },
+  "Ice Shot": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Hammer of Ash": {
+   "useTime": 0.2,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Chromatic Shot": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Resurrection Warcry": {
+   "useTime": 0.8,
+   "speedType": "type-3",
+   "cooldown": 8,
+   "manaCost": 10,
+   "range": 200
+  },
+  "Whirlwind": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 300
+  },
+  "Focused Slash": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Stoneskin": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Thundercloud": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 200
+  },
+  "Blink": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 3,
+   "manaCost": 8,
+   "range": 1000
+  },
+  "Bombard": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 1300
+  },
+  "Shadow Shot": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Shadow Swamp": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Marked Rain of Arrows": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Bull's Rage": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 10,
+   "manaCost": null,
+   "range": 200
+  },
+  "Shadow Dash": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 3,
+   "manaCost": 8,
+   "range": 800
+  },
+  "Frost Shield": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 150
+  },
+  "Rocket Jump": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 2,
+   "range": null
+  },
+  "Split Firebolt": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Blizzard": {
+   "useTime": 0.9,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Obscure": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Mana Boil": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 10,
+   "manaCost": null,
+   "range": 200
+  },
+  "Frost Impact": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 370
+  },
+  "Path of Flames": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 200
+  },
+  "Berserking Blade": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Charged Pummel": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 550
+  },
+  "Chain Lightning": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Double Thrusts": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Mind Control": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 800
+  },
+  "Ring of Ice": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 500
+  },
+  "Split Shot": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Flame Slash": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Icy Blade": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Frost Spike": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Wilt Spike": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Lightning Shot": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Corrosive Shot": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Burning Shot": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Electrifying Shot": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Corrosive Throw": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Inexhaustible Barrage": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Rain of Arrows": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Savage Charge": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 500
+  },
+  "Ice Lances": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Sparkle": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 450
+  },
+  "Ring of Blades": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0.2,
+   "manaCost": 8,
+   "range": 1200
+  },
+  "Flame Core": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Lightning Storm": {
+   "useTime": 1,
+   "speedType": "cast-speed",
+   "cooldown": 2,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Flame Jet": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Frost Terra": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Scorching Beam": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 1000
+  },
+  "Wilting Beam": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 800
+  },
+  "Frigid Transmission": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 3,
+   "manaCost": 8,
+   "range": 1000
+  },
+  "Forced Start": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Aegis of Fire": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Delayed Pain": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Defensive Buffer": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Brisk Wind": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Burst of Anger": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Scorching Pulse": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 5,
+   "manaCost": 15,
+   "range": 400
+  },
+  "Fixate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 800
+  },
+  "Secret Origin Unleash": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Aim": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Swiftness Dew": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Groundshaker": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Focused Shot": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Fire Burst": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Thunderbolt Overload": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Fearless Warcry": {
+   "useTime": 0.8,
+   "speedType": "type-3",
+   "cooldown": 8,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Raging Warcry": {
+   "useTime": 0.8,
+   "speedType": "type-3",
+   "cooldown": 8,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Charging Warcry": {
+   "useTime": 0.8,
+   "speedType": "type-3",
+   "cooldown": 8,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Black Hole": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Summon Machine Guard": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Summon Spider Tank": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Timid": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Electrocute": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Vulnerability": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Scorch": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Entangled Pain": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Biting Cold": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Corruption": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Life Tonic": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Mana Tonic": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Elemental Shock": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 500
+  },
+  "Machine Army": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 500
+  },
+  "Prayer": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Dark Gate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 5,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Thunderlight Bond": {
+   "useTime": 0.6,
+   "speedType": "cast-speed",
+   "cooldown": 3,
+   "manaCost": 15,
+   "range": 400
+  },
+  "Arcane Circle": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 0
+  },
+  "Ice Bond": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 1,
+   "manaCost": 15,
+   "range": 1500
+  },
+  "Thirst Dew": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 0
+  },
+  "Reform": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 0
+  },
+  "Centralized Loading": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 1,
+   "manaCost": 2,
+   "range": null
+  },
+  "Blink Arrow": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 1,
+   "manaCost": 2,
+   "range": null
+  },
+  "Swift Shadow Raid": {
+   "useTime": 0.25,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 2,
+   "range": null
+  },
+  "Safeguard Ring": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 1000
+  },
+  "Icebound Beam": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 800
+  },
+  "Spiral Strike": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 2,
+   "range": null
+  },
+  "Compound Tonic": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 0
+  },
+  "Moon Strike": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 650
+  },
+  "Howling Gale": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Blazing Bullet": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Thunder Slash": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Thunder Spike": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 650
+  },
+  "Haunting Abomination": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Frost Core": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Thunder Core": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Ghost Blade Einherjar": {
+   "useTime": 0.8,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Arrow Einherjar": {
+   "useTime": 0.8,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 2000
+  },
+  "Summon Grim Phantom": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 5,
+   "manaCost": 8
+  },
+  "Overpower": {
+   "useTime": 0.7,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Onslaught Punch": {
+   "useTime": 0.8,
+   "speedType": "attack-speed",
+   "cooldown": 0.1,
+   "manaCost": null
+  },
+  "Aimed Shot": {
+   "useTime": 0.7,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Blazing Dance": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Blazing Spin": {
+   "useTime": 0.6,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": null
+  },
+  "Blazing Incineration": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Molten Rising": {
+   "useTime": 1.5,
+   "speedType": "cast-speed",
+   "cooldown": 8,
+   "manaCost": null
+  },
+  "Glacier Ripples": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Frost Release": {
+   "useTime": 0.6,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": null
+  },
+  "Permafrost Cast": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Ice Earthshaker": {
+   "useTime": 1.5,
+   "speedType": "cast-speed",
+   "cooldown": 8,
+   "manaCost": null
+  },
+  "Lightning Star": {
+   "useTime": 0.8,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Thunderlight Arrow": {
+   "useTime": 0.8,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Thundercloud Surge": {
+   "useTime": 0.6,
+   "speedType": "attack-speed",
+   "cooldown": 10,
+   "manaCost": null
+  },
+  "Lightning Surge": {
+   "useTime": 1.5,
+   "speedType": "attack-speed",
+   "cooldown": 8,
+   "manaCost": null
+  },
+  "High Energy Beam": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Destructive Light Cannon": {
+   "useTime": 1,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Whirlwind Blade": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0.8,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Lightning Beam": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 9999
+  },
+  "Speed Phantom": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 3,
+   "manaCost": 8,
+   "range": 1300
+  },
+  "Archery Bond": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 6,
+   "manaCost": 15,
+   "range": 1000
+  },
+  "Nourishment of Life": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 0
+  },
+  "Dazzling Bloom": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Star Stalker": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Harmonious Field": {
+   "useTime": 0.333,
+   "speedType": "cast-speed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Shackles of Malice": {
+   "useTime": 1,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Shattered Stone": {
+   "useTime": 0.8,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Gold Rush": {
+   "useTime": 0.6,
+   "speedType": "attack-speed",
+   "cooldown": 10,
+   "manaCost": null
+  },
+  "Rock Blast": {
+   "useTime": 0.4,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Towering Mountains": {
+   "useTime": 1.5,
+   "speedType": "attack-speed",
+   "cooldown": 8,
+   "manaCost": null
+  },
+  "Scattered Mud": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Withering Payback": {
+   "useTime": 0.6,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": null
+  },
+  "Bleak Grass": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "World of Thorns": {
+   "useTime": 1.5,
+   "speedType": "cast-speed",
+   "cooldown": 8,
+   "manaCost": null
+  },
+  "Rising Edge": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": 15,
+   "range": 0
+  },
+  "Crescent Slash": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 700
+  },
+  "Serpent Beam": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Gale Slash": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 700
+  },
+  "Spectral Slash": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 5,
+   "range": 700
+  },
+  "Vendetta": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 3,
+   "manaCost": null,
+   "range": 900
+  },
+  "Shockwave Warcry": {
+   "useTime": 0.8,
+   "speedType": "type-3",
+   "cooldown": 8,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Endless Vendetta": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 10,
+   "manaCost": null,
+   "range": 800
+  },
+  "Frostclaw": {
+   "useTime": 1,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Firebird": {
+   "useTime": 1,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": 8
+  },
+  "Earthshatter": {
+   "useTime": 1.8,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Aember Rain": {
+   "useTime": 1,
+   "speedType": "cast-speed",
+   "cooldown": 2,
+   "manaCost": 8
+  },
+  "Molten Barrage": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 12,
+   "manaCost": 8
+  },
+  "All-Out Volley": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Rockfall": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Thunderfall": {
+   "useTime": 1.2,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Kinetic Thrust": {
+   "useTime": 0.7,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Groundslam": {
+   "useTime": 1.5,
+   "speedType": "attack-speed",
+   "cooldown": 10,
+   "manaCost": 8
+  },
+  "Overstrike": {
+   "useTime": 0.7,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Searing Crush": {
+   "useTime": 2.4,
+   "speedType": "attack-speed",
+   "cooldown": 10,
+   "manaCost": 8
+  },
+  "Sweep": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Rootsurge": {
+   "useTime": 1,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": 8
+  },
+  "Blitz Strike": {
+   "useTime": 1.2,
+   "speedType": "attack-speed",
+   "cooldown": 8,
+   "manaCost": 8
+  },
+  "Burst Hammer": {
+   "useTime": 1.2,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Firebomb": {
+   "useTime": 1.233,
+   "speedType": "cast-speed",
+   "cooldown": 15,
+   "manaCost": 8
+  },
+  "Pyromania": {
+   "useTime": 1.2,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Flickering Shadow": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Sin of the Fallen": {
+   "useTime": 1.2,
+   "speedType": "attack-speed",
+   "cooldown": 10,
+   "manaCost": 8
+  },
+  "Blade of Glory": {
+   "useTime": 0.8,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "High Court Covenant": {
+   "useTime": 1.15,
+   "speedType": "attack-speed",
+   "cooldown": 8,
+   "manaCost": 8
+  },
+  "Ravaging Slash": {
+   "useTime": 1.2,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Auric Shot": {
+   "useTime": 1.2,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Gravelshot": {
+   "useTime": 1.1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Divine Judgment": {
+   "useTime": 1.2,
+   "speedType": "cast-speed",
+   "cooldown": 10,
+   "manaCost": 8
+  },
+  "Javelin of Judgment": {
+   "useTime": 1.2,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Spikeburst": {
+   "useTime": 1.1,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Tailsweep": {
+   "useTime": 1,
+   "speedType": "attack-speed",
+   "cooldown": 4,
+   "manaCost": 8
+  },
+  "Impaling Thrust": {
+   "useTime": 1.2,
+   "speedType": "attack-speed",
+   "cooldown": 10,
+   "manaCost": 8
+  },
+  "Twinstrike": {
+   "useTime": 0.8,
+   "speedType": "attack-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Undercurrent": {
+   "useTime": 1,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8
+  },
+  "Resistance Dew": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Steadfast Dew": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Nimbleness Dew": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Tenacity Dew": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Tortoise Shell Distillate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Scorpion Stinger Distillate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Putrid Toad Distillate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Saltpeter Mushroom Distillate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Fire Lizard Distillate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "White Rhino Distillate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Thunder Wood Distillate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Ominous": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 15,
+   "range": 2000
+  },
+  "Thornfield": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Tidewell": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Fallen Star": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Storm Field": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Nether Grasp": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Commanding Warcry": {
+   "useTime": 0.8,
+   "speedType": "type-3",
+   "cooldown": 8,
+   "manaCost": 15,
+   "range": 200
+  },
+  "Agony Dew": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Prism Butterfly Distillate": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0.5,
+   "manaCost": null,
+   "range": 200
+  },
+  "Fearless": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Weapon Amplification": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Rejuvenation": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Electric Conversion": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Frigid Domain": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Nimbleness": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Spell Amplification": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Energy Fortress": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Magical Source": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise Projectiles": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Elemental Resistance": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Swiftness": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Deep Pain": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Erosion Amplification": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Charged Flames": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Steadfast": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Summon Fire Magus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Summon Frost Magus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Summon Thunder Magus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Acuteness Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Corrosion Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Ice Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Thunder Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Flame Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Summon Rock Magus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Summon Erosion Magus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null
+  },
+  "Radical Order": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Cruelty": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Domain Expansion": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Ailment Amplification": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Fearless": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Weapon Amplification": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Rejuvenation": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Electric Conversion": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Frigid Domain": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Nimbleness": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Spell Amplification": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Energy Fortress": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Magical Source": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Precise Projectiles": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Elemental Resistance": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Swiftness": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Deep Pain": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Erosion Amplification": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Charged Flames": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Steadfast": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Acuteness Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Precise: Corrosion Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Precise: Ice Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Precise: Thunder Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Precise: Flame Focus": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Precise: Radical Order": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Cruelty": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Domain Expansion": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Precise: Ailment Amplification": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 0,
+   "manaCost": null,
+   "range": 0
+  },
+  "Voltaic Ripple": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 2,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Psionic Missile": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Homing Frost Bolt": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Forking Thunder": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Moon's Dawn": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Blazing Meteor": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Hound's Fangs": {
+   "useTime": 0.65,
+   "speedType": "cast-speed",
+   "cooldown": 0,
+   "manaCost": 8,
+   "range": 2000
+  },
+  "Stasis Vault": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 16,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Supreme Descent": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 3.3,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Selves of All Realms": {
+   "useTime": 1,
+   "speedType": "fixed",
+   "cooldown": 16,
+   "manaCost": null,
+   "range": 2000
+  },
+  "Module: Goblin Priest": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Trog 2nd General": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Nether Bulwark": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Dwarven Automaton": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Trog Mage": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Goblin Priest of Elements": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Medium Ember Automaton": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Huge Ember Automaton": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Ent Great Elder": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Ratlin Stormer Captain": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Chief Machinist": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Lean Phantom": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: God of Swords": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Tyrant": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Ichi Storm": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Sand Giant": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Einherjar Elder Sage": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Aember Winged Beast": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Punisher": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  },
+  "Module: Eumbra Corroder": {
+   "useTime": 0.8,
+   "speedType": "cast-speed",
+   "cooldown": 4,
+   "manaCost": null
+  }
+ }
+}
