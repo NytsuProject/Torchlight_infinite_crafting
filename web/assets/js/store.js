@@ -56,17 +56,24 @@
             try { this.builds.push(Model.normalizeBuild(record, this.catalog)); }
             catch (error) { this.loadErrors.push(error.message); }
           });
-          return;
         } catch (error) {
           this.loadErrors.push(`No se pudo leer la biblioteca: ${error.message}`);
         }
       }
-      // Seed once from the repository's real community examples. They remain
+      // Seed/merge from the repository's real community examples. They remain
       // read-only and can be duplicated into an editable local copy.
+      // Builds stored locally take precedence; new community examples that are
+      // not present yet (by id) are merged in so updates to data.js surface.
       const examples = this.data.builds && Array.isArray(this.data.builds.builds) ? this.data.builds.builds : [];
+      const knownIds = new Set(this.builds.map(build => build.id));
       examples.forEach(example => {
-        try { this.builds.push(Model.normalizeBuild(example, this.catalog)); }
-        catch (error) { this.loadErrors.push(error.message); }
+        try {
+          const record = Model.normalizeBuild(example, this.catalog);
+          if (!knownIds.has(record.id)) {
+            this.builds.push(record);
+            knownIds.add(record.id);
+          }
+        } catch (error) { this.loadErrors.push(error.message); }
       });
       this.persist();
     }
