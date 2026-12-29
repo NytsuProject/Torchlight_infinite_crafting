@@ -1213,58 +1213,67 @@ window.TLI_DATA = {
           }
         ],
         "talents": {
-          "pointsAvailable": 101,
+          "pointsAvailable": 18,
           "mode": "full",
           "trees": [
             {
               "id": "Goddess of Knowledge",
               "name": "Goddess of Knowledge",
-              "points": 24,
+              "points": 6,
+              "nodes": [],
               "coreTalents": [
-                "Peculiar Vibe",
-                "Chilly"
-              ],
-              "nodes": [
-                "Peculiar Vibe",
-                "Chilly"
+                {
+                  "nodeId": "Goddess_of_Knowledge:core:peculiar_vibe",
+                  "points": 3
+                },
+                {
+                  "nodeId": "Goddess_of_Knowledge:core:chilly",
+                  "points": 3
+                }
               ]
             },
             {
               "id": "Prophet",
               "name": "Prophet",
-              "points": 24,
+              "points": 6,
+              "nodes": [],
               "coreTalents": [
-                "Frostbitten",
-                "Extreme Coldness"
-              ],
-              "nodes": [
-                "Frostbitten",
-                "Extreme Coldness"
+                {
+                  "nodeId": "Prophet:core:frostbitten",
+                  "points": 3
+                },
+                {
+                  "nodeId": "Prophet:core:extreme_coldness",
+                  "points": 3
+                }
               ]
             },
             {
               "id": "Marksman",
               "name": "Marksman",
-              "points": 24,
+              "points": 3,
+              "nodes": [],
               "coreTalents": [
-                "Gale"
-              ],
-              "nodes": [
-                "Gale"
+                {
+                  "nodeId": "Marksman:core:gale",
+                  "points": 3
+                }
               ]
             },
             {
               "id": "Lich",
               "name": "Lich",
-              "points": 29,
+              "points": 3,
+              "nodes": [],
               "coreTalents": [
-                "Off The Beaten Track"
-              ],
-              "nodes": [
-                "Off The Beaten Track"
+                {
+                  "nodeId": "Lich:core:off_the_beaten_track",
+                  "points": 3
+                }
               ]
             }
-          ]
+          ],
+          "unmapped": []
         },
         "talent_nodes_detalle": {
           "Extreme Coldness": "+50 Max Frostbite Rating; solo Cold Damage",

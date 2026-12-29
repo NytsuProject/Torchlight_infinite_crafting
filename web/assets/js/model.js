@@ -325,6 +325,17 @@
       merged.equipment.slots = asArray(merged.equipment.slots).length ? merged.equipment.slots : defaultSlots();
       merged.equipment.items = asObject(merged.equipment.items);
       merged.equipment.unassigned = asArray(merged.equipment.unassigned);
+      // Equipment items may be stored by base/legendary id with only baseName or
+      // mods — fill a display name so the inspector never renders "undefined".
+      Object.values(merged.equipment.items).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        if (!item.name) {
+          item.name = item.baseName || (item.baseId || "").replace(/^(base|legendary):/, "").replace(/_/g, " ") || "Equipamiento";
+        }
+        if (!Array.isArray(item.affixes) && Array.isArray(item.mods)) {
+          item.affixes = item.mods;
+        }
+      });
       merged.talents.trees = asArray(merged.talents.trees);
       merged.skills = asArray(merged.skills);
       merged.systems = Object.assign({ pactspirits: [], divinitySlates: [], kismets: [], memories: [], followers: [] }, clone(merged.systems || {}));
