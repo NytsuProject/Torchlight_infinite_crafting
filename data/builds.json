@@ -1,11 +1,12 @@
 {
   "visto_en": "2026-12-29",
-  "nota": "Builds de EJEMPLO anclados a fuentes de tier list de SS14. Los numeros de estimacion son PENDIENTES hasta correr verificacion_matematica + simulacion_teorica con datos reales de affixes. No usar como guia final sin validar contra patch notes vigentes.",
+  "nota": "Builds de EJEMPLO anclados a fuentes de tier list de SS14. Los numeros de estimacion son PENDIENTE hasta correr verificacion matematica y simulacion con datos reales de affixes. No usar como guia final sin validar contra patch notes vigentes.",
   "builds": [
     {
       "id": "youga3_hounds_fangs",
       "hero": "Youga",
       "trait": "The Ultimate One",
+      "trait_id": "youga3",
       "tier": "S",
       "tier_tipo": "community_snapshot",
       "stage": ["league_start", "endgame"],
@@ -28,9 +29,33 @@
       "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
     },
     {
+      "id": "youga3_dynasty",
+      "hero": "Youga",
+      "trait": "The Ultimate One",
+      "trait_id": "youga3",
+      "tier": "S",
+      "tier_tipo": "community_snapshot",
+      "stage": ["league_start"],
+      "key_skill": "Spacetime Dictator (projectiles + time manipulation)",
+      "fuentes": ["tlifaq", "vhpg"],
+      "notas": "Rama Dictator: proyectiles y manipulacion temporal; puede 'stave off death'.",
+      "componentes": {
+        "active_skills": ["PENDIENTE"],
+        "support_skills": ["PENDIENTE"],
+        "pactspirits": ["PENDIENTE"],
+        "divinity_slates": ["PENDIENTE"],
+        "legendary_gear": ["On the Sublime (wand, SS14)"],
+        "followers": ["PENDIENTE"],
+        "scaling": {"primary": "spell", "tags": ["Spell", "Projectile"]}
+      },
+      "skill": {"base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": 1.0, "skill_type": "spell", "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 21},
+      "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
+    },
+    {
       "id": "erika1_wind_stalker",
       "hero": "Erika",
       "trait": "Wind Stalker",
+      "trait_id": "erika1",
       "tier": "S",
       "tier_tipo": "community_snapshot",
       "stage": ["league_start", "mapping"],
@@ -46,10 +71,78 @@
         "followers": ["PENDIENTE"],
         "scaling": {"primary": "attack", "tags": ["Attack", "Melee"]}
       },
-      "skill": {
-        "base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": "PENDIENTE", "skill_type": "attack",
-        "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 20
+      "skill": {"base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": "PENDIENTE", "skill_type": "attack", "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 20},
+      "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
+    },
+    {
+      "id": "gemma2_frostbitten_heart",
+      "hero": "Gemma",
+      "trait": "Frostbitten Heart",
+      "trait_id": "gemma2",
+      "tier": "A",
+      "tier_tipo": "community_snapshot",
+      "stage": ["mapping", "bossing"],
+      "key_skill": "Cold Energy / Cold Pulse",
+      "fuentes": ["tlifaq", "vhpg"],
+      "notas": "Cold damage y control. No afectada por el nerf a freeze rings segun pruebas.",
+      "componentes": {
+        "active_skills": ["PENDIENTE"],
+        "support_skills": ["PENDIENTE"],
+        "pactspirits": ["PENDIENTE"],
+        "divinity_slates": ["PENDIENTE"],
+        "legendary_gear": ["PENDIENTE"],
+        "followers": ["PENDIENTE"],
+        "scaling": {"primary": "spell", "tags": ["Cold", "Spell"]}
       },
+      "skill": {"base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": 1.0, "skill_type": "spell", "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 20},
+      "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
+    },
+    {
+      "id": "selena2_dance_of_the_deep",
+      "hero": "Selena",
+      "trait": "Dance of the Deep",
+      "trait_id": "selena2",
+      "tier": "A",
+      "tier_tipo": "community_snapshot",
+      "afectado_dic2026": true,
+      "stage": ["mapping", "endgame"],
+      "key_skill": "Terra Skills automatizados",
+      "fuentes": ["tlifaq", "vhpg"],
+      "notas": "NERF dic-2026: Terra skill dmg +0-20% -> -20-0% en low trait. Recalcular tras parche.",
+      "componentes": {
+        "active_skills": ["PENDIENTE"],
+        "support_skills": ["PENDIENTE"],
+        "pactspirits": ["PENDIENTE"],
+        "divinity_slates": ["PENDIENTE"],
+        "legendary_gear": ["PENDIENTE"],
+        "followers": ["PENDIENTE"],
+        "scaling": {"primary": "spell", "tags": ["Terra", "Spell"]}
+      },
+      "skill": {"base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": 1.0, "skill_type": "spell", "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 20},
+      "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
+    },
+    {
+      "id": "rehan2_seething_silhouette",
+      "hero": "Rehan",
+      "trait": "Seething Silhouette",
+      "trait_id": "rehan2",
+      "tier": "A",
+      "tier_tipo": "community_snapshot",
+      "afectado_dic2026": true,
+      "stage": ["league_start", "endgame"],
+      "key_skill": "Melee + spirit copy",
+      "fuentes": ["tlifaq", "vhpg"],
+      "notas": "NERF dic-2026: Berserk dmg +20-44% -> +10-34%; Fury's Onslaught 50-78% -> 40-68%.",
+      "componentes": {
+        "active_skills": ["PENDIENTE"],
+        "support_skills": ["PENDIENTE"],
+        "pactspirits": ["PENDIENTE"],
+        "divinity_slates": ["PENDIENTE"],
+        "legendary_gear": ["PENDIENTE"],
+        "followers": ["PENDIENTE"],
+        "scaling": {"primary": "attack", "tags": ["Melee", "Attack"]}
+      },
+      "skill": {"base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": "PENDIENTE", "skill_type": "attack", "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 20},
       "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
     }
   ]

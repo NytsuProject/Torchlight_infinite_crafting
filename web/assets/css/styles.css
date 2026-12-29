@@ -123,3 +123,9 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .kpi .box{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px; min-width:140px}
 .kpi .box .n{font-size:24px; font-weight:800}
 .kpi .box .l{font-size:12px; color:var(--muted)}
+
+/* Tier list (pestaña Novedades SS14) */
+.tier-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--card, #1b1d24); border: 1px solid var(--border, #2a2d38); border-radius: 999px; padding: 6px 10px; font-size: 13px; }
+.tier-letter { display: inline-block; margin-left: 6px; font-weight: 800; color: var(--accent); }
+.tag.nerf { background: #3a1518; color: #ff9a9a; border: 1px solid #6b2226; }

@@ -1,0 +1,26 @@
+{
+  "visto_en": "2026-12-29",
+  "temporada": "SS14 Tartarus",
+  "tipo": "community_snapshot",
+  "fuente": ["tlifaq", "vhpg"],
+  "confianza": "media",
+  "nota": "Tier list de comunidad (snapshot ~18-oct-2026). NO es ranking definitivo; cambia con cada parche. Los nerfs de dic-2026 ya afectan a varios (ver campo 'afectado_dic2026').",
+  "tiers": {
+    "youga3": {"tier": "S", "nota": "Hound Fangs / Dynasty / Cold Hound's Fangs. Nuevo en SS14."},
+    "erika1": {"tier": "S"},
+    "selena1": {"tier": "S"},
+    "rosa2": {"tier": "S", "afectado_dic2026": true, "nota": "Nerf a elemental dmg y Born to Cleanse en dic-2026."},
+    "sage1": {"tier": "S", "afectado_dic2026": true, "nota": "Potential establecido; nerfs a Razor Leaf/Scattered Spore/Everlasting Nectar cap en dic-2026."},
+    "bing1": {"tier": "S", "nota": "Potential establecido (Blast Nova)."},
+    "gemma2": {"tier": "A"},
+    "youga2": {"tier": "A"},
+    "rehan2": {"tier": "A", "afectado_dic2026": true, "nota": "Nerf a Berserk dmg en dic-2026."},
+    "iris2": {"tier": "A"},
+    "bing2": {"tier": "A"},
+    "thea1": {"tier": "A", "afectado_dic2026": true, "nota": "Rework alrededor de Blessing en SS14."},
+    "selena2": {"tier": "A", "afectado_dic2026": true, "nota": "Nerf a Terra skill dmg en low trait dic-2026."},
+    "thea3": {"tier": "B"},
+    "moto2": {"tier": "B"},
+    "erika3": {"tier": "B"}
+  }
+}

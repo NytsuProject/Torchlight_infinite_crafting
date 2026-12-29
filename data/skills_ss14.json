@@ -1,0 +1,16 @@
+{
+  "visto_en": "2026-12-29",
+  "temporada": "SS14 Tartarus",
+  "fuente": ["oficial_tlidb", "tliwiki"],
+  "confianza": "alta",
+  "nota": "7 nuevos active skills + ~50 support skills en SS14. Aqui los active confirmados con descripcion verificada.",
+  "nuevos_active": [
+    {"nombre": "Psionic Missile", "tipo": "Spell Physical", "desc": "Dispara 1 proyectil en arco que explota al aterrizar: 629-1048 Spell Physical Damage. El primero explota en el objetivo; el resto se distribuye alrededor. Shotgun falloff 80%."},
+    {"nombre": "Moon's Dawn", "tipo": "Buff/Duration", "desc": "Dura 8s, Cooldown 16s. (Selves of All Realms)."},
+    {"nombre": "Lightning Beam", "tipo": "Spell Lightning", "desc": "Confirmado en patch notes SS14 (detalle completo PENDIENTE)."},
+    {"nombre": "Voltaic Ripple", "tipo": "Spell Lightning", "desc": "Anillo electrico que se expande y contrae, inflige Voltage 2s, 580 Persistent Lightning Damage/s (varia 50-150%, Lucky Damage). Terra Charge +26% dano por carga consumida."},
+    {"nombre": "Homing Frost Bolt", "tipo": "Spell Cold", "desc": "Genera Frost Bolt que tarda 1s en condensar y luego busca enemigo: 792-1188 Spell Cold Damage. Cada bolt sin lanzar sube el dano; Cast Speed afecta condensacion al 55%."},
+    {"nombre": "Forking Thunder", "tipo": "Spell Lightning", "desc": "Lanza lanza electrica: 114-2175 Spell Lightning Damage. Se bifurca en 2 proyectiles secundarios al impactar; Projectile Quantity afecta nº de bifurcaciones."},
+    {"nombre": "PENDIENTE", "tipo": "Spell", "desc": "El septimo active skill de SS14 no esta identificado en las fuentes revisadas."}
+  ]
+}

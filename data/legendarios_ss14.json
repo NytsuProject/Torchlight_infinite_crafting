@@ -1,0 +1,42 @@
+{
+  "visto_en": "2026-12-29",
+  "temporada": "SS14 Tartarus",
+  "fuente": ["vhpg", "oficial_tlidb"],
+  "confianza": "alta",
+  "nota": "5 legendarios nuevos de SS14. Stats base verificadas en tlidb/VHPG.",
+  "legendarios": [
+    {
+      "id": "first_aember", "nombre": "First Aember", "tipo": "Guantes", "nivel": 58,
+      "efeito": "Orientado a Corrosion avanzada. Puede sufrir Darkest Corrosion aunque ya este corroido; Mutation preserva base affixes y anade 1 Aember base affix (hasta 4); Chaos 100% quita 1 affix sin Bound; Desecration -> Matchless Legendary Gloves; Arrogance sube 1 tier de affix; Void sin Bound.",
+      "drop": "Caged Beast (Profound Timemark 8+)",
+      "corrosion": true
+    },
+    {
+      "id": "illusory_chimera", "nombre": "Illusory Chimera", "tipo": "Botas", "nivel": 58,
+      "stats": "+1-2% Max Elem+Erosion Res; +2-3% XP; +40-50% Movement Speed; 3 random Legendary affixes.",
+      "drop": "Vorax encounters (Timemark 8+)",
+      "corrosion": false
+    },
+    {
+      "id": "realm_beyond_reach", "nombre": "Realm Beyond Reach", "tipo": "Necklace", "nivel": 58,
+      "stats": "-1 a todos los Skill Levels; 2 random Necklace Aember base affixes; 1 random Constellation affix.",
+      "drop": "Global drop Abyssal+ (cambiado por parche suplementario 14-oct de War/Profound a Abyssal).",
+      "corrosion": false,
+      "nota": "El -1 skill level es desventaja aparente; usalo solo si los affixes random compensan."
+    },
+    {
+      "id": "immolating_world", "nombre": "Immolating World", "tipo": "Necklace", "nivel": 58,
+      "stats": "Reemplaza Main Skill con Lv20 True Flame Immolation; lo dispara cada 0.6s si tienes >=20 Max Blessing stacks; intervalo afectado por Cast Speed; bonus a max Tenacity Blessing tambien aplica a Focus Blessing; 1 random Blessing affix.",
+      "drop": "Drone gameplay (Timemark 8+)",
+      "corrosion": false,
+      "sinergia": "Builds de Blessing (Thea 1, Rosa 2, etc.)"
+    },
+    {
+      "id": "on_the_sublime", "nombre": "On the Sublime", "tipo": "Wand", "nivel": 46,
+      "stats": "+1 Spell Projectile Skill Level; +20-30% Cast Speed; +10-15% Projectile Speed; +2% Spell Projectile Damage por spell projectile reciente (hasta 10 stacks). Corroded: +2 Spell Proj levels; +35-45% CS; +20-30% PS; +3% por stack.",
+      "drop": "PENDIENTE (confirmar fuente oficial)",
+      "corrosion": true,
+      "sinergia": "Builds de Spell Projectile (Youga 3, Erika, etc.)"
+    }
+  ]
+}

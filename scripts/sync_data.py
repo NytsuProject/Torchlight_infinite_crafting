@@ -21,6 +21,10 @@ DATA_FILES = {
     "proximos": "data/proximos.json",
     "fuentes": "data/fuentes.json",
     "builds": "data/builds.json",
+    "tiers": "data/tiers_ss14.json",
+    "legendarios": "data/legendarios_ss14.json",
+    "followers": "data/followers.json",
+    "skills_ss14": "data/skills_ss14.json",
 }
 
 

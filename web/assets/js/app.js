@@ -14,7 +14,7 @@
 
   const tabs = {
     inicio: renderInicio, heroes: renderHeroes, builds: renderBuilds, calc: renderCalc,
-    sistemas: renderSistemas, parches: renderParches, sim: renderSim, fuentes: renderFuentes,
+    sistemas: renderSistemas, parches: renderParches, novedades: renderNovedades, sim: renderSim, fuentes: renderFuentes,
   };
 
   function go(tab) {
@@ -242,6 +242,64 @@
     const rs = p.resumen_lanzamiento || {};
     const g = el(`<div class="grid cols-2"></div>`); c.appendChild(g);
     Object.entries(rs).forEach(([k, v]) => g.appendChild(el(`<div class="card"><h3 style="font-size:14px">${k.replace(/_/g," ")}</h3><p>${v}</p></div>`)));
+  }
+
+  /* ---------- NOVEDADES SS14 ---------- */
+  function renderNovedades(c) {
+    c.appendChild(el(`<h2 class="section">Novedades SS14 — Tartarus</h2>`));
+    c.appendChild(el(`<p class="lead">Contenido nuevo verificado de la temporada Tartarus: legendarios, sistema de followers, skills y tier list.</p>`));
+
+    // Legendarios
+    if (D.legendarios && D.legendarios.legendarios) {
+      c.appendChild(el(`<h3 style="margin-top:12px">Legendarios nuevos</h3>`));
+      const grid = el(`<div class="grid cols-2"></div>`); c.appendChild(grid);
+      D.legendarios.legendarios.forEach(L => {
+        const stat = L.stats ? `<p style="color:var(--muted)">${L.stats}</p>` : "";
+        const efe = L.efeito ? `<p>${L.efeito}</p>` : "";
+        const sine = L.sinergia ? `<span class="tag" style="margin-top:4px">Sinergia: ${L.sinergia}</span>` : "";
+        grid.appendChild(el(`<div class="card"><h3>${L.nombre} <span class="tag">${L.tipo} · lv ${L.nivel}</span></h3>${stat}${efe}<p class="note">Drop: ${L.drop}</p>${sine}</div>`));
+      });
+    }
+
+    // Followers
+    if (D.followers) {
+      c.appendChild(el(`<h3 style="margin-top:16px">Sistema de Followers</h3>`));
+      const m = D.followers.mecanica || {};
+      c.appendChild(el(`<div class="infobox"><b>¿Cómo funciona?</b> ${m.skills || ""} ${m.prision || ""}</div>`));
+      const grid = el(`<div class="grid cols-2"></div>`); c.appendChild(grid);
+      (D.followers.especies || []).forEach(sp => grid.appendChild(el(`<div class="card"><h3>${sp.nombre}</h3><p>${sp.estilo}</p><p class="note">Ej. skills: ${sp.skills_ej.join(", ")}</p></div>`)));
+      if (D.followers.ultimate_followers_ej && D.followers.ultimate_followers_ej.length) {
+        c.appendChild(el(`<h3 style="margin-top:12px">Ultimate Followers destacados</h3>`));
+        const g2 = el(`<div class="grid cols-2"></div>`); c.appendChild(g2);
+        D.followers.ultimate_followers_ej.forEach(f => g2.appendChild(el(`<div class="card"><h3>${f.nombre}</h3><p>${f.efecto}</p></div>`)));
+      }
+    }
+
+    // Skills nuevos
+    if (D.skills_ss14 && D.skills_ss14.nuevos_active) {
+      c.appendChild(el(`<h3 style="margin-top:16px">Skills activos nuevos</h3>`));
+      const grid = el(`<div class="grid cols-2"></div>`); c.appendChild(grid);
+      D.skills_ss14.nuevos_active.filter(s => s.nombre !== "PENDIENTE").forEach(s =>
+        grid.appendChild(el(`<div class="card"><h3>${s.nombre} <span class="tag">${s.tipo}</span></h3><p>${s.desc}</p></div>`)));
+    }
+
+    // Tier list
+    if (D.tiers && D.tiers.tiers) {
+      c.appendChild(el(`<h3 style="margin-top:16px">Tier list SS14 (comunidad)</h3>`));
+      c.appendChild(el(`<p class="note">Fuente: ${(D.tiers.fuente || []).join(", ")} · ${D.tiers.nota || ""}</p>`));
+      const grouped = {};
+      Object.entries(D.tiers.tiers).forEach(([k, v]) => { (grouped[v.tier] = grouped[v.tier] || []).push([k, v]); });
+      Object.keys(grouped).sort().forEach(tier => {
+        const card = el(`<div class="card" style="margin-top:10px"><h3 style="color:var(--accent)">Tier ${tier}</h3><div class="tier-row"></div></div>`);
+        const row = $(".tier-row", card);
+        grouped[tier].forEach(([k, v]) => {
+          const nerf = v.afectado_dic2026 ? ` <span class="tag nerf">nerf dic-26</span>` : "";
+          const nota = v.nota ? ` <span class="note">${v.nota}</span>` : "";
+          row.appendChild(el(`<span class="chip">${k}<span class="tier-letter">${v.tier}</span>${nerf}${nota}</span>`));
+        });
+        c.appendChild(card);
+      });
+    }
   }
 
   /* ---------- SIMULADOR ---------- */

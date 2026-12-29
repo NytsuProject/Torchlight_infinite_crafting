@@ -46,7 +46,12 @@ Torchlight_infinite_crafting/
 │   ├── formula_dano.json          # Estructura de la fórmula de daño + ejemplo verificado
 │   ├── parche_ss14.json           # Resumen SS14 + balance de diciembre 2026
 │   ├── proximos.json              # SS15 + Assassin's Creed
-│   └── fuentes.json               # Catálogo de fuentes con URLs y nivel de confianza
+│   ├── fuentes.json               # Catálogo de fuentes con URLs y nivel de confianza
+│   ├── tiers_ss14.json            # Tier list SS14 de comunidad (S/A/B) con marcas de nerf
+│   ├── legendarios_ss14.json      # 5 legendarios nuevos SS14 (stats + drop)
+│   ├── followers.json             # Sistema de Followers (4 especies, origin/ultimate)
+│   ├── skills_ss14.json           # Skills activos nuevos SS14 con descripciones
+│   └── builds.json                # 6 builds de ejemplo (dos con marca de nerf dic-2026)
 ├── lab/                           # ⚙️ Motor de cálculo y simulación (Python, runnable)
 │   ├── damage_engine.py           # Implementación verificada de la fórmula de daño
 │   ├── simulador.py               # CLI: DPS de un build + simulación Monte Carlo
@@ -54,6 +59,7 @@ Torchlight_infinite_crafting/
 │   └── tests.py                   # Tests que validan el motor contra el ejemplo oficial
 ├── web/                           # 🌐 Sitio web estático (GitHub Pages listo)
 │   ├── index.html
+│   ├── README.md
 │   ├── assets/css/styles.css
 │   ├── assets/js/data.js          # Generado desde data/ por scripts/sync_data.py
 │   ├── assets/js/app.js           # Render de secciones + calculadora + simulador
@@ -73,7 +79,8 @@ Torchlight_infinite_crafting/
 3. **Verifica el motor**: `python lab/tests.py` (debe pasar contra el ejemplo canónico de daño).
 4. **Sincroniza la web**: `python scripts/sync_data.py` regenera `web/assets/js/data.js`.
 5. **Despliega**: sube el repo a GitHub y activa **Settings → Pages → branch `main` / `(root)`**.
-   La carpeta `web/` es el sitio.
+   La carpeta `web/` es el sitio. Tabs: Inicio · Héroes · Builds · Calculadora · Sistemas · Parches ·
+   **Novedades SS14** (legendarios, followers, skills, tier list) · Simulador · Fuentes.
 
 ---
 
