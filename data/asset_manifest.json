@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "cdnBase": "https://cdn.tlidb.com/UI/Textures/Common/Icon/",
+  "portraits": {
+    "youga3": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitYouga03128.webp",
+    "youga1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitYouga01128.webp",
+    "youga2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitYouga02128.webp",
+    "erika1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitErika01128.webp",
+    "erika2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitErika02128.webp",
+    "erika3": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitErika03128.webp",
+    "gemma1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitGemma03128.webp",
+    "gemma2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitGemma02128.webp",
+    "gemma3": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitGemma01128.webp",
+    "selena1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitSelena01128.webp",
+    "selena2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitSelena02128.webp",
+    "rehan1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitRehan01128.webp",
+    "rehan2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitRehan02128.webp",
+    "bing1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitBing01128.webp",
+    "bing2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitBing02128.webp",
+    "thea1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitThea01128.webp",
+    "thea2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitThea02128.webp",
+    "thea3": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitThea03128.webp",
+    "moto2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitMoto02128.webp",
+    "iris2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitIris02128.webp",
+    "sage1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitSage01128.webp",
+    "rosa1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitRosa01128.webp",
+    "rosa2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitRosa02128.webp"
+  },
+  "skills": {
+    "Hound's Fangs": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/UISkillBoneStingIcon_128.webp",
+    "Splitting Lightning Bolt": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_SplittingLightningBolt_128.webp",
+    "Thunder Spike": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_ThunderSpike_128.webp",
+    "Chromatic Shot": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/IconSkillPrismaticbolt128.webp",
+    "Frost Terra": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/IconSkillIceArea128.webp",
+    "Frost Spike": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/IconSkillFrostStab128.webp",
+    "Ice Lances": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_IceLances_128.webp",
+    "Homing Frost Bolt": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_HomingFrostBolt_128.webp",
+    "Berserking Blade": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_BerserkingBlade_128.webp",
+    "Ice Shot": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_Iceshot_128.webp"
+  },
+  "localDirectories": [
+    "assets/torchlight/heroes",
+    "assets/torchlight/skills",
+    "assets/torchlight/supports",
+    "assets/torchlight/talents",
+    "assets/torchlight/equipment",
+    "assets/torchlight/pactspirits",
+    "assets/torchlight/divinity",
+    "assets/torchlight/crafting"
+  ],
+  "licenseNote": "Game names and imagery belong to their respective owners. Local reuse requires permission; remote references are not a license grant.",
+  "source": "data/iconos.json + curated image references in data/lab_catalog.json",
+  "sources": {
+    "communityData": "https://github.com/tlidpscalc/TorchOfBuilding/tree/bf8ffc96f1838f2954352715480875718d4e7dcb",
+    "localEffectIcons": "https://github.com/aclinia/torchlight-of-building/tree/1da3826ab5539536a83378fd4aea20ffb3559f98"
+  },
+  "talents": {
+    "Accuracy": {
+      "path": "assets/torchlight/talents/Accuracy.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Agi": {
+      "path": "assets/torchlight/talents/Agi.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Ailment": {
+      "path": "assets/torchlight/talents/Ailment.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Area": {
+      "path": "assets/torchlight/talents/Area.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Armor": {
+      "path": "assets/torchlight/talents/Armor.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Atk": {
+      "path": "assets/torchlight/talents/Atk.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "AtkSpeed": {
+      "path": "assets/torchlight/talents/AtkSpeed.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Aura": {
+      "path": "assets/torchlight/talents/Aura.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Axe01": {
+      "path": "assets/torchlight/talents/Axe01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Axe02": {
+      "path": "assets/torchlight/talents/Axe02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Bleed": {
+      "path": "assets/torchlight/talents/Bleed.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Blind": {
+      "path": "assets/torchlight/talents/Blind.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Block": {
+      "path": "assets/torchlight/talents/Block.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "BlockSpell": {
+      "path": "assets/torchlight/talents/BlockSpell.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Bow01": {
+      "path": "assets/torchlight/talents/Bow01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Bow02": {
+      "path": "assets/torchlight/talents/Bow02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Bow03": {
+      "path": "assets/torchlight/talents/Bow03.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Cannon01": {
+      "path": "assets/torchlight/talents/Cannon01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Cannon02": {
+      "path": "assets/torchlight/talents/Cannon02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Cannon03": {
+      "path": "assets/torchlight/talents/Cannon03.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "CastSpeed": {
+      "path": "assets/torchlight/talents/CastSpeed.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Channel01": {
+      "path": "assets/torchlight/talents/Channel01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Channel02": {
+      "path": "assets/torchlight/talents/Channel02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Channel03": {
+      "path": "assets/torchlight/talents/Channel03.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Claw01": {
+      "path": "assets/torchlight/talents/Claw01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Claw02": {
+      "path": "assets/torchlight/talents/Claw02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Claw03": {
+      "path": "assets/torchlight/talents/Claw03.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Crit01": {
+      "path": "assets/torchlight/talents/Crit01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Crit02": {
+      "path": "assets/torchlight/talents/Crit02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Crit03": {
+      "path": "assets/torchlight/talents/Crit03.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Crit04": {
+      "path": "assets/torchlight/talents/Crit04.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Crossbow01": {
+      "path": "assets/torchlight/talents/Crossbow01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Crossbow02": {
+      "path": "assets/torchlight/talents/Crossbow02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Curse": {
+      "path": "assets/torchlight/talents/Curse.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Dagger01": {
+      "path": "assets/torchlight/talents/Dagger01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Dagger02": {
+      "path": "assets/torchlight/talents/Dagger02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Dagger03": {
+      "path": "assets/torchlight/talents/Dagger03.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Defence01": {
+      "path": "assets/torchlight/talents/Defence01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Defence02": {
+      "path": "assets/torchlight/talents/Defence02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Defence03": {
+      "path": "assets/torchlight/talents/Defence03.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "DmgAll": {
+      "path": "assets/torchlight/talents/DmgAll.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "DmgChaos": {
+      "path": "assets/torchlight/talents/DmgChaos.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "DmgCold": {
+      "path": "assets/torchlight/talents/DmgCold.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "DmgEle": {
+      "path": "assets/torchlight/talents/DmgEle.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "DmgExtra": {
+      "path": "assets/torchlight/talents/DmgExtra.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "DmgFire": {
+      "path": "assets/torchlight/talents/DmgFire.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "DmgLightning": {
+      "path": "assets/torchlight/talents/DmgLightning.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "DmgPhys": {
+      "path": "assets/torchlight/talents/DmgPhys.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Dot": {
+      "path": "assets/torchlight/talents/Dot.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Dual01": {
+      "path": "assets/torchlight/talents/Dual01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Dual02": {
+      "path": "assets/torchlight/talents/Dual02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Dual03": {
+      "path": "assets/torchlight/talents/Dual03.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Duration": {
+      "path": "assets/torchlight/talents/Duration.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Electrocute": {
+      "path": "assets/torchlight/talents/Electrocute.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Es": {
+      "path": "assets/torchlight/talents/Es.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "EsReg": {
+      "path": "assets/torchlight/talents/EsReg.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Evasion": {
+      "path": "assets/torchlight/talents/Evasion.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Flask01": {
+      "path": "assets/torchlight/talents/Flask01.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Flask02": {
+      "path": "assets/torchlight/talents/Flask02.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    },
+    "Freeze": {
+      "path": "assets/torchlight/talents/Freeze.webp",
+      "status": "effect-reference-not-node-specific",
+      "license": "MIT repository; underlying game artwork rights remain with their owners"
+    }
+  }
+}

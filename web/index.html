@@ -3,42 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Torchlight Infinite — Laboratorio de Theorycrafting</title>
-  <meta name="description" content="Laboratorio vivo de theorycrafting para Torchlight: Infinite: builds actualizados, verificación matemática, simulaciones y parches." />
-  <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+  <meta name="theme-color" content="#11151a" />
+  <title>Torchlight: Infinite — Build Laboratory</title>
+  <meta name="description" content="Laboratorio local para construir, inspeccionar, comparar y compartir builds de Torchlight: Infinite con datos versionados y trazables." />
+  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
+  <link rel="stylesheet" href="assets/css/laboratory.css?v=1" />
 </head>
 <body>
+  <a class="skip-link" href="#content" data-skip-content>Saltar al contenido</a>
   <header class="topbar">
     <div class="brand">
-      <span class="logo">🔥</span>
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3 42 13v22L24 45 6 35V13Z" stroke="currentColor" stroke-width="1.5"/><path d="M25 9c2 7-5 9-5 15 0 4 3 6 6 5 5-1 6-6 3-10 5 4 7 8 5 13a10 10 0 0 1-18-1c-1-7 4-12 9-22Z" fill="currentColor"/><path d="M18 33c1-4 5-5 7-9 2 4 5 5 5 9a6 6 0 0 1-12 0Z" fill="#171310"/></svg></span>
       <div>
         <h1>Torchlight Infinite <span class="accent">Lab</span></h1>
-        <p class="sub">Laboratorio de theorycrafting · builds · matemáticas · simulaciones</p>
+        <p class="sub">Build Laboratory · teoría, inspección y compartición local</p>
       </div>
     </div>
-    <nav class="nav" id="nav">
-      <button data-tab="inicio" class="active">Inicio</button>
-      <button data-tab="heroes">Héroes</button>
-      <button data-tab="builds">Builds</button>
-      <button data-tab="calc">Calculadora</button>
-      <button data-tab="sistemas">Sistemas</button>
-      <button data-tab="parches">Parches</button>
-      <button data-tab="novedades">Novedades SS14</button>
-      <button data-tab="sim">Simulador</button>
-      <button data-tab="fuentes">Fuentes</button>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <button data-route="inicio" class="active">Inicio</button>
+      <button data-route="biblioteca">Biblioteca</button>
+      <button data-route="laboratorio">Laboratorio</button>
+      <button data-route="base-datos">Base de datos</button>
+      <button data-route="comparador">Comparador</button>
+      <button data-route="teoria">Herramientas</button>
     </nav>
   </header>
 
-  <main id="content"><!-- render por app.js --></main>
+  <main id="content" tabindex="-1"><!-- render por app.js --></main>
 
   <footer class="footer">
-    <p>Generado por el Laboratorio de Theorycrafting. Datos verificados contra fuentes autorizadas (ver pestaña Fuentes).
-       Las tier lists son instantáneas de comunidad, no rankings definitivos.</p>
+    <p>Infinite Build Laboratory · snapshot SS14 de comunidad. Los benchmarks no son recálculos automáticos; los datos ausentes se marcan como no registrados. Consulta <button class="footer-link" data-route="fuentes">fuentes y licencias</button>.</p>
   </footer>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Fuente unica de verdad (auto-generada por scripts/sync_data.py) -->
-  <script src="assets/js/data.js?v=2"></script>
-  <script src="assets/js/calculator.js?v=2"></script>
-  <script src="assets/js/app.js?v=2"></script>
+  <!-- Fuente única de verdad autogenerada por scripts/sync_data.py -->
+  <script src="assets/js/data.js?v=3"></script>
+  <script src="assets/js/calculator.js?v=3"></script>
+  <script src="assets/js/legacy.js?v=1"></script>
+  <script src="assets/js/model.js?v=1"></script>
+  <script src="assets/js/store.js?v=1"></script>
+  <script src="assets/js/assets.js?v=1"></script>
+  <script src="assets/js/laboratory.js?v=1"></script>
+  <script src="assets/js/app.js?v=3"></script>
 </body>
 </html>

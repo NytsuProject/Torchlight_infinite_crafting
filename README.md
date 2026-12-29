@@ -69,8 +69,14 @@ Torchlight_infinite_crafting/
 │   └── assets/js/calculator.js    # Fórmula de daño en JS (espejo de lab/)
 └── scripts/
     ├── sync_data.py               # data/*.json → web/assets/js/data.js (fuente única)
+    ├── build_lab_catalog.py       # Compila el catálogo desde fuentes locales
+    ├── verify_assets.py           # Verifica archivos/IDs, sin descargar artwork
     └── empaquetar.sh              # Crea el .zip de entrega
 ```
+
+`npx`/dependencias no son necesarias para la web. La prueba del modelo se ejecuta con
+`node tests/lab_model.test.cjs`; la procedencia y los límites de las imágenes están en
+`docs/RECURSOS_Y_DATOS.md`.
 
 ---
 
@@ -84,10 +90,12 @@ Torchlight_infinite_crafting/
    información para replicar un build en el juego** (talentes + nodos, skills + soportes con nivel, gear con
    crafteo/affixes/corrosion, pactspirits/mascotas, followers, memories, insignias, prisms, curses) en
    `data/replicas/`. Los datos lisos viven en `data/builds_replica.json`.
-5. **Sincroniza la web**: `python scripts/sync_data.py` regenera `web/assets/js/data.js`.
-6. **Despliega**: sube el repo a GitHub y activa **Settings → Pages → branch `main` / `(root)`**.
-   La carpeta `web/` es el sitio. Tabs: Inicio · Héroes · Builds · Calculadora · Sistemas · Parches ·
-   **Novedades SS14** (legendarios, followers, skills, tier list) · Simulador · Fuentes.
+5. **Sincroniza la web**: `python scripts/sync_data.py` regenera `web/assets/js/data.js` y las copias
+   bajo demanda. Si cambian las fuentes del catálogo, ejecuta antes `build_lab_catalog.py`.
+6. **Prueba**: `node tests/lab_model.test.cjs`, `python lab/tests.py` y `python scripts/verify_assets.py`.
+7. **Despliega**: sube el repo a GitHub y activa **Settings → Pages → branch `main` / `(root)`**.
+   La carpeta `web/` es el sitio. Incluye Biblioteca, Laboratorio, Mis builds, Base de datos,
+   Comparador y Archivo theorycrafting (Calculadora, Simulador, Sistemas, Parches, Novedades y Fuentes).
 
 ### 📐 Fidelidad del motor (lab/damage_engine.py)
 
