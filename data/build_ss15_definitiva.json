@@ -7,29 +7,127 @@
   "owner": "community",
   "readOnly": true,
   "gameVersion_note": "Build diseñada para SS15 (Assassin's Creed crossover, 14-ene-2027). Base S-tier SS14 que carryea a SS15. Adaptación a items nuevos de SS15 en la seccion ss15_adaptacion.",
-  "hero": { "id": "youga", "name": "Spacetime Witness Youga", "shortName": "Youga" },
-  "trait": { "id": "youga3", "name": "The Ultimate One", "mechanics": "Clockwork Core + Spell Tangles + I Hold All in My Grasp (Stasis Vault return loop)" },
+  "hero": {
+    "id": "youga",
+    "name": "Spacetime Witness Youga",
+    "shortName": "Youga"
+  },
+  "trait": {
+    "id": "youga3",
+    "name": "The Ultimate One",
+    "mechanics": "Clockwork Core + Spell Tangles + I Hold All in My Grasp (Stasis Vault return loop)"
+  },
   "notes": "Build definitiva SS15: Youga3 Homing Frost Bolt. El Clockwork Core lanza Homing Frost Bolt automaticamente via Spell Tangle (alta uptime, facil de progresar). Escala brutal con Frostbite Rating, Projectile Speed y Cold Penetration. Fue fuerte desde league start hasta Profound en SS14 y es la base que carryea a SS15. Facil de jugar, forte en todo el contenido. Progreso en 4 fases: League Start -> Mapeo -> Mid Endgame -> Full Endgame (Profound).",
   "skills": [
-    { "name": "Homing Frost Bolt", "level": 21, "slot": 0, "role": "main", "supports": [
-      { "name": "Spell Tangle", "level": 20, "slot": 1 },
-      { "name": "Tangle Surge", "level": 20, "slot": 2 },
-      { "name": "Manifold Entanglement", "level": 20, "slot": 3 },
-      { "name": "Wind Projectiles", "level": 20, "slot": 4 }
-    ]},
-    { "name": "Stasis Vault", "level": 20, "slot": 5, "role": "utility", "supports": [] },
-    { "name": "Supreme Descent", "level": 20, "slot": 6, "role": "mobility", "supports": [] },
-    { "name": "Aim", "level": 20, "slot": 7, "role": "empower", "supports": [] },
-    { "name": "Precise Projectiles", "level": 20, "slot": 8, "role": "aura", "supports": [] }
+    {
+      "name": "Homing Frost Bolt",
+      "level": 21,
+      "slot": 0,
+      "role": "main",
+      "supports": [
+        {
+          "name": "Spell Tangle",
+          "level": 20,
+          "slot": 1
+        },
+        {
+          "name": "Tangle Surge",
+          "level": 20,
+          "slot": 2
+        },
+        {
+          "name": "Manifold Entanglement",
+          "level": 20,
+          "slot": 3
+        },
+        {
+          "name": "Wind Projectiles",
+          "level": 20,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "name": "Stasis Vault",
+      "level": 20,
+      "slot": 5,
+      "role": "utility",
+      "supports": []
+    },
+    {
+      "name": "Supreme Descent",
+      "level": 20,
+      "slot": 6,
+      "role": "mobility",
+      "supports": []
+    },
+    {
+      "name": "Aim",
+      "level": 20,
+      "slot": 7,
+      "role": "empower",
+      "supports": []
+    },
+    {
+      "name": "Precise Projectiles",
+      "level": 20,
+      "slot": 8,
+      "role": "aura",
+      "supports": []
+    }
   ],
   "talents": {
     "pointsAvailable": 101,
     "mode": "full",
     "trees": [
-      { "id": "Goddess of Knowledge", "name": "Goddess of Knowledge", "points": 24, "coreTalents": ["Peculiar Vibe", "Chilly"], "nodes": ["Peculiar Vibe", "Chilly"] },
-      { "id": "Prophet", "name": "Prophet", "points": 24, "coreTalents": ["Frostbitten", "Extreme Coldness"], "nodes": ["Frostbitten", "Extreme Coldness"] },
-      { "id": "Marksman", "name": "Marksman", "points": 24, "coreTalents": ["Gale"], "nodes": ["Gale"] },
-      { "id": "Lich", "name": "Lich", "points": 29, "coreTalents": ["Off The Beaten Track"], "nodes": ["Off The Beaten Track"] }
+      {
+        "id": "Goddess of Knowledge",
+        "name": "Goddess of Knowledge",
+        "points": 24,
+        "coreTalents": [
+          "Peculiar Vibe",
+          "Chilly"
+        ],
+        "nodes": [
+          "Peculiar Vibe",
+          "Chilly"
+        ]
+      },
+      {
+        "id": "Prophet",
+        "name": "Prophet",
+        "points": 24,
+        "coreTalents": [
+          "Frostbitten",
+          "Extreme Coldness"
+        ],
+        "nodes": [
+          "Frostbitten",
+          "Extreme Coldness"
+        ]
+      },
+      {
+        "id": "Marksman",
+        "name": "Marksman",
+        "points": 24,
+        "coreTalents": [
+          "Gale"
+        ],
+        "nodes": [
+          "Gale"
+        ]
+      },
+      {
+        "id": "Lich",
+        "name": "Lich",
+        "points": 29,
+        "coreTalents": [
+          "Off The Beaten Track"
+        ],
+        "nodes": [
+          "Off The Beaten Track"
+        ]
+      }
     ]
   },
   "talent_nodes_detalle": {
@@ -41,59 +139,342 @@
     "Chilly": "+Cold Damage Over Time / Frostbite scaling"
   },
   "equipment": {
-    "slots": ["weapon", "offhand", "helmet", "chest", "gloves", "boots", "belt", "ring1", "ring2", "amulet"],
+    "slots": [
+      "weapon",
+      "offhand",
+      "helmet",
+      "chest",
+      "gloves",
+      "boots",
+      "belt",
+      "ring1",
+      "ring2",
+      "amulet"
+    ],
     "items": {
-      "weapon": { "baseId": "base:Azure_Moon_Wand", "baseName": "Azure Moon Wand", "slot": "weapon", "rarity": "priceless", "mods": ["Adds 26-26 Cold Damage to Spells (base)", "+Cold Skill Level", "+Spell Damage", "+Cold Damage", "+Projectile Damage", "+Cast Speed", "+Projectile Speed"], "crafting": "Base Azure Moon Wand (Adds 26-26 Cold Damage to Spells). Crafteo manual T1-T7, Priceless item level 100 en T8+. Prefixes +Cold/Spell/Projectile dmg, suffixes +Cold Skill Level/+Cast Speed/+Projectile Speed", "corrosion": "Arrogance (para +Cold Damage / Penetration extra)" },
-      "helmet": { "catalogId": "legendary:Malign_Embrace", "name": "Malign Embrace", "baseName": "INT Helmet", "slot": "helmet", "rarity": "legendary", "mods": ["+2 Max Tangle Quantity", "+Spell Crit y +additional dmg on crit por Tangle activo", "Nearby enemies guarantee crits (cuidado defensas)"], "crafting": "Legendario base; corrosion Darkest/Arrogance", "corrosion": "Darkest (+2 Max Tangle, Frail nearby)" },
-      "chest": { "catalogId": "legendary:Frozen_Path", "name": "Frozen Path", "baseName": "INT Chest", "slot": "chest", "rarity": "legendary", "mods": ["+Cold Resistance", "+Life/Mana/Energy Shield", "For every 1% Cold Res, +Attack/Spell Crit (hasta +1380 corroido)"], "crafting": "Legendario base; corrosion Arrogance para +crit scaling", "corrosion": "Arrogance" },
-      "gloves": { "catalogId": "legendary:Israfels_Laws", "name": "Israfel's Laws", "baseName": "INT Gloves", "slot": "gloves", "rarity": "legendary", "mods": ["+Energy Shield", "+Blessing Duration", "+additional Cold Damage por stack de Focus Blessing", "+Crit Damage por stack de Focus Blessing"], "crafting": "Legendario base; corrosion para +Cold/Crit", "corrosion": "Arrogance" },
-      "boots": { "baseId": "base:Watchers_Trail", "baseName": "Watcher's Trail", "slot": "boots", "rarity": "rare", "mods": ["+Movement Speed", "+Cold Skill Level", "+Resistencias", "+Life/Energy Shield"], "crafting": "Rare crafteo manual; prefixes +Cold skill level / +move, suffixes +resist/life. Base Watcher's Trail (DEX Boots, +Evasion)" },
-      "belt": { "catalogId": "legendary:Witchdoctors_Herb_Bag", "name": "Witchdoctor's Herb Bag", "baseName": "Belt", "slot": "belt", "rarity": "legendary", "mods": ["+Max Life", "+Max Mana", "Restoration Skills: +Restoration Effect", "+Max Restoration Charges", "+additional damage cuando en Full Life"], "crafting": "Legendario base; corrosion Arrogance", "corrosion": "Arrogance" },
-      "ring1": { "catalogId": "legendary:Restless_Glacier", "name": "Restless Glacier", "baseName": "Ring", "slot": "ring1", "rarity": "legendary", "mods": ["+Intelligence", "+Cold Resistance", "+Max Frostbite Rating", "Frozen enemies explode on defeat (True Damage)"], "crafting": "Legendario base; corrosion Arrogance para +Frostbite Rating", "corrosion": "Arrogance" },
-      "ring2": { "catalogId": "legendary:Frozen_Lightning", "name": "Frozen Lightning", "baseName": "Ring", "slot": "ring2", "rarity": "legendary", "mods": ["+Cold Resistance", "+Dexterity and Intelligence", "+Elemental Damage", "+Cold and Lightning Resistance", "Converts Lightning Damage to Cold Damage", "Adds Slow on hit"], "crafting": "Legendario base; corrosion para convertir 100% lightning->cold", "corrosion": "Arrogance" },
-      "amulet": { "catalogId": "legendary:Old_Grudge", "name": "Old Grudge", "baseName": "INT Necklace", "slot": "amulet", "rarity": "legendary", "mods": ["+Intelligence", "+Max Life/Mana/Energy Shield", "+1 Max Tangle Quantity", "+Tangle Duration", "+Tangle Crit Rating"], "crafting": "Legendario base; corrosion Arrogance. Cap 4 Tangles", "corrosion": "Arrogance" }
+      "weapon": {
+        "baseId": "base:Azure_Moon_Wand",
+        "baseName": "Azure Moon Wand",
+        "slot": "weapon",
+        "rarity": "priceless",
+        "mods": [
+          "Adds 26-26 Cold Damage to Spells (base)",
+          "+Cold Skill Level",
+          "+Spell Damage",
+          "+Cold Damage",
+          "+Projectile Damage",
+          "+Cast Speed",
+          "+Projectile Speed"
+        ],
+        "crafting": "Base Azure Moon Wand (Adds 26-26 Cold Damage to Spells). Crafteo manual T1-T7, Priceless item level 100 en T8+. Prefixes +Cold/Spell/Projectile dmg, suffixes +Cold Skill Level/+Cast Speed/+Projectile Speed",
+        "corrosion": "Arrogance (para +Cold Damage / Penetration extra)",
+        "affixes": [
+          "Adds 26-26 Cold Damage to Spells (base)",
+          "+Cold Skill Level",
+          "+Spell Damage",
+          "+Cold Damage",
+          "+Projectile Damage",
+          "+Cast Speed",
+          "+Projectile Speed"
+        ],
+        "type": "Wand"
+      },
+      "helmet": {
+        "catalogId": "legendary:Malign_Embrace",
+        "name": "Malign Embrace",
+        "baseName": "INT Helmet",
+        "slot": "helmet",
+        "rarity": "legendary",
+        "mods": [
+          "+2 Max Tangle Quantity",
+          "+Spell Crit y +additional dmg on crit por Tangle activo",
+          "Nearby enemies guarantee crits (cuidado defensas)"
+        ],
+        "crafting": "Legendario base; corrosion Darkest/Arrogance",
+        "corrosion": "Darkest (+2 Max Tangle, Frail nearby)",
+        "affixes": [
+          "+2 Max Tangle Quantity",
+          "+Spell Crit y +additional dmg on crit por Tangle activo",
+          "Nearby enemies guarantee crits (cuidado defensas)"
+        ],
+        "type": "Helmet"
+      },
+      "chest": {
+        "catalogId": "legendary:Frozen_Path",
+        "name": "Frozen Path",
+        "baseName": "INT Chest",
+        "slot": "chest",
+        "rarity": "legendary",
+        "mods": [
+          "+Cold Resistance",
+          "+Life/Mana/Energy Shield",
+          "For every 1% Cold Res, +Attack/Spell Crit (hasta +1380 corroido)"
+        ],
+        "crafting": "Legendario base; corrosion Arrogance para +crit scaling",
+        "corrosion": "Arrogance",
+        "affixes": [
+          "+Cold Resistance",
+          "+Life/Mana/Energy Shield",
+          "For every 1% Cold Res, +Attack/Spell Crit (hasta +1380 corroido)"
+        ],
+        "type": "Chest Armor"
+      },
+      "gloves": {
+        "catalogId": "legendary:Israfels_Laws",
+        "name": "Israfel's Laws",
+        "baseName": "INT Gloves",
+        "slot": "gloves",
+        "rarity": "legendary",
+        "mods": [
+          "+Energy Shield",
+          "+Blessing Duration",
+          "+additional Cold Damage por stack de Focus Blessing",
+          "+Crit Damage por stack de Focus Blessing"
+        ],
+        "crafting": "Legendario base; corrosion para +Cold/Crit",
+        "corrosion": "Arrogance",
+        "affixes": [
+          "+Energy Shield",
+          "+Blessing Duration",
+          "+additional Cold Damage por stack de Focus Blessing",
+          "+Crit Damage por stack de Focus Blessing"
+        ],
+        "type": "Gloves"
+      },
+      "boots": {
+        "baseId": "base:Watchers_Trail",
+        "baseName": "Watcher's Trail",
+        "slot": "boots",
+        "rarity": "rare",
+        "mods": [
+          "+Movement Speed",
+          "+Cold Skill Level",
+          "+Resistencias",
+          "+Life/Energy Shield"
+        ],
+        "crafting": "Rare crafteo manual; prefixes +Cold skill level / +move, suffixes +resist/life. Base Watcher's Trail (DEX Boots, +Evasion)",
+        "affixes": [
+          "+Movement Speed",
+          "+Cold Skill Level",
+          "+Resistencias",
+          "+Life/Energy Shield"
+        ],
+        "type": "Boots"
+      },
+      "belt": {
+        "catalogId": "legendary:Witchdoctors_Herb_Bag",
+        "name": "Witchdoctor's Herb Bag",
+        "baseName": "Belt",
+        "slot": "belt",
+        "rarity": "legendary",
+        "mods": [
+          "+Max Life",
+          "+Max Mana",
+          "Restoration Skills: +Restoration Effect",
+          "+Max Restoration Charges",
+          "+additional damage cuando en Full Life"
+        ],
+        "crafting": "Legendario base; corrosion Arrogance",
+        "corrosion": "Arrogance",
+        "affixes": [
+          "+Max Life",
+          "+Max Mana",
+          "Restoration Skills: +Restoration Effect",
+          "+Max Restoration Charges",
+          "+additional damage cuando en Full Life"
+        ],
+        "type": "Belt"
+      },
+      "ring1": {
+        "catalogId": "legendary:Restless_Glacier",
+        "name": "Restless Glacier",
+        "baseName": "Ring",
+        "slot": "ring1",
+        "rarity": "legendary",
+        "mods": [
+          "+Intelligence",
+          "+Cold Resistance",
+          "+Max Frostbite Rating",
+          "Frozen enemies explode on defeat (True Damage)"
+        ],
+        "crafting": "Legendario base; corrosion Arrogance para +Frostbite Rating",
+        "corrosion": "Arrogance",
+        "affixes": [
+          "+Intelligence",
+          "+Cold Resistance",
+          "+Max Frostbite Rating",
+          "Frozen enemies explode on defeat (True Damage)"
+        ],
+        "type": "Ring"
+      },
+      "ring2": {
+        "catalogId": "legendary:Frozen_Lightning",
+        "name": "Frozen Lightning",
+        "baseName": "Ring",
+        "slot": "ring2",
+        "rarity": "legendary",
+        "mods": [
+          "+Cold Resistance",
+          "+Dexterity and Intelligence",
+          "+Elemental Damage",
+          "+Cold and Lightning Resistance",
+          "Converts Lightning Damage to Cold Damage",
+          "Adds Slow on hit"
+        ],
+        "crafting": "Legendario base; corrosion para convertir 100% lightning->cold",
+        "corrosion": "Arrogance",
+        "affixes": [
+          "+Cold Resistance",
+          "+Dexterity and Intelligence",
+          "+Elemental Damage",
+          "+Cold and Lightning Resistance",
+          "Converts Lightning Damage to Cold Damage",
+          "Adds Slow on hit"
+        ],
+        "type": "Ring"
+      },
+      "amulet": {
+        "catalogId": "legendary:Old_Grudge",
+        "name": "Old Grudge",
+        "baseName": "INT Necklace",
+        "slot": "amulet",
+        "rarity": "legendary",
+        "mods": [
+          "+Intelligence",
+          "+Max Life/Mana/Energy Shield",
+          "+1 Max Tangle Quantity",
+          "+Tangle Duration",
+          "+Tangle Crit Rating"
+        ],
+        "crafting": "Legendario base; corrosion Arrogance. Cap 4 Tangles",
+        "corrosion": "Arrogance",
+        "affixes": [
+          "+Intelligence",
+          "+Max Life/Mana/Energy Shield",
+          "+1 Max Tangle Quantity",
+          "+Tangle Duration",
+          "+Tangle Crit Rating"
+        ],
+        "type": "Necklace"
+      }
     },
     "unassigned": []
   },
   "systems": {
     "pactspirits": [
-      { "catalogId": "pact:Witch_of_the_Night", "name": "Witch of the Night", "type": "Battle", "role": "Spell Damage / Cooldown", "desc": "+Spell Damage, reduce cooldowns del Core" },
-      { "catalogId": "pact:Ice_Puppet", "name": "Ice Puppet", "type": "Battle", "role": "Cold / Frostbite", "desc": "Cold-oriented; escala Frostbite Rating y Cold Damage" },
-      { "catalogId": "pact:Hell_Cavalry_Crushed_Ice", "name": "Hell Cavalry - Crushed Ice", "type": "Battle", "role": "Cold dmg", "desc": "Cold damage; suited a Frostbite scaling" }
+      {
+        "catalogId": "pact:Witch_of_the_Night",
+        "name": "Witch of the Night",
+        "type": "Battle",
+        "role": "Spell Damage / Cooldown",
+        "desc": "+Spell Damage, reduce cooldowns del Core"
+      },
+      {
+        "catalogId": "pact:Ice_Puppet",
+        "name": "Ice Puppet",
+        "type": "Battle",
+        "role": "Cold / Frostbite",
+        "desc": "Cold-oriented; escala Frostbite Rating y Cold Damage"
+      },
+      {
+        "catalogId": "pact:Hell_Cavalry_Crushed_Ice",
+        "name": "Hell Cavalry - Crushed Ice",
+        "type": "Battle",
+        "role": "Cold dmg",
+        "desc": "Cold damage; suited a Frostbite scaling"
+      }
     ],
     "divinitySlates": [
-      { "name": "Frostbite Effect", "prioridad": "alta" },
-      { "name": "Max Frostbite Rating", "prioridad": "alta" },
-      { "name": "Cold Damage", "prioridad": "alta" },
-      { "name": "Spell Skill Levels", "prioridad": "alta" },
-      { "name": "Projectile Damage", "prioridad": "media" },
-      { "name": "Cold Penetration", "prioridad": "media" }
+      {
+        "name": "Frostbite Effect",
+        "prioridad": "alta"
+      },
+      {
+        "name": "Max Frostbite Rating",
+        "prioridad": "alta"
+      },
+      {
+        "name": "Cold Damage",
+        "prioridad": "alta"
+      },
+      {
+        "name": "Spell Skill Levels",
+        "prioridad": "alta"
+      },
+      {
+        "name": "Projectile Damage",
+        "prioridad": "media"
+      },
+      {
+        "name": "Cold Penetration",
+        "prioridad": "media"
+      }
     ],
     "kismets": [
-      { "name": "Kismet: Double Projectile", "desc": "+Projectile Damage y Projectile Speed" },
-      { "name": "Kismet: Cold Damage", "desc": "+Cold Damage / +Cold Penetration" }
+      {
+        "name": "Kismet: Double Projectile",
+        "desc": "+Projectile Damage y Projectile Speed"
+      },
+      {
+        "name": "Kismet: Cold Damage",
+        "desc": "+Cold Damage / +Cold Penetration"
+      }
     ],
     "memories": [
-      { "name": "I Hold All in My Grasp", "desc": "Desbloquea el Stasis Vault return loop del Core" },
-      { "name": "I Will Hunt You Down", "desc": "Recompensa 4 Penetraciones y 2 Recalls extra por Jump" },
-      { "name": "Memorias de Projectile/Cold", "desc": "+Projectile Speed, Cold Damage, Crit, skill levels" }
+      {
+        "name": "I Hold All in My Grasp",
+        "desc": "Desbloquea el Stasis Vault return loop del Core"
+      },
+      {
+        "name": "I Will Hunt You Down",
+        "desc": "Recompensa 4 Penetraciones y 2 Recalls extra por Jump"
+      },
+      {
+        "name": "Memorias de Projectile/Cold",
+        "desc": "+Projectile Speed, Cold Damage, Crit, skill levels"
+      }
     ],
     "followers": [
-      { "catalogId": "follower:witch_rat", "name": "Witch Rat", "skill": "Ice Shot", "desc": "+Projectile Speed; Ice Shot escala Frostbite (mas projectiles = mas dmg)" }
+      {
+        "catalogId": "follower:witch_rat",
+        "name": "Witch Rat",
+        "skill": "Ice Shot",
+        "desc": "+Projectile Speed; Ice Shot escala Frostbite (mas projectiles = mas dmg)"
+      }
     ],
-    "curses": ["Biting Cold"]
+    "curses": [
+      "Biting Cold"
+    ]
   },
   "stats": {
-    "benchmark": { "dps": 989770914, "ehp": 21298, "fuente": "lab/damage_engine.py + build_model (aficiones Frostbite + penetración + defensas)", "confianza": "media-alta" },
+    "benchmark": {
+      "dps": 989770914,
+      "ehp": 21298,
+      "fuente": "lab/damage_engine.py + build_model (aficiones Frostbite + penetración + defensas)",
+      "confianza": "media-alta"
+    },
     "base": {},
     "modifiers": []
   },
   "metadata": {
     "source": "laboratorio-tli",
     "dataStatus": "verified-community-reference",
-    "sources": ["tlidb", "tlicompendium", "odealo", "tlifaq", "vhpg", "torchlight-infinite.wiki", "TLI-Dummy-Lab refdata"],
+    "sources": [
+      "tlidb",
+      "tlicompendium",
+      "odealo",
+      "tlifaq",
+      "vhpg",
+      "torchlight-infinite.wiki",
+      "TLI-Dummy-Lab refdata"
+    ],
     "tier": "S",
-    "stage": ["league_start", "mapping", "mid_endgame", "full_endgame_profound"],
+    "stage": [
+      "league_start",
+      "mapping",
+      "mid_endgame",
+      "full_endgame_profound"
+    ],
     "affectedDecember2026": false,
     "ss15": true
   },

@@ -1303,7 +1303,17 @@ window.TLI_DATA = {
                 "+Projectile Speed"
               ],
               "crafting": "Base Azure Moon Wand (Adds 26-26 Cold Damage to Spells). Crafteo manual T1-T7, Priceless item level 100 en T8+. Prefixes +Cold/Spell/Projectile dmg, suffixes +Cold Skill Level/+Cast Speed/+Projectile Speed",
-              "corrosion": "Arrogance (para +Cold Damage / Penetration extra)"
+              "corrosion": "Arrogance (para +Cold Damage / Penetration extra)",
+              "affixes": [
+                "Adds 26-26 Cold Damage to Spells (base)",
+                "+Cold Skill Level",
+                "+Spell Damage",
+                "+Cold Damage",
+                "+Projectile Damage",
+                "+Cast Speed",
+                "+Projectile Speed"
+              ],
+              "type": "Wand"
             },
             "helmet": {
               "catalogId": "legendary:Malign_Embrace",
@@ -1317,7 +1327,13 @@ window.TLI_DATA = {
                 "Nearby enemies guarantee crits (cuidado defensas)"
               ],
               "crafting": "Legendario base; corrosion Darkest/Arrogance",
-              "corrosion": "Darkest (+2 Max Tangle, Frail nearby)"
+              "corrosion": "Darkest (+2 Max Tangle, Frail nearby)",
+              "affixes": [
+                "+2 Max Tangle Quantity",
+                "+Spell Crit y +additional dmg on crit por Tangle activo",
+                "Nearby enemies guarantee crits (cuidado defensas)"
+              ],
+              "type": "Helmet"
             },
             "chest": {
               "catalogId": "legendary:Frozen_Path",
@@ -1331,7 +1347,13 @@ window.TLI_DATA = {
                 "For every 1% Cold Res, +Attack/Spell Crit (hasta +1380 corroido)"
               ],
               "crafting": "Legendario base; corrosion Arrogance para +crit scaling",
-              "corrosion": "Arrogance"
+              "corrosion": "Arrogance",
+              "affixes": [
+                "+Cold Resistance",
+                "+Life/Mana/Energy Shield",
+                "For every 1% Cold Res, +Attack/Spell Crit (hasta +1380 corroido)"
+              ],
+              "type": "Chest Armor"
             },
             "gloves": {
               "catalogId": "legendary:Israfels_Laws",
@@ -1346,7 +1368,14 @@ window.TLI_DATA = {
                 "+Crit Damage por stack de Focus Blessing"
               ],
               "crafting": "Legendario base; corrosion para +Cold/Crit",
-              "corrosion": "Arrogance"
+              "corrosion": "Arrogance",
+              "affixes": [
+                "+Energy Shield",
+                "+Blessing Duration",
+                "+additional Cold Damage por stack de Focus Blessing",
+                "+Crit Damage por stack de Focus Blessing"
+              ],
+              "type": "Gloves"
             },
             "boots": {
               "baseId": "base:Watchers_Trail",
@@ -1359,7 +1388,14 @@ window.TLI_DATA = {
                 "+Resistencias",
                 "+Life/Energy Shield"
               ],
-              "crafting": "Rare crafteo manual; prefixes +Cold skill level / +move, suffixes +resist/life. Base Watcher's Trail (DEX Boots, +Evasion)"
+              "crafting": "Rare crafteo manual; prefixes +Cold skill level / +move, suffixes +resist/life. Base Watcher's Trail (DEX Boots, +Evasion)",
+              "affixes": [
+                "+Movement Speed",
+                "+Cold Skill Level",
+                "+Resistencias",
+                "+Life/Energy Shield"
+              ],
+              "type": "Boots"
             },
             "belt": {
               "catalogId": "legendary:Witchdoctors_Herb_Bag",
@@ -1375,7 +1411,15 @@ window.TLI_DATA = {
                 "+additional damage cuando en Full Life"
               ],
               "crafting": "Legendario base; corrosion Arrogance",
-              "corrosion": "Arrogance"
+              "corrosion": "Arrogance",
+              "affixes": [
+                "+Max Life",
+                "+Max Mana",
+                "Restoration Skills: +Restoration Effect",
+                "+Max Restoration Charges",
+                "+additional damage cuando en Full Life"
+              ],
+              "type": "Belt"
             },
             "ring1": {
               "catalogId": "legendary:Restless_Glacier",
@@ -1390,7 +1434,14 @@ window.TLI_DATA = {
                 "Frozen enemies explode on defeat (True Damage)"
               ],
               "crafting": "Legendario base; corrosion Arrogance para +Frostbite Rating",
-              "corrosion": "Arrogance"
+              "corrosion": "Arrogance",
+              "affixes": [
+                "+Intelligence",
+                "+Cold Resistance",
+                "+Max Frostbite Rating",
+                "Frozen enemies explode on defeat (True Damage)"
+              ],
+              "type": "Ring"
             },
             "ring2": {
               "catalogId": "legendary:Frozen_Lightning",
@@ -1407,7 +1458,16 @@ window.TLI_DATA = {
                 "Adds Slow on hit"
               ],
               "crafting": "Legendario base; corrosion para convertir 100% lightning->cold",
-              "corrosion": "Arrogance"
+              "corrosion": "Arrogance",
+              "affixes": [
+                "+Cold Resistance",
+                "+Dexterity and Intelligence",
+                "+Elemental Damage",
+                "+Cold and Lightning Resistance",
+                "Converts Lightning Damage to Cold Damage",
+                "Adds Slow on hit"
+              ],
+              "type": "Ring"
             },
             "amulet": {
               "catalogId": "legendary:Old_Grudge",
@@ -1423,7 +1483,15 @@ window.TLI_DATA = {
                 "+Tangle Crit Rating"
               ],
               "crafting": "Legendario base; corrosion Arrogance. Cap 4 Tangles",
-              "corrosion": "Arrogance"
+              "corrosion": "Arrogance",
+              "affixes": [
+                "+Intelligence",
+                "+Max Life/Mana/Energy Shield",
+                "+1 Max Tangle Quantity",
+                "+Tangle Duration",
+                "+Tangle Crit Rating"
+              ],
+              "type": "Necklace"
             }
           },
           "unassigned": []
