@@ -1,0 +1,1335 @@
+{
+  "visto_en": "2026-12-29",
+  "metodo": "Builds de REPLICA COMPLETA. Daños base de tlidb (verificados). Talentos/nodos, soportes con niveles, gear con crafteo/affixes/corrosion, pactspirits, followers, memories, insignias — todo citado de guias SS14 (Odealo, TLI FAQ, TLI Compendium, VHPG, torchlight-infinite.wiki). Fidelidad: motor lab/damage_engine.py con aficiones, penetración y defensas.",
+  "nota_fidelidad": "Los perfiles de defensa/aficiones/penetración son objetivos de gearing documentados. Los crafteos/affixes son los recomendados en las guias; los valores exactos dependen del roll. Confianza media-alta; recalibra con tu gear real.",
+  "builds": [
+    {
+      "id": "youga3_homing_frost_bolt",
+      "hero": "Youga",
+      "trait": "The Ultimate One",
+      "trait_id": "youga3",
+      "tier": "S",
+      "stage": [
+        "league_start",
+        "T7",
+        "T8",
+        "Profound"
+      ],
+      "key_skill": "Homing Frost Bolt (Spell Tangle + Clockwork Core, I Hold All in My Grasp)",
+      "fuentes": [
+        "tlidb",
+        "odealo",
+        "tlifaq",
+        "vhpg",
+        "torchlight-infinite.wiki"
+      ],
+      "notas": "Clockwork Core lanza Homing Frost Bolt automaticamente via Spell Tangle. I Hold All in My Grasp -> Stasis Vault retorna proyectiles. Gale convierte Projectile Speed en dmg. Extreme Coldness: solo Cold dmg, +50 Max Frostbite Rating. ~20-300B DPS en endgame.",
+      "skill": {
+        "base": 990,
+        "added": 1800,
+        "effectiveness": 1.0,
+        "skill_type": "spell",
+        "increased_pct": 4500,
+        "more_pct": [
+          200,
+          150,
+          100
+        ],
+        "crit_chance": 40,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 3.0,
+        "level": 21
+      },
+      "defense": {
+        "life": 4500,
+        "armor": 8000,
+        "resist_pct": 75,
+        "phys_portion": 0.3,
+        "evasion": 0.0,
+        "block": 0.0
+      },
+      "ailments": {
+        "frostbite_rating": 200,
+        "numbed_stacks": 0,
+        "cold_dmg_taken_bonus_pct": 80,
+        "lightning_dmg_taken_bonus_pct": 0
+      },
+      "penetration": {
+        "elem_pen_pct": 50,
+        "erosion_pen_pct": 20
+      },
+      "replica": {
+        "talentos": {
+          "puntos_total": 101,
+          "arboles": [
+            {
+              "nombre": "Goddess of Knowledge",
+              "puntos": 24,
+              "nodos_clave": [
+                "Peculiar Vibe",
+                "Chilly"
+              ]
+            },
+            {
+              "nombre": "Prophet",
+              "puntos": 24,
+              "nodos_clave": [
+                "Frostbitten",
+                "Extreme Coldness"
+              ]
+            },
+            {
+              "nombre": "Marksman",
+              "puntos": 24,
+              "nodos_clave": [
+                "Gale"
+              ]
+            },
+            {
+              "nombre": "Lich",
+              "puntos": 29,
+              "nodos_clave": [
+                "Off The Beaten Track"
+              ]
+            }
+          ],
+          "nodos_especiales": {
+            "Extreme Coldness": "+50 Max Frostbite Rating; solo Cold Damage",
+            "Gale": "Convierte Projectile Speed en Projectile Damage (hasta +60%)",
+            "Frostbitten": "Inflige Frostbite al dar Hit Cold Damage; +40% Frostbite Effect",
+            "Off The Beaten Track": "+Support Skill Levels; Support Mana Multiplier 95%"
+          },
+          "rama_trait": "I Hold All in My Grasp (Dictator) -> Stasis Vault retorna proyectiles"
+        },
+        "active_skills": [
+          {
+            "nombre": "Homing Frost Bolt",
+            "nivel": 21,
+            "slot": "main",
+            "desc": "792-1188 Spell Cold Damage; genera Frost Bolts que buscan enemigos. Cast Speed afecta condensacion al 55%."
+          }
+        ],
+        "support_skills": [
+          {
+            "nombre": "Spell Tangle",
+            "nivel": 20,
+            "slot": 1,
+            "desc": "Coloca el skill como Tangle automatico"
+          },
+          {
+            "nombre": "Tangle Surge",
+            "nivel": 20,
+            "slot": 2,
+            "desc": "+dmg por Tangle activo"
+          },
+          {
+            "nombre": "Manifold Entanglement",
+            "nivel": 20,
+            "slot": 3,
+            "desc": "Crea Tangles al usar el skill"
+          },
+          {
+            "nombre": "Wind Projectiles",
+            "nivel": 20,
+            "slot": 4,
+            "desc": "+Projectile Damage y Projectile Speed"
+          },
+          {
+            "nombre": "Homing Frost Bolt: Frost Barb (Magnificent)",
+            "nivel": 20,
+            "slot": 3,
+            "desc": "Aplica Penetración extra contra Frostbitten; reemplaza Jump en TM8+"
+          }
+        ],
+        "skills_utilidad": [
+          {
+            "nombre": "Stasis Vault",
+            "desc": "Dome alrededor del Core; retorna proyectiles (I Hold All in My Grasp)"
+          },
+          {
+            "nombre": "Supreme Descent",
+            "desc": "Teletransporta con el Core"
+          },
+          {
+            "nombre": "Precise Projectiles (aura)",
+            "desc": "+Projectile Damage y Projectile Speed"
+          }
+        ],
+        "pactspirits": [
+          {
+            "nombre": "Witch of the Night",
+            "tipo": "Battle",
+            "desc": "+Spell Damage, reduce cooldowns",
+            "stats": "+Spell Damage; Cooldown Recovery"
+          },
+          {
+            "nombre": "Ice Puppet",
+            "tipo": "Battle",
+            "desc": "Cold-oriented; Frostbite scaling"
+          },
+          {
+            "nombre": "Hell Cavalry - Crushed Ice",
+            "tipo": "Battle",
+            "desc": "Cold dmg; suited a Frostbite"
+          }
+        ],
+        "gear": [
+          {
+            "slot": "Wand (main)",
+            "item": "Rare/Priceless Wand",
+            "rarity": "Rare",
+            "base": "+2 Cold Skill Levels",
+            "affixes": [
+              "+Cold Damage",
+              "+Spell Damage",
+              "+Projectile Damage",
+              "+Cast Speed",
+              "+Projectile Speed"
+            ],
+            "crafteo": "Priceless (item level 100); prefixes +Cold/Spell dmg, suffixes +skill levels/cast speed"
+          },
+          {
+            "slot": "Helmet",
+            "item": "Malign Embrace",
+            "rarity": "Legendary",
+            "affixes": [
+              "+2 Max Tangle Quantity",
+              "Tangle crit bonus per active Tangle"
+            ],
+            "desc": "+2 Max Tangles; nearby enemigos garantizan crits (cuidado con defensas)",
+            "corrosion": "Darkest/Arrogance"
+          },
+          {
+            "slot": "Necklace",
+            "item": "Old Grudge",
+            "rarity": "Legendary",
+            "affixes": [
+              "+1 Max Tangle Quantity",
+              "+Tangle Duration",
+              "+Tangle Crit Rating"
+            ],
+            "desc": "Cap 4 Tangles; comprueba el maximo antes de comprar corroido"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Israfel's Laws",
+            "rarity": "Legendary",
+            "desc": "Cast Speed, Spell Damage, Crit",
+            "corrosion": "opcional"
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare boots",
+            "affixes": [
+              "+Cold Skill Level",
+              "+Movement Speed",
+              "+Resistencias",
+              "+Life"
+            ]
+          },
+          {
+            "slot": "Belt",
+            "item": "Rare belt",
+            "affixes": [
+              "+Life",
+              "+Cold Damage",
+              "+Resistencias"
+            ]
+          },
+          {
+            "slot": "Rings",
+            "item": "Rare rings",
+            "affixes": [
+              "+Resistencias",
+              "+Life",
+              "+Cold/Projectile Damage",
+              "+Crit"
+            ]
+          },
+          {
+            "slot": "Chest (alternativa)",
+            "item": "Varagon's Lament",
+            "rarity": "Legendary",
+            "desc": "+Max Frostbite Rating; Cold Infiltration al alcanzar rating (60 normal / 50 corroido)"
+          }
+        ],
+        "divinity_slates": [
+          {
+            "mod": "Frostbite Effect",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Max Frostbite Rating",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Cold Damage",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Spell Skill Levels",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Projectile Damage",
+            "prioridad": "media"
+          },
+          {
+            "mod": "Cold Penetration",
+            "prioridad": "media"
+          }
+        ],
+        "followers": [
+          {
+            "especie": "Witch Rat",
+            "skill": "Swift Shadow Raid / Ice Shot",
+            "desc": "+Projectile Speed; Ice Shot escala Frostbite"
+          }
+        ],
+        "hero_memories": [
+          {
+            "nombre": "I Hold All in My Grasp (Memory)",
+            "desc": "Desbloquea Stasis Vault return loop"
+          },
+          {
+            "nombre": "I Will Hunt You Down",
+            "desc": "Recompensa 4 Penetraciones y 2 Recalls extra por Jump"
+          },
+          {
+            "nombre": "Memorias genericas",
+            "desc": "+Projectile Speed, skill levels, Core/Tangle bonuses"
+          }
+        ],
+        "insignias": [
+          "Divine Rite nivel 3 (genera Gods Chest extra)"
+        ],
+        "curses": [
+          "Biting Cold",
+          "Timid (opcional, con Hekate's Vision para 2 curses)"
+        ],
+        "prisms": [
+          "Ethereal Prism: Phantasmagoria",
+          "Inverse Image"
+        ]
+      },
+      "estimacion": {
+        "dps": 989770914,
+        "ehp": 21298,
+        "confianza": "media-alta",
+        "fuente": "lab/damage_engine.py + simulador (aficiones+pen+defensas)"
+      }
+    },
+    {
+      "id": "erika1_thunder_spike",
+      "hero": "Erika",
+      "trait": "Wind Stalker",
+      "trait_id": "erika1",
+      "tier": "S",
+      "stage": [
+        "league_start",
+        "mapping",
+        "T8",
+        "Profound"
+      ],
+      "key_skill": "Thunder Spike (Multistrike, Numbed, Shadow Strike)",
+      "fuentes": [
+        "tlidb",
+        "odealo",
+        "tlifaq",
+        "tlicompendium",
+        "herowik"
+      ],
+      "notas": "Thunder Spike lv20 = 277% WAPD, phys->lightning, Shadow Strike inflige Numbed. Conductive: Numbed -> +11% lightning dmg taken. Multistrike repite. Joined Force: 60% off-hand dmg al main hand. ~4B DPS Afterlight.",
+      "skill": {
+        "base": 2000,
+        "added": 0,
+        "effectiveness": 2.77,
+        "skill_type": "attack",
+        "increased_pct": 5000,
+        "more_pct": [
+          200,
+          150,
+          11
+        ],
+        "crit_chance": 40,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 3.5,
+        "level": 20
+      },
+      "defense": {
+        "life": 3500,
+        "armor": 9000,
+        "resist_pct": 75,
+        "phys_portion": 0.6,
+        "evasion": 0.0,
+        "block": 0.0
+      },
+      "ailments": {
+        "frostbite_rating": 0,
+        "numbed_stacks": 10,
+        "cold_dmg_taken_bonus_pct": 0,
+        "lightning_dmg_taken_bonus_pct": 55
+      },
+      "penetration": {
+        "elem_pen_pct": 40,
+        "erosion_pen_pct": 20
+      },
+      "replica": {
+        "talentos": {
+          "puntos_total": 96,
+          "arboles": [
+            {
+              "nombre": "Goddess of Hunting",
+              "puntos": 24,
+              "nodos_clave": [
+                "Impermanence",
+                "Rushed"
+              ]
+            },
+            {
+              "nombre": "Bladerunner",
+              "puntos": 24,
+              "nodos_clave": [
+                "Joined Force"
+              ]
+            },
+            {
+              "nombre": "Assassin",
+              "puntos": 24,
+              "nodos_clave": [
+                "Conductive"
+              ]
+            },
+            {
+              "nombre": "Ranger",
+              "puntos": 24,
+              "nodos_clave": [
+                "Fluke"
+              ]
+            }
+          ],
+          "nodos_especiales": {
+            "Impermanence": "-40% min dmg / +40% max dmg (bossing)",
+            "Rushed": "+30% dmg tras mover >5m recientemente",
+            "Joined Force": "Off-hand no ataca; suma 60% de su dmg al main hand",
+            "Conductive": "Cambia Numbed base a +11% Lightning Damage taken",
+            "Fluke": "Critical Strikes tienen efecto Lucky (con Fervor >= 50)"
+          }
+        },
+        "active_skills": [
+          {
+            "nombre": "Thunder Spike",
+            "nivel": 20,
+            "slot": "main",
+            "desc": "277% WAPD; phys->lightning; Shadow Strike inflige Numbed (intervalo 1s)"
+          }
+        ],
+        "support_skills": [
+          {
+            "nombre": "Haunt",
+            "nivel": 20,
+            "slot": 1,
+            "desc": "+2 Shadow Quantity; Shadows repiten el ataque"
+          },
+          {
+            "nombre": "Electric Overload",
+            "nivel": 20,
+            "slot": 2,
+            "desc": "+Lightning Damage y crit"
+          },
+          {
+            "nombre": "Thunder Spike: Numb (Magnificent)",
+            "nivel": 20,
+            "slot": 3,
+            "desc": "+20% dmg; 20% chance Numbed en area 10m al golpear Shadows"
+          },
+          {
+            "nombre": "Multistrike",
+            "nivel": 20,
+            "slot": 4,
+            "desc": "Repite el ataque por Multistrike Chance"
+          },
+          {
+            "nombre": "Thunder Spike: Tremble (Noble)",
+            "nivel": 20,
+            "slot": 5,
+            "desc": "+dmg y Numbed Effect tras crit de Thunder Spike"
+          }
+        ],
+        "skills_utilidad": [
+          {
+            "nombre": "Spiral Strike (movimiento)",
+            "desc": "Quick Mobility para reposition"
+          },
+          {
+            "nombre": "Thunder Focus",
+            "desc": "+dmg; lluvia de lightning tras mover"
+          },
+          {
+            "nombre": "Bull's Rage",
+            "desc": "+Melee Damage buff"
+          },
+          {
+            "nombre": "Fearless / Cruelty (auras)",
+            "desc": "+Attack Damage / dmg a enemigos cursados"
+          }
+        ],
+        "pactspirits": [
+          {
+            "nombre": "Azure Gunslinger",
+            "tipo": "Battle (Attack)",
+            "desc": "+Attack Damage, Attack Crit, Attack Speed; Pure Heart stacks",
+            "stats": "+12% Attack Damage (inner), +24% (mid); +22% Attack Crit (inner); +4% Attack Speed"
+          },
+          {
+            "nombre": "Red Umbrella",
+            "tipo": "Battle (Attack)",
+            "desc": "+Attack Damage, Crit, Attack Speed; Paralysis",
+            "stats": "+24% Attack Damage, +45% Attack Crit, +8% Attack Speed; +19% Paralysis chance"
+          }
+        ],
+        "gear": [
+          {
+            "slot": "Main-hand",
+            "item": "Priceless Claw/Sword",
+            "rarity": "Rare (Priceless)",
+            "base": "1-handed sword/claw/dagger, alto Attack Speed",
+            "affixes": [
+              "+Lightning Damage",
+              "+Lightning Damage per Dex",
+              "% Elemental Damage",
+              "+Attack Speed",
+              "+Multistrike Chance"
+            ],
+            "crafteo": "Priceless lvl 100; prefixes flat lightning/% elem, suffixes Dex/attack speed/multistrike"
+          },
+          {
+            "slot": "Off-hand",
+            "item": "Rare 1-handed weapon",
+            "rarity": "Rare",
+            "desc": "Contribuye 60% del dmg al main hand via Joined Force",
+            "affixes": [
+              "+Physical/Lightning Damage",
+              "+Attack Speed"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Thunder Manipulator",
+            "rarity": "Legendary",
+            "desc": "Evasion, +Lightning Damage vs Numbed, +Numbed stacks, Numbed Effect tras crit (mejora a 10 stacks)"
+          },
+          {
+            "slot": "Belt",
+            "item": "Varbax's Heart",
+            "rarity": "Legendary",
+            "desc": "Damage multiplier (grande)"
+          },
+          {
+            "slot": "Necklace",
+            "item": "Thunder Jawbone",
+            "rarity": "Legendary",
+            "desc": "+Lightning Damage, +Numbed Duration, +Numbed Effect"
+          },
+          {
+            "slot": "Helmet/Chest/Boots/Rings",
+            "item": "Rare defensives",
+            "affixes": [
+              "+Resistencias",
+              "+Life/Energy Shield",
+              "+Dex",
+              "+Movement Speed"
+            ]
+          }
+        ],
+        "divinity_slates": [
+          {
+            "mod": "Numbed Effect",
+            "prioridad": "alta (necesaria)"
+          },
+          {
+            "mod": "Shadow Quantity",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Attack Speed after movement/crit",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Dexterity",
+            "prioridad": "media"
+          },
+          {
+            "mod": "Attack Damage",
+            "prioridad": "media"
+          }
+        ],
+        "followers": [
+          {
+            "especie": "Mammoth",
+            "skill": "Iron Curtain (ULT)",
+            "desc": "Cheat Death: al morir restaura 100% Life y mitiga dmg 5s"
+          }
+        ],
+        "hero_memories": [
+          {
+            "nombre": "Electroplated Motif",
+            "desc": "+20% Numbed Effect, Numbed mas durable"
+          },
+          {
+            "nombre": "Cat's Vengeance Diary (Relic)",
+            "desc": "Relic con tantos slots de Memoria como puedas"
+          },
+          {
+            "nombre": "Butterfly Hunting",
+            "desc": "Cat Dive Hero Trait perk"
+          },
+          {
+            "nombre": "Thunder Punishment Prayer",
+            "desc": "+Lightning Damage por Memoria socketeada"
+          }
+        ],
+        "prisms": [
+          "Phantasmagoria (x4, 2x4 o 3x4)",
+          "Inverse Image (+120 micro, +20 legendary)"
+        ],
+        "curses": [
+          "Timid"
+        ]
+      },
+      "estimacion": {
+        "dps": 691942402,
+        "ehp": 17466,
+        "confianza": "media-alta",
+        "fuente": "lab/damage_engine.py + simulador (aficiones+pen+defensas)"
+      }
+    },
+    {
+      "id": "gemma2_chromatic_shot",
+      "hero": "Gemma",
+      "trait": "Frostbitten Heart",
+      "trait_id": "gemma2",
+      "tier": "A",
+      "stage": [
+        "league_start",
+        "T7",
+        "T8"
+      ],
+      "key_skill": "Chromatic Shot (Cold Tangle, Frostbite)",
+      "fuentes": [
+        "tlidb",
+        "odealo",
+        "tlifaq",
+        "musabots"
+      ],
+      "notas": "Chromatic Shot lv20 = 498-831 Spell Physical, 3 proyectiles homing. Condensed Cold (Noble) convierte 100% phys->cold. Frostbitten Heart dispara Cold Pulse + Frostbite. Full phys->cold obligatorio.",
+      "skill": {
+        "base": 664.5,
+        "added": 1800,
+        "effectiveness": 1.0,
+        "skill_type": "spell",
+        "increased_pct": 5000,
+        "more_pct": [
+          200,
+          150,
+          100
+        ],
+        "crit_chance": 40,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 2.5,
+        "level": 20
+      },
+      "defense": {
+        "life": 3000,
+        "armor": 5000,
+        "resist_pct": 75,
+        "phys_portion": 0.2,
+        "evasion": 0.0,
+        "block": 0.0
+      },
+      "ailments": {
+        "frostbite_rating": 200,
+        "numbed_stacks": 0,
+        "cold_dmg_taken_bonus_pct": 80,
+        "lightning_dmg_taken_bonus_pct": 0
+      },
+      "penetration": {
+        "elem_pen_pct": 50,
+        "erosion_pen_pct": 20
+      },
+      "replica": {
+        "talentos": {
+          "puntos_total": 106,
+          "arboles": [
+            {
+              "nombre": "Goddess of Knowledge",
+              "puntos": 28,
+              "nodos_clave": [
+                "Peculiar Vibe",
+                "Chilly"
+              ]
+            },
+            {
+              "nombre": "Prophet",
+              "puntos": 24,
+              "nodos_clave": [
+                "Frostbitten",
+                "Extreme Coldness"
+              ]
+            },
+            {
+              "nombre": "Lich",
+              "puntos": 24,
+              "nodos_clave": [
+                "Off The Beaten Track"
+              ]
+            },
+            {
+              "nombre": "Magister",
+              "puntos": 30,
+              "nodos_clave": [
+                "Bunch"
+              ]
+            }
+          ],
+          "nodos_especiales": {
+            "Frostbitten": "Inflige Frostbite al dar Hit Cold Damage; +40% Frostbite Effect",
+            "Extreme Coldness": "+50 Max Frostbite Rating; solo Cold Damage",
+            "Off The Beaten Track": "+Support Skill Levels; Support Mana Multiplier 95%",
+            "Bunch": "Focus Blessing generation, Spell Damage, ES recharge"
+          }
+        },
+        "active_skills": [
+          {
+            "nombre": "Chromatic Shot",
+            "nivel": 20,
+            "slot": "main",
+            "desc": "498-831 Spell Physical; 3 proyectiles homing; pueden golpear el mismo enemigo"
+          }
+        ],
+        "support_skills": [
+          {
+            "nombre": "Spell Tangle",
+            "nivel": 20,
+            "slot": 1,
+            "desc": "Coloca el skill como Tangle"
+          },
+          {
+            "nombre": "Tangle Surge",
+            "nivel": 20,
+            "slot": 2,
+            "desc": "+dmg por Tangle activo"
+          },
+          {
+            "nombre": "Chromatic Shot: Lightchaser (Magnificent)",
+            "nivel": 20,
+            "slot": 3,
+            "desc": "+tracking, Projectile Speed, main-stat dmg"
+          },
+          {
+            "nombre": "Wind Projectiles",
+            "nivel": 20,
+            "slot": 4,
+            "desc": "+Projectile Damage y Speed"
+          },
+          {
+            "nombre": "Chromatic Shot: Condensed Cold (Noble)",
+            "nivel": 20,
+            "slot": 5,
+            "desc": "Convierte 100% Physical a Cold; fortalece hits Cold"
+          }
+        ],
+        "skills_utilidad": [
+          {
+            "nombre": "Aim (Empower)",
+            "desc": "+Projectile Damage (Euphoria); penaliza Cast Speed"
+          },
+          {
+            "nombre": "Ice Focus",
+            "desc": "+Cold Damage; beneficia del Frostbite aplicado"
+          },
+          {
+            "nombre": "Frozen Lotus (passive proc)",
+            "desc": "Al matar enemigos, dispara Cold Damage a area"
+          }
+        ],
+        "pactspirits": [
+          {
+            "nombre": "Generic spell/projectile dmg spirit",
+            "tipo": "Battle",
+            "desc": "+Spell Damage, +Projectile Damage"
+          }
+        ],
+        "gear": [
+          {
+            "slot": "Wand x2",
+            "item": "Two crafted wands",
+            "rarity": "Rare/Priceless",
+            "base": "+Spell Skill Level, +Cold Damage",
+            "affixes": [
+              "+Spell Damage",
+              "+Cold Damage",
+              "+Projectile Damage",
+              "+Cast Speed"
+            ],
+            "crafteo": "T1-T7 con crafteo manual; T8+ Priceless con +Cold Skill Levels"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Israfel's Laws",
+            "rarity": "Legendary",
+            "desc": "Cast Speed, Spell Damage, Crit (20-50 FE basic, 200+ FE full)"
+          },
+          {
+            "slot": "Necklace",
+            "item": "Gale Necklace",
+            "rarity": "Legendary",
+            "desc": "+Projectile Speed -> mejora precisión y clear (Gale)"
+          },
+          {
+            "slot": "Chest",
+            "item": "Frozen Path",
+            "rarity": "Legendary",
+            "desc": "+Cold Resistance; +crit rating por % Cold Resistance"
+          },
+          {
+            "slot": "Rings",
+            "item": "Gemma's Desire",
+            "rarity": "Legendary",
+            "desc": "+Cold/Fire Damage; swap por slot"
+          },
+          {
+            "slot": "Boots/Belt/Helmet",
+            "item": "Rare defensives",
+            "affixes": [
+              "+Resistencias",
+              "+Life/Energy Shield",
+              "+Cold Damage",
+              "+Cast Speed"
+            ]
+          }
+        ],
+        "divinity_slates": [
+          {
+            "mod": "Frostbite Effect",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Max Frostbite Rating",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Cold Damage",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Spell Skill Levels",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Focus Blessing Level",
+            "prioridad": "media"
+          },
+          {
+            "mod": "Cold Penetration",
+            "prioridad": "media"
+          }
+        ],
+        "followers": [
+          {
+            "especie": "Witch Rat",
+            "skill": "Ice Shot",
+            "desc": "+projectiles escala Frostbite; mas projectiles = mas dmg"
+          }
+        ],
+        "hero_memories": [
+          {
+            "nombre": "Memorias de Frostbitten Heart",
+            "desc": "+trait level, Frostbite Effect, Rating"
+          },
+          {
+            "nombre": "Memorias de Projectile/Cold",
+            "desc": "+Projectile Speed, Cold Damage, Crit"
+          }
+        ],
+        "curses": [
+          "Biting Cold"
+        ]
+      },
+      "estimacion": {
+        "dps": 734340904,
+        "ehp": 13312,
+        "confianza": "media-alta",
+        "fuente": "lab/damage_engine.py + simulador (aficiones+pen+defensas)"
+      }
+    },
+    {
+      "id": "selena2_frost_terra",
+      "hero": "Selena",
+      "trait": "Dance of the Deep",
+      "trait_id": "selena2",
+      "tier": "A",
+      "afectado_dic2026": true,
+      "stage": [
+        "league_start",
+        "mapping",
+        "endgame"
+      ],
+      "key_skill": "Frost Terra (Reap, DoT)",
+      "fuentes": [
+        "tlidb",
+        "tlifaq",
+        "vhpg",
+        "odealo"
+      ],
+      "notas": "NERF dic-2026: Dance of the Deep Terra Skill dmg +0-20% -> -20-0% en low trait. Frost Terra 484 dmg/s persistente, sigue al jugador. Cada Terra Charge consumido +26% dmg. Layered Hem acelera recarga.",
+      "skill": {
+        "base": 484,
+        "added": 1000,
+        "effectiveness": 1.0,
+        "skill_type": "spell",
+        "increased_pct": 3000,
+        "more_pct": [
+          150,
+          100,
+          50
+        ],
+        "crit_chance": 25,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 1.0,
+        "level": 20
+      },
+      "defense": {
+        "life": 3500,
+        "armor": 6000,
+        "resist_pct": 75,
+        "phys_portion": 0.2,
+        "evasion": 0.0,
+        "block": 0.0
+      },
+      "ailments": {
+        "frostbite_rating": 150,
+        "numbed_stacks": 0,
+        "cold_dmg_taken_bonus_pct": 50,
+        "lightning_dmg_taken_bonus_pct": 0
+      },
+      "penetration": {
+        "elem_pen_pct": 40,
+        "erosion_pen_pct": 15
+      },
+      "replica": {
+        "talentos": {
+          "puntos_total": 95,
+          "arboles": [
+            {
+              "nombre": "Goddess of Knowledge",
+              "puntos": 24,
+              "nodos_clave": [
+                "Beacon",
+                "Burning Touch"
+              ]
+            },
+            {
+              "nombre": "Prophet",
+              "puntos": 24,
+              "nodos_clave": [
+                "Frostbitten",
+                "Extreme Coldness"
+              ]
+            },
+            {
+              "nombre": "Lich",
+              "puntos": 24,
+              "nodos_clave": [
+                "Off The Beaten Track"
+              ]
+            },
+            {
+              "nombre": "Magister",
+              "puntos": 23,
+              "nodos_clave": [
+                "Bunch"
+              ]
+            }
+          ],
+          "nodos_especiales": {
+            "Layered Hem": "+Terra Charge Recovery Speed; max Spell Burst -> max Terra Charge",
+            "Dreambreaker's Gyre": "Crimson Tide +35% dmg taken por enemigos afectados",
+            "Beacon": "+Max Spell Burst",
+            "Burning Touch": "+Spell Aggression Effect por Main Spell casteado"
+          }
+        },
+        "active_skills": [
+          {
+            "nombre": "Frost Terra",
+            "nivel": 20,
+            "slot": "main",
+            "desc": "484 Persistent Cold Damage/s; dura 6s; sigue al jugador (Dance of the Deep)"
+          }
+        ],
+        "support_skills": [
+          {
+            "nombre": "Reap",
+            "nivel": 20,
+            "slot": 1,
+            "desc": "Activa DoT; genera Blur via psychic talents"
+          },
+          {
+            "nombre": "Terra Charge Recovery",
+            "nivel": 20,
+            "slot": 2,
+            "desc": "+Terra Charge recharge"
+          },
+          {
+            "nombre": "Terra Damage",
+            "nivel": 20,
+            "slot": 3,
+            "desc": "+Terra Skill Damage"
+          },
+          {
+            "nombre": "Extended Duration",
+            "nivel": 20,
+            "slot": 4,
+            "desc": "+Terra duration"
+          },
+          {
+            "nombre": "Cold Damage",
+            "nivel": 20,
+            "slot": 5,
+            "desc": "+Cold Damage"
+          }
+        ],
+        "skills_utilidad": [
+          {
+            "nombre": "Activation Medium: Terra",
+            "desc": "Activa el Main Terra Skill automaticamente"
+          }
+        ],
+        "pactspirits": [
+          {
+            "nombre": "Generic spell spirit",
+            "tipo": "Battle",
+            "desc": "+Spell Damage, Terra Damage"
+          }
+        ],
+        "gear": [
+          {
+            "slot": "Wand/Staff",
+            "item": "Rare/Priceless spell weapon",
+            "rarity": "Rare",
+            "affixes": [
+              "+Cold Damage",
+              "+Terra Damage",
+              "+Spell Skill Level",
+              "+Cast Speed"
+            ]
+          },
+          {
+            "slot": "Necklace",
+            "item": "Preserver of Eternity",
+            "rarity": "Legendary",
+            "desc": "+Elemental Resistance, damage avoidance, XP protection",
+            "stats": "+5% Elem Res, +3% dodge, -20% XP loss; +Movement Speed si no te han golpeado"
+          },
+          {
+            "slot": "Belt/Rings/Boots/Helmet/Chest",
+            "item": "Rare defensives",
+            "affixes": [
+              "+Resistencias",
+              "+Life/Energy Shield",
+              "+Terra Charge",
+              "+Cold Damage"
+            ]
+          }
+        ],
+        "divinity_slates": [
+          {
+            "mod": "Terra Charge",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Terra Skill Damage",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Cold Damage",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Spell Skill Levels",
+            "prioridad": "media"
+          }
+        ],
+        "followers": [
+          {
+            "especie": "Lion Queen",
+            "skill": "Scion of Light (ULT)",
+            "desc": "Elemental Shield que absorbe hasta 2,500 dmg; recarga 8s"
+          }
+        ],
+        "hero_memories": [
+          {
+            "nombre": "Memorias de Dance of the Deep",
+            "desc": "+Terra Charge, Recovery, Terra Damage"
+          }
+        ],
+        "curses": [
+          "Timid",
+          "Biting Cold (opcional)"
+        ]
+      },
+      "estimacion": {
+        "dps": 26912340,
+        "ehp": 15824,
+        "confianza": "media-alta",
+        "fuente": "lab/damage_engine.py + simulador (aficiones+pen+defensas)"
+      }
+    },
+    {
+      "id": "rehan2_frost_spike",
+      "hero": "Rehan",
+      "trait": "Seething Silhouette",
+      "trait_id": "rehan2",
+      "tier": "A",
+      "afectado_dic2026": true,
+      "stage": [
+        "league_start",
+        "T7",
+        "T8",
+        "Profound"
+      ],
+      "key_skill": "Frost Spike (Icy Blades, Frostbite, Shadows)",
+      "fuentes": [
+        "tlidb",
+        "odealo",
+        "tlifaq",
+        "tlicompendium"
+      ],
+      "notas": "NERF dic-2026: Berserk dmg +20-44% -> +10-34%; Fury's Onslaught 50-78% -> 40-68%. Frost Spike lv20 = 201% WAPD thrust + 2 Icy Blades 201%. phys->cold; Frostbite escala Icy Blades. Rushed + movimiento.",
+      "skill": {
+        "base": 2000,
+        "added": 0,
+        "effectiveness": 2.01,
+        "skill_type": "attack",
+        "increased_pct": 5000,
+        "more_pct": [
+          200,
+          150,
+          20
+        ],
+        "crit_chance": 35,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 3.0,
+        "level": 20
+      },
+      "defense": {
+        "life": 4500,
+        "armor": 11000,
+        "resist_pct": 75,
+        "phys_portion": 0.7,
+        "evasion": 0.0,
+        "block": 0.0
+      },
+      "ailments": {
+        "frostbite_rating": 180,
+        "numbed_stacks": 0,
+        "cold_dmg_taken_bonus_pct": 60,
+        "lightning_dmg_taken_bonus_pct": 0
+      },
+      "penetration": {
+        "elem_pen_pct": 45,
+        "erosion_pen_pct": 15
+      },
+      "replica": {
+        "talentos": {
+          "puntos_total": 115,
+          "arboles": [
+            {
+              "nombre": "Goddess of Hunting",
+              "puntos": 24,
+              "nodos_clave": [
+                "Rushed",
+                "Perception"
+              ]
+            },
+            {
+              "nombre": "Bladerunner",
+              "puntos": 24,
+              "nodos_clave": [
+                "Joined Force"
+              ]
+            },
+            {
+              "nombre": "Prophet",
+              "puntos": 36,
+              "nodos_clave": [
+                "Extreme Coldness"
+              ]
+            },
+            {
+              "nombre": "Ronin",
+              "puntos": 31,
+              "nodos_clave": [
+                "Falling Leaves"
+              ]
+            }
+          ],
+          "nodos_especiales": {
+            "Rushed": "+30% dmg tras mover >5m recientemente",
+            "Joined Force": "60% off-hand dmg al main hand",
+            "Extreme Coldness": "+50 Max Frostbite Rating; solo Cold Damage",
+            "Falling Leaves": "+Attack Damage (sin Block penalty de Ronin)"
+          }
+        },
+        "active_skills": [
+          {
+            "nombre": "Frost Spike",
+            "nivel": 20,
+            "slot": "main",
+            "desc": "201% WAPD thrust + 2 Icy Blades 201%; phys->cold; +dmg y proyectiles por Frostbite Rating"
+          }
+        ],
+        "support_skills": [
+          {
+            "nombre": "Haunt",
+            "nivel": 20,
+            "slot": 1,
+            "desc": "+2 Shadow Quantity; Shadows repiten"
+          },
+          {
+            "nombre": "Glacial Freeze",
+            "nivel": 20,
+            "slot": 2,
+            "desc": "Aplica Frostbite por hits Cold"
+          },
+          {
+            "nombre": "Added Physical Damage",
+            "nivel": 20,
+            "slot": 3,
+            "desc": "+dmg fijo físico (convierte a cold)"
+          },
+          {
+            "nombre": "Wind Projectiles",
+            "nivel": 20,
+            "slot": 4,
+            "desc": "+Projectile Damage y Speed"
+          },
+          {
+            "nombre": "Willpower",
+            "nivel": 20,
+            "slot": 5,
+            "desc": "+dmg/resistencia"
+          }
+        ],
+        "skills_utilidad": [
+          {
+            "nombre": "Spiral Strike / Shadow Dash",
+            "desc": "Movilidad con Quick Mobility"
+          },
+          {
+            "nombre": "Bull's Rage",
+            "desc": "+Melee Damage buff"
+          },
+          {
+            "nombre": "Biting Cold (curse)",
+            "desc": "Cold Infiltration al enemigos cursados (con Broken Dream)"
+          }
+        ],
+        "pactspirits": [
+          {
+            "nombre": "Azure Gunslinger",
+            "tipo": "Battle (Attack)",
+            "desc": "+Attack Damage, Crit, Attack Speed"
+          }
+        ],
+        "gear": [
+          {
+            "slot": "Main-hand",
+            "item": "Rare 1-handed sword/claw",
+            "rarity": "Rare",
+            "base": "alto Attack Speed",
+            "affixes": [
+              "+Physical Damage",
+              "+Cold Damage",
+              "+Attack Skill Level",
+              "+Attack Speed"
+            ],
+            "crafteo": "prefixes flat phys/cold dmg, suffixes attack speed/Dex"
+          },
+          {
+            "slot": "Off-hand",
+            "item": "Rare 1-handed weapon",
+            "rarity": "Rare",
+            "desc": "Contribuye 60% via Joined Force",
+            "affixes": [
+              "+Physical/Cold Damage",
+              "+Attack Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Varagon's Lament",
+            "rarity": "Legendary",
+            "desc": "+Life, Cold Res, Max Frostbite Rating, Cold Infiltration (rating 60)"
+          },
+          {
+            "slot": "Ring",
+            "item": "Broken Dream",
+            "rarity": "Legendary",
+            "desc": "+Life, Max Frostbite Rating; Cold Infiltration a enemigos cursados por Biting Cold"
+          },
+          {
+            "slot": "Helmet/Chest/Gloves/Boots/Belt/Ring",
+            "item": "Rare defensives",
+            "affixes": [
+              "+Resistencias",
+              "+Life/Energy Shield",
+              "+Cold Damage",
+              "+Attack Speed"
+            ]
+          }
+        ],
+        "divinity_slates": [
+          {
+            "mod": "Frostbite Effect",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Max Frostbite Rating",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Attack Damage",
+            "prioridad": "alta"
+          },
+          {
+            "mod": "Dexterity",
+            "prioridad": "media"
+          }
+        ],
+        "followers": [
+          {
+            "especie": "Mammoth / Lone Wolf",
+            "skill": "Origin Tartarus Skill",
+            "desc": "Soporte de daño/defensa"
+          }
+        ],
+        "hero_memories": [
+          {
+            "nombre": "Memorias de Seething Silhouette",
+            "desc": "+Rage/Berserk, Shadow Effect, Cold attacks"
+          }
+        ],
+        "curses": [
+          "Biting Cold"
+        ]
+      },
+      "estimacion": {
+        "dps": 677550096,
+        "ehp": 23766,
+        "confianza": "media-alta",
+        "fuente": "lab/damage_engine.py + simulador (aficiones+pen+defensas)"
+      }
+    }
+  ]
+}
