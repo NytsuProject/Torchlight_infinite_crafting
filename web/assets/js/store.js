@@ -60,18 +60,24 @@
           this.loadErrors.push(`No se pudo leer la biblioteca: ${error.message}`);
         }
       }
-      // Seed/merge from the repository's real community examples. They remain
-      // read-only and can be duplicated into an editable local copy.
-      // Builds stored locally take precedence; new community examples that are
-      // not present yet (by id) are merged in so updates to data.js surface.
+      // Merge from the repository's real community examples. Community builds are
+      // read-only and data.js is the source of truth: their stored copy (in
+      // localStorage) is replaced whenever data.js ships a newer version, so
+      // updates to talents/equipment/benchmark always surface. Editable local
+      // builds (not read-only) are preserved untouched.
       const examples = this.data.builds && Array.isArray(this.data.builds.builds) ? this.data.builds.builds : [];
-      const knownIds = new Set(this.builds.map(build => build.id));
+      const byId = new Map(this.builds.map(build => [build.id, build]));
       examples.forEach(example => {
         try {
           const record = Model.normalizeBuild(example, this.catalog);
-          if (!knownIds.has(record.id)) {
+          const existing = byId.get(record.id);
+          if (!existing) {
             this.builds.push(record);
-            knownIds.add(record.id);
+            byId.set(record.id, record);
+          } else if (existing.readOnly) {
+            // Community/read-only build: always reflect the latest data.js copy.
+            this.builds[this.builds.indexOf(existing)] = record;
+            byId.set(record.id, record);
           }
         } catch (error) { this.loadErrors.push(error.message); }
       });
