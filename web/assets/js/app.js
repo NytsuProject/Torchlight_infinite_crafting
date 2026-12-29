@@ -1,389 +1,211 @@
-/* app.js — render del Laboratorio TLI. Consume window.TLI_DATA (data.js). */
+/* Torchlight: Infinite Build Laboratory — static, local-first SPA. */
 (function () {
-  const D = window.TLI_DATA || null;
-  const $ = (s, r = document) => r.querySelector(s);
-  const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
-  const fmt = (n) => (typeof n === "number" ? n.toLocaleString("es") : n);
+  "use strict";
+  const D = window.TLI_DATA || {};
+  const M = window.TLI_Model;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  const fmt = (value, digits = 0) => value == null || value === "" ? "—" : Number(value).toLocaleString("es-ES", { maximumFractionDigits: digits });
+  const compact = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toLocaleString("es-ES", { notation: "compact", maximumFractionDigits: 2 });
+  const unique = values => [...new Set(values.filter(Boolean))];
+  const list = value => Array.isArray(value) ? value : [];
 
-  if (!D) {
-    $("#content").innerHTML = '<div class="empty">⚠️ No se pudo cargar <code>data.js</code>. ' +
-      'Ejecuta <code>python scripts/sync_data.py</code> y sirve la carpeta con un servidor ' +
-      '(<code>python -m http.server</code> en <code>web/</code>).</div>';
-    return;
-  }
-
-  const tabs = {
-    inicio: renderInicio, heroes: renderHeroes, builds: renderBuilds, calc: renderCalc,
-    sistemas: renderSistemas, parches: renderParches, novedades: renderNovedades, sim: renderSim, fuentes: renderFuentes,
+  const state = {
+    catalog: null, manifest: null, assets: null, store: null,
+    route: "inicio", current: null, shared: null, sharedError: null,
+    labTab: "hero", inspectorTab: "resumen", inspectorBuild: null,
+    library: { q: "", hero: "", season: "", sort: "updated" }, compare: [],
+    dbTab: "heroes", dbQuery: "", dbFilter: "", dbPage: 0,
+    skillQuery: "", talentView: { scale: 1, x: 0, y: 0 }, talentTree: null,
+    editingItem: null, catalogAffixRows: [], modal: null, toastTimer: null, bootError: null,
   };
 
-  function go(tab) {
-    document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-    const c = $("#content"); c.innerHTML = ""; (tabs[tab] || renderInicio)(c);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  // These are interface glyphs only. Game imagery is resolved by TLI_Assets.
+  const iconPaths = {
+    flame: '<path d="M12 2c1 4-3 5-3 9 0 2 1 3 3 3 3 0 4-3 3-6 3 2 5 5 5 8a8 8 0 0 1-16 0c0-5 4-8 8-14Z"/><path d="M9 17c0-2 2-3 3-5 1 2 3 3 3 5a3 3 0 0 1-6 0Z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', save: '<path d="M5 3h12l2 2v16H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>',
+    download: '<path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/>', upload: '<path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    edit: '<path d="m4 16-1 5 5-1L20 8l-4-4Z"/><path d="m13 7 4 4"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+    arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>', back: '<path d="M19 12H5m5-5-5 5 5 5"/>',
+    check: '<path d="m5 12 4 4L19 6"/>', alert: '<path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v.1"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/>', sword: '<path d="m14 4 6-1-1 6-9 9-4-4Z"/><path d="m5 15-2 2 4 4 2-2M3 21l4-4"/>',
+    skill: '<path d="m12 2 3 6 6 1-4 5 1 7-6-3-6 3 1-7-4-5 6-1Z"/>', tree: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5m0 0-7 5m7-5 7 5"/>',
+    gear: '<path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5"/>', chart: '<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>',
+    filter: '<path d="M3 5h18l-7 8v6l-4 2v-8Z"/>', zoom: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>',
+  };
+  function uiIcon(name, className = "") { return `<svg class="ui-icon ${esc(className)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.info}</svg>`; }
+  function brandMark() { return `<svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3 42 13v22L24 45 6 35V13Z" stroke="currentColor" stroke-width="1.5"/><path d="M25 9c2 7-5 9-5 15 0 4 3 6 6 5 5-1 6-6 3-10 5 4 7 8 5 13a10 10 0 0 1-18-1c-1-7 4-12 9-22Z" fill="currentColor" opacity=".9"/><path d="M18 33c1-4 5-5 7-9 2 4 5 5 5 9a6 6 0 0 1-12 0Z" fill="#171310"/></svg>`; }
+
+  function assetTag(value, alt, className = "") {
+    const asset = value || {}; const src = asset.src ? esc(asset.src) : "";
+    return `<span class="asset ${esc(className)} ${src ? "" : "asset-missing"}" data-asset-status="${esc(asset.status || "missing")}" ${asset.referenceNote ? `title="${esc(asset.referenceNote)}"` : ""} >${src ? `<img src="${src}" alt="${esc(alt || "")}" loading="lazy" decoding="async">` : ""}<span class="asset-fallback" aria-hidden="true">${esc(asset.fallback || "?")}</span></span>`;
   }
-  document.querySelectorAll("#nav button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
+  document.addEventListener("error", event => { const image = event.target; if (image && image.tagName === "IMG" && image.parentElement) { image.style.display = "none"; image.parentElement.classList.add("asset-failed"); } }, true);
 
-  /* ---------- INICIO ---------- */
-  function renderInicio(c) {
-    const est = D.sistemas.estado;
-    const heroesCount = D.heroes.heroes.length;
-    const traitsCount = D.heroes.heroes.reduce((a, h) => a + h.traits.length, 0);
-    c.appendChild(el(`<h2 class="section">Inicio</h2>`));
-    c.appendChild(el(`<p class="lead">Laboratorio vivo de theorycrafting para Torchlight: Infinite. ` +
-      `Información verificada, builds actualizados, verificación matemática y simulaciones teóricas ` +
-      `sobre todos los sistemas actuales y próximos.</p>`));
-
-    const kpi = el(`<div class="kpi"></div>`);
-    kpi.appendChild(kpiBox(est.temporada_vigente, "Temporada vigente"));
-    kpi.appendChild(kpiBox(heroesCount, "Héroes"));
-    kpi.appendChild(kpiBox(traitsCount, "Traits"));
-    kpi.appendChild(kpiBox((D.builds.builds || []).length, "Builds de ejemplo"));
-    c.appendChild(kpi);
-
-    const cd = el(`<div class="card" style="margin:14px 0">
-      <h3>⏳ Cuenta regresiva a ${est.siguiente_temporada}</h3>
-      <div id="countdown" style="font-size:26px;font-weight:800;color:var(--accent)">cargando…</div>
-      <p class="note">Preview: ${est.preview_siguiente || "—"} · Lanzamiento: ${est.siguiente_inicio}</p>
-    </div>`);
-    c.appendChild(cd);
-    startCountdown($("#countdown", cd), est.siguiente_inicio);
-
-    c.appendChild(el(`<div class="infobox"><b>¿Cómo funciona?</b> Cada dato numérico lleva fuente y nivel de ` +
-      `confianza. El laboratorio contrasta patch notes oficiales con bases de datos comunitarias y marca ` +
-      `desacuerdos. Usa la <b>Calculadora</b> para ver paso a paso cómo se calcula el daño, y el ` +
-      `<b>Simulador</b> para estimar varianza.</div>`));
+  function toast(message, type = "info") {
+    let node = $("#toast"); if (!node) { node = document.createElement("div"); node.id = "toast"; node.className = "toast"; document.body.appendChild(node); }
+    node.className = `toast toast-${type} is-visible`; node.innerHTML = `${uiIcon(type === "error" ? "alert" : type === "success" ? "check" : "info")}<span>${esc(message)}</span>`;
+    clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => node.classList.remove("is-visible"), 3600);
   }
-  function kpiBox(n, l) { return el(`<div class="box"><div class="n">${n}</div><div class="l">${l}</div></div>`); }
-  function startCountdown(node, iso) {
-    const target = new Date(iso).getTime();
-    function tick() {
-      const diff = target - Date.now();
-      if (diff <= 0) { node.textContent = "¡Lanzado!"; return; }
-      const d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5),
-            m = Math.floor(diff % 36e5 / 6e4), s = Math.floor(diff % 6e4 / 1e3);
-      node.textContent = `${d}d ${h}h ${m}m ${s}s`;
-      setTimeout(tick, 1000);
-    }
-    tick();
+  function openModal(title, body, options = {}) {
+    state.modal = { title, body, options }; const root = $("#modal-root"); if (!root) return;
+    root.innerHTML = `<div class="modal-backdrop" data-backdrop="true"><section class="modal ${options.wide ? "modal-wide" : ""}" role="dialog" aria-modal="true" aria-label="${esc(title)}" data-modal-panel><header class="modal-header"><div><span class="eyebrow">${esc(options.eyebrow || "Infinite Build Laboratory")}</span><h2>${esc(title)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Cerrar">${uiIcon("close")}</button></header><div class="modal-body">${body}</div>${options.footer ? `<footer class="modal-footer">${options.footer}</footer>` : ""}</section></div>`;
+    document.body.classList.add("modal-open"); const focusable = $("button, input, select, textarea", root); if (focusable) setTimeout(() => focusable.focus(), 0);
   }
+  function closeModal() { state.modal = null; const root = $("#modal-root"); if (root) root.innerHTML = ""; document.body.classList.remove("modal-open"); }
 
-  /* ---------- HÉROES ---------- */
-  function renderHeroes(c) {
-    c.appendChild(el(`<h2 class="section">Héroes & Traits</h2>`));
-    c.appendChild(el(`<p class="lead">12 héroes y ${D.heroes.heroes.reduce((a,h)=>a+h.traits.length,0)} traits en SS14. ` +
-      `Iconos oficiales del juego (base de datos tlidb). Las cifras dentro de cada trait cambian cada temporada; ` +
-      `revisa la base de datos oficial para valores actuales.</p>`));
-    const toolbar = el(`<div class="toolbar"><input id="hsearch" placeholder="Buscar héroe o trait…"/></div>`);
-    c.appendChild(toolbar);
-    const wrap = el(`<div id="heroList"></div>`); c.appendChild(wrap);
-    const ic = D.iconos || {};
-    function portrait(tid) { return (ic.portraits && ic.portraits[tid]) || ""; }
-    function imgTag(src, alt, cls) {
-      return src ? `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"/><span class="${cls} ph" style="display:none">⚔️</span>` : `<span class="${cls} ph">⚔️</span>`;
-    }
-    function draw(q) {
-      wrap.innerHTML = "";
-      D.heroes.heroes.forEach(h => {
-        if (q && !(`${h.nombre} ${h.traits.map(t=>t.nombre).join(" ")}`.toLowerCase().includes(q))) return;
-        const block = el(`<div class="hero-block card"></div>`);
-        block.appendChild(el(`<div class="hero-head"><span class="name">${h.nombre}</span>` +
-          `<span class="count">${h.traits.length} traits</span></div>`));
-        const g = el(`<div class="grid cols-auto"></div>`);
-        h.traits.forEach(t => {
-          const av = portrait(t.id);
-          g.appendChild(el(`<div class="card trait"><div class="trait-top">` +            imgTag(av, t.nombre, "portrait") +            `<h3>${t.nombre}</h3></div><p>${t.mecanica}</p>` +            `<span class="tag">${t.id}</span></div>`));
-        });
-        block.appendChild(g); wrap.appendChild(block);
-      });
-    }
-    draw(""); $("#hsearch", toolbar).addEventListener("input", e => draw(e.target.value.toLowerCase()));
+  function heroRecord(buildOrHero) {
+    if (!state.catalog) return null; const value = buildOrHero && buildOrHero.hero ? buildOrHero.hero : buildOrHero; if (!value) return null;
+    return list(state.catalog.heroes).find(hero => hero.id === value.id || hero.name === value.name || M.slug(hero.shortName) === M.slug(value.shortName || value.name)) || null;
+  }
+  function traitRecord(build) { const hero = heroRecord(build); if (!hero || !build.trait) return null; return list(hero.traits).find(trait => trait.id === build.trait.id || trait.name === build.trait.name) || null; }
+  function buildPortrait(build) { const hero = heroRecord(build) || (build.hero ? { id: build.hero.id, name: build.hero.name, shortName: build.hero.shortName } : null); const trait = traitRecord(build) || build.trait; return state.assets ? state.assets.resolveHero(hero, trait) : { src: null, fallback: "?" }; }
+  function skillRecord(skill) { if (!skill || !state.catalog) return null; return list(state.catalog.skills).find(record => record.id === skill.skillId) || M.findSkill(state.catalog, skill.name || skill.skillId); }
+  function treeRecord(tree) { if (!tree || !state.catalog) return null; return list(state.catalog.talentTrees).find(record => record.id === tree.id || record.name === tree.name) || M.findTree(state.catalog, tree.name || tree.id); }
+  function itemRecord(item) { if (!item || !state.catalog) return null; const equipment = state.catalog.equipment || {}; return list(equipment.legendaries).find(record => record.id === item.catalogId || record.name === item.name) || list(equipment.bases).find(record => record.id === item.baseId || record.name === item.baseName); }
+  function skillLines(record, level) { if (!record) return []; const selected = list(record.levels).find(item => Number(item.level) === Number(level)); return list(selected && selected.text && selected.text.length ? selected.text : record.description).flatMap(value => Array.isArray(value) ? value : [value]).filter(Boolean).map(String); }
+  function recordStats(record) { return Object.entries((record && record.stats) || {}).map(([key, value]) => ({ key, value })); }
+  function systemLabel(key) { return ({ pactspirits: "Pactspirits", divinitySlates: "Divinity Slates", kismets: "Kismets", memories: "Hero Memories", followers: "Followers" })[key] || key; }
+  function slotLabel(build, slot) { const found = list(build.equipment && build.equipment.slots).find(item => item.id === slot); const labels = { weapon: "Arma", offhand: "Mano izquierda", helmet: "Casco", chest: "Armadura", gloves: "Guantes", boots: "Botas", belt: "Cinturón", ring1: "Anillo I", ring2: "Anillo II", amulet: "Collar", unknown: "Sin clasificar" }; return found && found.label && found.label !== slot ? found.label : labels[slot] || slot; }
+  function buildCompletion(build) { return [{ label: "Héroe", done: Boolean(build.hero) }, { label: "Trait", done: Boolean(build.trait) }, { label: "Habilidades", done: list(build.skills).length > 0 }, { label: "Talentos", done: list(build.talents.trees).some(tree => list(tree.nodes).length || list(tree.coreTalents).length) }, { label: "Equipamiento", done: Object.values((build.equipment && build.equipment.items) || {}).some(Boolean) }]; }
+
+  function parseRoute() { const raw = location.hash.replace(/^#\/?/, "") || "inicio"; const [path, query = ""] = raw.split("?"); const parts = path.split("/").filter(Boolean); return { name: parts[0] || "inicio", id: parts[1] || null, params: new URLSearchParams(query) }; }
+  function navigate(path) { const target = `#/${String(path).replace(/^\//, "")}`; if (location.hash === target) render(); else location.hash = target; }
+  function updateNav(route) { $$("[data-route]").forEach(button => button.classList.toggle("active", button.dataset.route === route || (route === "laboratorio" && button.dataset.route === "laboratorio"))); }
+  function setContent(html) { $("#content").innerHTML = html; }
+  function renderLoading() { setContent(`<div class="loading-screen"><div class="loading-sigil">${brandMark()}</div><span class="eyebrow">Infinite Build Laboratory</span><h1>Preparando la mesa de trabajo</h1><div class="loading-line"><span></span></div><p>Cargando el catálogo versionado y los recursos locales…</p></div>`); }
+
+  function fallbackCatalog() {
+    const heroes = list(D.heroes && D.heroes.heroes).map(hero => ({ id: M.slug(hero.nombre.split(" ").pop()), name: hero.nombre, shortName: hero.nombre.split(" ").pop(), traits: list(hero.traits).map(trait => ({ id: trait.id, name: trait.nombre, mechanics: trait.mecanica, nodes: [] })) }));
+    const names = new Set(Object.keys((D.iconos && D.iconos.skills) || {})); list(D.builds && D.builds.builds).forEach(build => { const components = build.componentes || {}; [...list(components.active_skills), ...list(components.support_skills)].forEach(name => names.add(name)); }); list(D.skills_ss14 && D.skills_ss14.nuevos_active).forEach(skill => names.add(skill.nombre));
+    const skills = [...names].filter(Boolean).map(name => ({ id: M.slug(name), name, category: /support|magnificent|noble/i.test(name) ? "support" : "active", tags: [], stats: {}, description: [], levels: [], icon: D.iconos && D.iconos.skills && D.iconos.skills[name] || null }));
+    return { schemaVersion: 1, season: "SS14", heroes, skills, talentTrees: [], equipment: { bases: [], legendaries: [] }, pactspirits: [], slates: [], kismets: [], heroMemories: [], followers: [], affixTiers: {}, craftingReference: {}, supportRules: {} };
+  }
+  async function fetchJson(path) { const response = await fetch(path, { cache: "force-cache" }); if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`); return response.json(); }
+  function readSharedCode() { const route = parseRoute(); const code = route.params.get("code"); if (!code || !state.store) { if (route.name === "inspector" && route.id === "shared") { state.shared = null; state.sharedError = "Falta el código de compartición."; } return; } try { state.shared = state.store.sharedFromCode(code); state.shared.readOnly = true; state.shared.owner = "shared"; state.sharedError = null; } catch (error) { state.sharedError = error.message; state.shared = null; } }
+
+  async function bootstrap() {
+    bindEvents(); renderLoading();
+    try { const [catalog, manifest] = await Promise.all([fetchJson("assets/data/lab_catalog.json"), fetchJson("assets/data/asset_manifest.json")]); state.catalog = catalog; state.manifest = manifest; }
+    catch (error) { state.catalog = fallbackCatalog(); state.manifest = { portraits: D.iconos && D.iconos.portraits || {}, skills: D.iconos && D.iconos.skills || {}, talents: {} }; state.bootError = `No se pudo cargar el catálogo completo (${error.message}). Se usa el snapshot básico.`; }
+    state.assets = new window.TLI_Assets.AssetRegistry(state.catalog, state.manifest, D.iconos || {}); state.store = new window.TLI_Store.BuildStore({ catalog: state.catalog, data: D }); readSharedCode(); render(); if (state.bootError) toast(state.bootError, "error");
   }
 
-  /* ---------- BUILDS ---------- */
-  function renderBuilds(c) {
-    c.appendChild(el(`<h2 class="section">Builds</h2>`));
-    c.appendChild(el(`<p class="lead">Builds verificados de SS14 con daños base reales (wiki). Los DPS/EHP son ` +
-      `<b>benchmark calculados</b> por el motor <code>lab/damage_engine.py</code> con gearing de referencia; ` +
-      `recalibra con tu gear real usando la <b>Calculadora</b> y el <b>Simulador</b>.</p>`));
-    const builds = D.builds.builds || [];
-    const tb = el(`<div class="toolbar">
-      <select id="fhero"><option value="">Todos los héroes</option></select>
-      <select id="ftier"><option value="">Todos los tiers</option><option>S</option><option>A</option><option>B</option></select>
-      <input id="bsearch" placeholder="Buscar build…"/></div>`);
-    c.appendChild(tb);
-    D.heroes.heroes.forEach(h => tb.querySelector("#fhero").appendChild(el(`<option value="${h.nombre}">${h.nombre}</option>`)));
-    const grid = el(`<div class="grid cols-2" id="bgrid"></div>`); c.appendChild(grid);
-    function draw() {
-      const fh = $("#fhero").value, ft = $("#ftier").value, q = $("#bsearch").value.toLowerCase();
-      grid.innerHTML = "";
-      builds.filter(b => (!fh || b.hero === fh) && (!ft || b.tier === ft) &&
-        (!q || `${b.hero} ${b.trait} ${b.key_skill}`.toLowerCase().includes(q)))
-        .forEach(b => grid.appendChild(buildCard(b)));
-      if (!grid.children.length) grid.appendChild(el(`<div class="empty">Sin resultados.</div>`));
-    }
-    ["#fhero", "#ftier", "#bsearch"].forEach(s => $(s).addEventListener("input", draw));
-    draw();
+  function render() {
+    const route = parseRoute(); state.route = route.name; updateNav(route.name); closeModal(); const content = $("#content");
+    content.innerHTML = "";
+    try {
+      if (route.name === "inicio") renderHome(content);
+      else if (route.name === "biblioteca" || route.name === "mis-builds") renderLibrary(content, route.name === "mis-builds");
+      else if (route.name === "inspector" && window.TLI_Lab) window.TLI_Lab.renderInspector(content, route.id || "shared");
+      else if (route.name === "laboratorio" && window.TLI_Lab) window.TLI_Lab.renderLab(content, route.id);
+      else if (route.name === "comparador") renderComparator(content, route.params);
+      else if (route.name === "base-datos") renderDatabase(content);
+      else if (route.name === "teoria") renderTheoryHub(content);
+      else if (window.TLI_LEGACY && window.TLI_LEGACY.tabs[route.name]) window.TLI_LEGACY.tabs[route.name](content);
+      else renderNotFound(content);
+    } catch (error) { console.error(error); setContent(`<div class="error-state">${uiIcon("alert")}<h1>No se pudo abrir esta vista</h1><p>${esc(error.message)}</p><button class="button primary" data-action="retry">Reintentar</button></div>`); }
+    if (window.scrollTo) window.scrollTo({ top: 0, behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
-  function buildCard(b) {
-    const comp = b.componentes || {};
-    const ic = D.iconos || {};
-    const list = (arr) => (Array.isArray(arr) ? arr : []).map(x => `<span class="tag">${x}</span>`).join("") || '<span class="tag">—</span>';
-    const est = b.estimacion || {};
-    const fmtN = (n) => (typeof n === "number" ? n.toLocaleString("es") : (n || "—"));
-    const talentos = comp.talentos ? `<div class="stat"><span class="k">Talentos</span><span class="v">${(comp.talentos.arboles||[]).join(", ")}${comp.talentos.nodos_clave ? " · " + comp.talentos.nodos_clave.join(", ") : ""}</span></div>` : "";
-    const nerf = b.afectado_dic2026 ? `<span class="tag nerf">nerf dic-26</span>` : "";
+  function renderNotFound(content) { setContent(`<div class="error-state">${uiIcon("alert")}<span class="eyebrow">404</span><h1>Este laboratorio no existe</h1><p>La ruta solicitada no está registrada.</p><button class="button primary" data-route="inicio">Volver al inicio</button></div>`); }
 
-    const heroImg = (ic.portraits && ic.portraits[b.trait_id]) || "";
-    const skillName = (comp.active_skills && comp.active_skills[0]) || b.key_skill || "";
-    const skillImg = (ic.skills && ic.skills[skillName]) || "";
-
-    const imgTag = (src, alt, cls) => src ? `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/><span class="${cls} ph" style="display:none">⚔️</span>` : `<span class="${cls} ph">⚔️</span>`;
-
-    return el(`<div class="card build-card">
-      <div class="build-top">
-        <div class="build-av">${imgTag(heroImg, b.hero, "avatar")}</div>
-        <div style="flex:1">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <h3>${b.hero} · ${b.trait} ${nerf}</h3><span class="badge ${b.tier}">${b.tier}</span></div>
-          <div class="build-skill">${imgTag(skillImg, skillName, "skillicon")} <b>${b.key_skill}</b></div>
-        </div>
-      </div>
-      <div class="stat"><span class="k">Etapa</span><span class="v">${(b.stage||[]).join(", ")}</span></div>
-      <div class="stat"><span class="k">Supports</span><span class="v">${list(comp.support_skills)}</span></div>
-      <div class="stat"><span class="k">Pactspirits</span><span class="v">${list(comp.pactspirits)}</span></div>
-      <div class="stat"><span class="k">Slates</span><span class="v">${list(comp.divinity_slates)}</span></div>
-      <div class="stat"><span class="k">Legendarios</span><span class="v">${list(comp.legendary_gear)}</span></div>
-      <div class="stat"><span class="k">Followers</span><span class="v">${list(comp.followers)}</span></div>
-      ${talentos}
-      <div class="stat"><span class="k">Scaling</span><span class="v">${comp.scaling ? comp.scaling.primary : "—"}</span></div>
-      <div class="build-stats">
-        <div class="bs"><div class="bs-n" style="color:var(--accent)">${fmtN(est.dps)}</div><div class="bs-l">DPS</div></div>
-        <div class="bs"><div class="bs-n">${fmtN(est.ehp)}</div><div class="bs-l">EHP</div></div>
-      </div>
-      <div class="stat"><span class="k">Confianza</span><span class="v"><span class="badge ${est.confianza||"baja"}">${est.confianza||"baja"}</span></span></div>
-      <p class="note">${b.notas || ""}</p>
-      <p class="note">Fuentes: ${(b.fuentes||[]).join(", ")}</p>
-    </div>`);
+  function renderHome(content) {
+    const catalog = state.catalog; const featured = list(catalog.heroes).find(hero => M.slug(hero.shortName) === "youga") || list(catalog.heroes)[0]; const featuredTrait = featured && (list(featured.traits).find(trait => trait.id === "youga3") || list(featured.traits)[0]); const portrait = state.assets.resolveHero(featured, featuredTrait); const skill = list(catalog.skills).find(record => record.name === "Hound's Fangs") || list(catalog.skills).find(record => record.category === "active"); const skillAsset = state.assets.resolveSkill(skill); const support = list(catalog.skills).find(record => record.name === "Spell Tangle"); const supportAsset = state.assets.resolveSkill(support); const draft = state.store.getDraft(); const counts = { heroes: list(catalog.heroes).length, skills: list(catalog.skills).length, trees: list(catalog.talentTrees).length, gear: list(catalog.equipment && catalog.equipment.legendaries).length + list(catalog.equipment && catalog.equipment.bases).length };
+    setContent(`<section class="home-hero"><div class="home-hero-copy"><div class="eyebrow"><span class="status-dot"></span> SS14 · TARTARUS <span class="eyebrow-separator">/</span> SNAPSHOT DE COMUNIDAD</div><h1>INFINITE<br><span>BUILD LABORATORY</span></h1><p class="home-lead">Una mesa de experimentación para construir, inspeccionar y compartir personajes con la profundidad que merece Torchlight: Infinite.</p><div class="button-row"><button class="button primary large" data-action="new-build">${uiIcon("plus")} Crear una build</button><button class="button ghost large" data-route="biblioteca">Explorar builds ${uiIcon("arrow")}</button></div><div class="home-meta"><span><b>${counts.heroes}</b> héroes</span><span><b>${fmt(counts.skills)}</b> habilidades</span><span><b>${counts.trees}</b> árboles</span><span><b>${fmt(counts.gear)}</b> piezas catalogadas</span></div></div><div class="character-dossier"><div class="dossier-topline"><span>DOSSIER DE PERSONAJE</span><span class="data-chip">COMMUNITY SNAPSHOT</span></div><div class="dossier-character">${assetTag(portrait, featured && featured.name, "dossier-portrait")}<div class="dossier-identity"><span class="eyebrow">SPACETIME WITNESS</span><h2>${esc(featured && featured.name)}</h2><p>${esc(featuredTrait && featuredTrait.name)}</p><span class="trait-level">TRAIT · SS14</span></div></div><div class="dossier-loadout"><div class="dossier-skill">${assetTag(skillAsset, skill && skill.name, "skill-icon large")}<div><span>MAIN SKILL</span><b>${esc(skill && skill.name)}</b></div></div><div class="loadout-link"></div><div class="dossier-skill">${assetTag(supportAsset, support && support.name, "skill-icon")}<div><span>SUPPORT LINK</span><b>${esc(support && support.name)}</b></div></div></div><div class="dossier-footer"><span>${uiIcon("shield")} Configuración local</span><span>${uiIcon("chart")} Benchmarks trazables</span></div></div></section>${draft ? `<div class="draft-banner"><div><span class="eyebrow">BORRADOR RECUPERABLE</span><b>${esc(draft.name)}</b><p>Tu última configuración está guardada en este navegador.</p></div><div class="button-row"><button class="button secondary" data-action="resume-draft">Continuar</button><button class="button ghost" data-action="discard-draft">Descartar</button></div></div>` : ""}<section class="home-workbench"><div class="section-heading"><div><span class="eyebrow">01 / MESA DE PREPARACIÓN</span><h2>Del primer punto a la build completa</h2></div><p>No hay cuentas ni servidores ocultos. Tus builds viven en este navegador y puedes exportarlas cuando quieras.</p></div><div class="workbench-steps"><button class="work-step" data-action="new-build"><span class="step-number">01</span><div class="step-icon">${uiIcon("skill")}</div><h3>Construye</h3><p>Héroe, traits, habilidades, soportes, talentos y equipamiento sobre un mismo modelo.</p><span class="text-link">Abrir laboratorio ${uiIcon("arrow")}</span></button><button class="work-step" data-route="biblioteca"><span class="step-number">02</span><div class="step-icon">${uiIcon("search")}</div><h3>Inspecciona</h3><p>Abre cada nodo, afijo y sistema. Distingue datos confirmados de información pendiente.</p><span class="text-link">Ver biblioteca ${uiIcon("arrow")}</span></button><button class="work-step" data-route="base-datos"><span class="step-number">03</span><div class="step-icon">${uiIcon("tree")}</div><h3>Explora</h3><p>Una base de datos visual con catálogo SS14, procedencias y recursos por identificador.</p><span class="text-link">Abrir base de datos ${uiIcon("arrow")}</span></button></div></section><section class="home-bottom-grid"><div class="home-note"><span class="eyebrow">INTEGRIDAD DE DATOS</span><h3>Nada se inventa para llenar un hueco.</h3><p>Los DPS y EHP heredados son benchmarks de la fuente. Los puntos, rolls y historiales ausentes se marcan como no registrados.</p><button class="text-button" data-route="fuentes">Revisar fuentes ${uiIcon("arrow")}</button></div><div class="home-note accent-note"><span class="eyebrow">LOCAL-FIRST</span><h3>Tu próxima build no depende de una cuenta.</h3><p>Guardado automático del borrador, biblioteca local, JSON portable y enlaces autocontenidos.</p><button class="text-button" data-action="import-build">Importar una build ${uiIcon("upload")}</button></div></section>`);
   }
 
-  /* ---------- CALCULADORA ---------- */
-  function renderCalc(c) {
-    c.appendChild(el(`<h2 class="section">Calculadora de daño</h2>`));
-    c.appendChild(el(`<p class="lead">Implementa la fórmula canónica de TLI (verificada contra el ejemplo ancla). ` +
-      `Introduce tus modificadores y observa el desglose paso a paso.</p>`));
+  function filteredBuilds(onlyLocal) { let builds = state.store.list(); if (onlyLocal) builds = builds.filter(build => !build.readOnly); const { q, hero, season, sort } = state.library; builds = builds.filter(build => { const haystack = [build.name, build.author, build.hero && build.hero.name, build.trait && build.trait.name, ...list(build.skills).map(skill => skill.name)].join(" ").toLowerCase(); return (!q || haystack.includes(q.toLowerCase())) && (!hero || (build.hero && (build.hero.id === hero || build.hero.name === hero))) && (!season || build.gameVersion === season); }); if (sort === "name") builds.sort((a, b) => a.name.localeCompare(b.name, "es")); else if (sort === "hero") builds.sort((a, b) => String(a.hero && a.hero.name).localeCompare(String(b.hero && b.hero.name), "es")); else builds.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))); return builds; }
+  function buildCard(build) { const portrait = buildPortrait(build); const primary = list(build.skills)[0]; const skill = primary ? skillRecord(primary) || primary : null; const skillAsset = state.assets.resolveSkill(skill); const benchmark = build.stats && build.stats.benchmark; const checked = state.compare.includes(build.id); return `<article class="build-card library-card ${checked ? "is-compared" : ""}"><div class="build-card-accent"></div><div class="build-card-head">${assetTag(portrait, build.hero && build.hero.name, "build-portrait")}<div class="build-card-title"><div class="build-labels"><span class="data-chip">${esc(build.gameVersion)}</span>${build.readOnly ? `<span class="readonly-chip">SOLO LECTURA</span>` : `<span class="local-chip">LOCAL</span>`}</div><h3>${esc(build.name)}</h3><p>${esc(build.hero && build.hero.name)}${build.trait ? ` · ${esc(build.trait.name)}` : ""}</p></div><label class="compare-check" title="Seleccionar para comparar"><input type="checkbox" data-compare-id="${esc(build.id)}" ${checked ? "checked" : ""}><span>${uiIcon("chart")}</span></label></div><div class="build-card-skill">${assetTag(skillAsset, skill && skill.name, "skill-icon")}<div><span>HABILIDAD PRINCIPAL</span><b>${esc(primary ? primary.name : "Sin configurar")}</b></div>${primary ? `<span class="level-chip">Nv. ${esc(primary.level || "—")}</span>` : ""}</div><div class="build-card-metrics"><div><span>DPS BENCHMARK</span><b>${benchmark && benchmark.dps != null ? compact(benchmark.dps) : "No calculado"}</b></div><div><span>EHP BENCHMARK</span><b>${benchmark && benchmark.ehp != null ? fmt(benchmark.ehp) : "No calculado"}</b></div></div><div class="build-card-tags">${list(build.skills).slice(0, 3).map(skill => `<span>${esc(skill.name)}</span>`).join("") || `<span class="muted">Sin habilidades</span>`}</div><div class="build-card-actions"><button class="button primary small" data-action="inspect-build" data-id="${esc(build.id)}">Inspeccionar ${uiIcon("arrow")}</button><button class="icon-button" data-action="duplicate-build" data-id="${esc(build.id)}" title="Duplicar y editar" aria-label="Duplicar">${uiIcon("copy")}</button><button class="icon-button" data-action="export-build" data-id="${esc(build.id)}" title="Exportar JSON" aria-label="Exportar">${uiIcon("download")}</button></div></article>`; }
+  function renderLibrary(content, onlyLocal) { const builds = filteredBuilds(onlyLocal); const heroOptions = list(state.catalog.heroes).map(hero => `<option value="${esc(hero.name)}" ${state.library.hero === hero.name ? "selected" : ""}>${esc(hero.name)}</option>`).join(""); setContent(`<section class="page-heading"><div><span class="eyebrow">${onlyLocal ? "TU ESPACIO LOCAL" : "BIBLIOTECA COMPARTIDA"}</span><h1>${onlyLocal ? "Mis builds" : "Biblioteca de builds"}</h1><p>${onlyLocal ? "Configuraciones guardadas en este navegador. Cada una puedes editarla, duplicarla o exportarla." : "Examina configuraciones de la comunidad y duplícalas para crear tu propia variante."}</p></div><div class="button-row"><button class="button secondary" data-action="import-build">${uiIcon("upload")} Importar</button><button class="button primary" data-action="new-build">${uiIcon("plus")} Nueva build</button></div></section><div class="library-toolbar"><label class="search-field">${uiIcon("search")}<input id="library-search" data-library-search placeholder="Buscar nombre, héroe o habilidad…" value="${esc(state.library.q)}"></label><select data-library-filter="hero" aria-label="Filtrar por héroe"><option value="">Todos los héroes</option>${heroOptions}</select><select data-library-filter="season" aria-label="Filtrar por temporada"><option value="">Todas las temporadas</option><option value="SS14" ${state.library.season === "SS14" ? "selected" : ""}>SS14</option></select><select data-library-filter="sort" aria-label="Ordenar"><option value="updated" ${state.library.sort === "updated" ? "selected" : ""}>Actualizadas</option><option value="name" ${state.library.sort === "name" ? "selected" : ""}>Nombre</option><option value="hero" ${state.library.sort === "hero" ? "selected" : ""}>Héroe</option></select><span class="result-count">${builds.length} ${builds.length === 1 ? "build" : "builds"}</span></div>${state.compare.length ? `<div class="compare-dock"><span>${uiIcon("chart")} ${state.compare.length} de 2 seleccionadas</span><button class="button primary small" data-action="open-comparator" ${state.compare.length !== 2 ? "disabled" : ""}>Comparar ${uiIcon("arrow")}</button><button class="text-button" data-action="clear-compare">Limpiar</button></div>` : ""}${builds.length ? `<div class="library-grid">${builds.map(buildCard).join("")}</div>` : `<div class="empty-state">${uiIcon("search")}<h2>No hay builds con estos filtros</h2><p>Prueba otra búsqueda o crea una configuración nueva.</p><button class="button primary" data-action="new-build">Crear build</button></div>`}`); }
 
-    c.appendChild(el(`<div class="infobox"><b>Inc vs More vs Gain</b> — <b>Increased</b> (inc): % <b>aditivos</b> entre sí ` +
-      `(rendimientos decrecientes). <b>More</b> (adicional): % <b>multiplicativos</b> entre buckets distintos. ` +
-      `<b>Gain</b>: daño extra añadido <b>después</b> de resolverse las capas previas. ` +
-      `Un ataque usa daño de arma; un spell usa daño de la gema.</div>`));
+  function renderComparator(content, params) { if (params.get("a") && params.get("b")) state.compare = [params.get("a"), params.get("b")]; const builds = state.store.list(); if (state.compare.length !== 2) state.compare = [builds[0] && builds[0].id, builds[1] && builds[1].id].filter(Boolean); const left = state.store.get(state.compare[0]); const right = state.store.get(state.compare[1]); const options = selected => builds.map(build => `<option value="${esc(build.id)}" ${selected === build.id ? "selected" : ""}>${esc(build.name)} — ${esc(build.hero && build.hero.name)}</option>`).join(""); setContent(`<section class="page-heading"><div><span class="eyebrow">ANÁLISIS COMPARATIVO</span><h1>Comparador de builds</h1><p>Compara componentes configurados y benchmarks heredados. Las diferencias no se presentarán como mejoras automáticas.</p></div><button class="button secondary" data-action="swap-compare">${uiIcon("copy")} Intercambiar</button></section><div class="compare-selectors"><label><span>BUILD A</span><select data-compare-select="0">${options(state.compare[0])}</select></label><div class="compare-vs">VS</div><label><span>BUILD B</span><select data-compare-select="1">${options(state.compare[1])}</select></label></div>${left && right ? `<div class="compare-summary"><div>${assetTag(buildPortrait(left), left.name, "compare-portrait")}<span>A</span><h2>${esc(left.name)}</h2><p>${esc(left.hero && left.hero.name)}</p></div><div class="compare-summary-center">${uiIcon("chart")}<span>Diferencias de configuración</span></div><div>${assetTag(buildPortrait(right), right.name, "compare-portrait")}<span>B</span><h2>${esc(right.name)}</h2><p>${esc(right.hero && right.hero.name)}</p></div></div><div class="compare-sections">${M.compareBuilds(left, right).map(section => `<article class="compare-section ${section.different ? "has-difference" : ""}"><header><h3>${esc(section.label)}</h3><span>${section.different ? "DIFIERE" : "COINCIDE"}</span></header><div class="compare-values"><div><span>A</span>${Array.isArray(section.left) ? section.left.length ? section.left.map(value => `<span class="compare-chip">${esc(value)}</span>`).join("") : `<p class="muted">Sin componentes</p>` : `<b>${esc(section.left)}</b>`}</div><div><span>B</span>${Array.isArray(section.right) ? section.right.length ? section.right.map(value => `<span class="compare-chip">${esc(value)}</span>`).join("") : `<p class="muted">Sin componentes</p>` : `<b>${esc(section.right)}</b>`}</div></div>${section.onlyLeft.length || section.onlyRight.length ? `<div class="difference-lists"><p><b>Solo A:</b> ${esc(section.onlyLeft.join(", ") || "ninguno")}</p><p><b>Solo B:</b> ${esc(section.onlyRight.join(", ") || "ninguno")}</p></div>` : ""}</article>`).join("")}</div>` : `<div class="empty-state">${uiIcon("chart")}<h2>Necesitas dos builds</h2><p>Guarda o importa otra configuración para comparar.</p></div>`}`); }
+  function renderTheoryHub(content) { const tabs = [["calc", "Calculadora de daño"], ["sim", "Simulador teórico"], ["heroes", "Héroes y traits"], ["sistemas", "Sistemas del juego"], ["parches", "Parches y cambios"], ["novedades", "Novedades SS14"], ["fuentes", "Fuentes"]]; setContent(`<section class="page-heading"><div><span class="eyebrow">ARCHIVO TEORYCRAFTING</span><h1>Herramientas anteriores</h1><p>Se conservan la calculadora, el simulador y las secciones informativas del laboratorio original.</p></div><button class="button secondary" data-route="inicio">${uiIcon("back")} Volver</button></section><div class="legacy-hub">${tabs.map(([route, label]) => `<button data-route="${route}"><span>${uiIcon(route === "calc" || route === "sim" ? "chart" : route === "fuentes" ? "info" : "search")}</span><b>${label}</b>${uiIcon("arrow")}</button>`).join("")}</div>`); }
 
-    const wrap = el(`<div class="calc-wrap"></div>`);
-    const form = el(`<div class="card">
-      <div class="field"><label>Tipo de skill</label>
-        <select id="skill_type"><option value="spell">Spell</option><option value="attack">Attack</option></select></div>
-      <div class="grid cols-2">
-        <div class="field"><label>Daño base</label><input id="base" type="number" value="100"></div>
-        <div class="field"><label>Added (flat)</label><input id="added" type="number" value="26.5"></div>
-        <div class="field"><label>Effectiveness</label><input id="effectiveness" type="number" step="0.01" value="1"></div>
-        <div class="field"><label>Nivel de skill</label><input id="level" type="number" value="8"></div>
-        <div class="field"><label>Increased % (adición)</label><input id="increased_pct" type="number" value="200"></div>
-        <div class="field"><label>Gain %</label><input id="gain_pct" type="number" value="0"></div>
-        <div class="field"><label>Crit chance %</label><input id="crit_chance" type="number" value="0"></div>
-        <div class="field"><label>Crit mult %</label><input id="crit_mult_pct" type="number" value="200"></div>
-        <div class="field"><label>Casts/s</label><input id="casts_per_sec" type="number" step="0.1" value="2"></div>
-      </div>
-      <div class="field"><label>Modificadores "More" % (uno por fila, multiplicativos)</label>
-        <div class="row-list" id="moreRows"></div>
-        <button class="btn secondary" id="addMore" style="margin-top:6px">+ añadir More</button></div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="btn" id="calcBtn">Calcular</button>
-        <button class="btn secondary" id="presetAnchor">Cargar ejemplo ancla (Ice Lances)</button>
-      </div>
-    </div>`);
-    const out = el(`<div class="result" id="calcOut">
-      <div class="big" id="dpsOut">— DPS</div>
-      <div class="breakdown" id="breakdown"></div></div>`);
-    wrap.appendChild(form); wrap.appendChild(out); c.appendChild(wrap);
-
-    const moreRows = $("#moreRows", form);
-    function addMore(v) { const r = el(`<div class="mod-row"><input type="number" value="${v??30}"><button class="btn secondary" style="padding:6px 10px">×</button></div>`);
-      r.querySelector("button").addEventListener("click", () => r.remove()); moreRows.appendChild(r); }
-    addMore(30); addMore(28);
-    $("#addMore", form).addEventListener("click", () => addMore(10));
-
-    function readState() {
-      return {
-        skill_type: $("#skill_type").value, base: $("#base").value, added: $("#added").value,
-        effectiveness: $("#effectiveness").value, level: $("#level").value,
-        increased_pct: $("#increased_pct").value, gain_pct: $("#gain_pct").value,
-        crit_chance: $("#crit_chance").value, crit_mult_pct: $("#crit_mult_pct").value,
-        casts_per_sec: $("#casts_per_sec").value,
-        more_pct: Array.from(moreRows.querySelectorAll("input")).map(i => i.value),
-      };
-    }
-    function run() {
-      const res = window.TLI_calc.compute(readState());
-      $("#dpsOut").textContent = `${fmt(res.dps)} DPS`;
-      $("#breakdown").innerHTML = res.breakdown.map(s => `<div class="step">${s}</div>`).join("");
-    }
-    $("#calcBtn", form).addEventListener("click", run);
-    $("#presetAnchor", form).addEventListener("click", () => {
-      $("#skill_type").value = "spell"; $("#base").value = 100; $("#added").value = 26.5;
-      $("#effectiveness").value = 1; $("#level").value = 8; $("#increased_pct").value = 200;
-      $("#gain_pct").value = 0; $("#crit_chance").value = 0; $("#crit_mult_pct").value = 200;
-      $("#casts_per_sec").value = 2; moreRows.innerHTML = ""; addMore(30); addMore(28); run();
-    });
-    run();
+  function databaseRecords() {
+    const tab = state.dbTab; const q = state.dbQuery.toLowerCase(); const matches = record => !q || JSON.stringify(record).toLowerCase().includes(q);
+    if (tab === "heroes") return list(state.catalog.heroes).filter(matches);
+    if (tab === "skills") return list(state.catalog.skills).filter(record => (!state.dbFilter || record.category === state.dbFilter) && matches(record));
+    if (tab === "talents") return list(state.catalog.talentTrees).filter(matches);
+    if (tab === "equipment") return [...list(state.catalog.equipment && state.catalog.equipment.bases).map(record => ({ ...record, recordKind: "base" })), ...list(state.catalog.equipment && state.catalog.equipment.legendaries).map(record => ({ ...record, recordKind: "legendary" }))].filter(record => (!state.dbFilter || record.slot === state.dbFilter) && matches(record));
+    if (tab === "pactspirits") return list(state.catalog.pactspirits).filter(matches);
+    if (tab === "slates") return list(state.catalog.slates).filter(matches);
+    if (tab === "kismets") return list(state.catalog.kismets).filter(matches);
+    if (tab === "memories") return list(state.catalog.heroMemories).filter(matches);
+    if (tab === "followers") return list(state.catalog.followers).filter(matches);
+    return Object.entries(state.catalog.craftingReference || {}).map(([name, value]) => ({ id: `crafting:${name}`, name, value }));
+  }
+  function databaseCard(record) {
+    const tab = state.dbTab;
+    if (tab === "heroes") { const trait = list(record.traits)[0]; return `<button class="database-card hero-database-card" data-action="database-info" data-kind="hero" data-id="${esc(record.id)}">${assetTag(state.assets.resolveHero(record, trait), record.name, "database-portrait")}<div><span class="eyebrow">HÉROE</span><h3>${esc(record.name)}</h3><p>${list(record.traits).length} traits · ${list(record.traits).reduce((sum, item) => sum + list(item.nodes).length, 0)} nodos documentados</p><div class="tag-row">${list(record.traits).slice(0, 3).map(item => `<span>${esc(item.name)}</span>`).join("")}</div></div>${uiIcon("arrow")}</button>`; }
+    if (tab === "skills") return `<button class="database-card skill-database-card" data-action="database-info" data-kind="skill" data-id="${esc(record.id)}">${assetTag(state.assets.resolveSkill(record), record.name, "database-skill")}<div><span class="eyebrow">${esc(String(record.category || "").toUpperCase())}</span><h3>${esc(record.name)}</h3><p>${esc(list(record.tags).join(" · ") || "Sin etiquetas registradas")}</p></div>${uiIcon("arrow")}</button>`;
+    if (tab === "talents") return `<button class="database-card tree-database-card" data-action="database-info" data-kind="tree" data-id="${esc(record.id)}"><span class="system-glyph">${uiIcon("tree")}</span><div><span class="eyebrow">ÁRBOL DE TALENTOS</span><h3>${esc(record.name)}</h3><p>${list(record.nodes).length} nodos · ${list(record.links).length} conexiones · ${list(record.coreTalents).length} core talents</p></div>${uiIcon("arrow")}</button>`;
+    if (tab === "equipment") return `<button class="database-card item-database-card rarity-${esc(record.rarity || "base")}" data-action="database-info" data-kind="${esc(record.recordKind)}" data-id="${esc(record.id)}"><span class="item-fallback-glyph">${esc(String(record.type || "EQ").replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase())}</span><div><span class="eyebrow">${esc(record.recordKind === "legendary" ? "LEGENDARIO" : "BASE")} · ${esc(record.slot)}</span><h3>${esc(record.name)}</h3><p>${esc(record.type)}${record.level ? ` · Nv. base ${esc(record.level)}` : ""}</p></div>${uiIcon("arrow")}</button>`;
+    if (tab === "crafting") return `<button class="database-card system-database-card" data-action="database-info" data-kind="crafting" data-id="${esc(record.id)}"><span class="system-glyph">${uiIcon("flame")}</span><div><span class="eyebrow">REFERENCIA DE CRAFTEO</span><h3>${esc(record.name)}</h3><p>${Array.isArray(record.value) ? record.value.length : Object.keys(record.value || {}).length} registros · no es historial de usuario</p></div>${uiIcon("arrow")}</button>`;
+    const kind = tab === "pactspirits" ? "pact" : tab === "slates" ? "slate" : tab === "kismets" ? "kismet" : tab === "memories" ? "memory" : "follower";
+    return `<button class="database-card system-database-card" data-action="database-info" data-kind="${kind}" data-id="${esc(record.id)}"><span class="system-glyph">${uiIcon(kind === "pact" ? "flame" : "shield")}</span><div><span class="eyebrow">${esc(kind.toUpperCase())}</span><h3>${esc(record.name)}</h3><p>${esc(record.pool || record.style || record.kind || `${list(record.levels).length} niveles documentados`)}</p></div>${uiIcon("arrow")}</button>`;
+  }
+  function renderDatabase(content) {
+    const tabs = [["heroes", "Héroes"], ["skills", "Habilidades"], ["talents", "Talentos"], ["equipment", "Equipamiento"], ["pactspirits", "Pactspirits"], ["slates", "Divinity"], ["kismets", "Kismets"], ["memories", "Memorias"], ["followers", "Followers"], ["crafting", "Crafteos"]]; const records = databaseRecords(); const pageSize = ["skills", "equipment"].includes(state.dbTab) ? 48 : 24; const pages = Math.max(1, Math.ceil(records.length / pageSize)); state.dbPage = Math.min(state.dbPage, pages - 1); const visible = records.slice(state.dbPage * pageSize, state.dbPage * pageSize + pageSize);
+    const filter = state.dbTab === "skills" ? `<select data-db-filter><option value="">Todos los tipos</option>${["active", "support", "passive"].map(value => `<option value="${value}" ${state.dbFilter === value ? "selected" : ""}>${value === "active" ? "Activas" : value === "support" ? "Soportes" : "Pasivas"}</option>`).join("")}</select>` : state.dbTab === "equipment" ? `<select data-db-filter><option value="">Todos los espacios</option>${["weapon", "offhand", "helmet", "chest", "gloves", "boots", "belt", "ring", "amulet", "unknown"].map(value => `<option value="${value}" ${state.dbFilter === value ? "selected" : ""}>${esc(slotLabel({ equipment: { slots: [] } }, value))}</option>`).join("")}</select>` : "";
+    setContent(`<section class="page-heading"><div><span class="eyebrow">BASE DE DATOS VISUAL · SS14</span><h1>Catálogo del laboratorio</h1><p>Explora registros con identificadores estables, procedencia y estado de verificación. Los iconos ausentes se señalan, no se reinventan.</p></div><div class="data-provenance-chip">${uiIcon("info")} Fuentes y licencias</div></section><nav class="database-tabs">${tabs.map(([id, label]) => `<button class="${state.dbTab === id ? "active" : ""}" data-action="db-tab" data-tab="${id}">${label}</button>`).join("")}</nav><div class="database-toolbar"><label class="search-field">${uiIcon("search")}<input data-db-search placeholder="Buscar en el catálogo…" value="${esc(state.dbQuery)}"></label>${filter}<span class="result-count">${fmt(records.length)} registros</span></div><div class="database-grid">${visible.map(databaseCard).join("") || `<div class="empty-state">${uiIcon("search")}<h2>Sin resultados</h2><p>Cambia la búsqueda o el filtro.</p></div>`}</div>${pages > 1 ? `<div class="pagination"><button class="button secondary small" data-action="db-page" data-page="${state.dbPage - 1}" ${state.dbPage === 0 ? "disabled" : ""}>${uiIcon("back")} Anterior</button><span>Página ${state.dbPage + 1} de ${pages}</span><button class="button secondary small" data-action="db-page" data-page="${state.dbPage + 1}" ${state.dbPage >= pages - 1 ? "disabled" : ""}>Siguiente ${uiIcon("arrow")}</button></div>` : ""}`);
   }
 
-  /* ---------- SISTEMAS ---------- */
-  function renderSistemas(c) {
-    c.appendChild(el(`<h2 class="section">Sistemas del juego</h2>`));
-    c.appendChild(el(`<p class="lead">Todos los sistemas actuales de Torchlight: Infinite (SS14), incluidos los próximos a llegar.</p>`));
-    const grid = el(`<div class="grid cols-2"></div>`); c.appendChild(grid);
-    D.sistemas.sistemas.forEach(s => grid.appendChild(el(`<div class="card"><h3>${s.nombre}</h3><p>${s.detalle}</p><span class="tag">${s.id}</span></div>`)));
+  function bindEvents() {
+    if (bindEvents.bound) return; bindEvents.bound = true;
+    window.addEventListener("hashchange", () => { readSharedCode(); render(); });
+    document.addEventListener("click", event => { const skipLink = event.target.closest("[data-skip-content]"); if (skipLink) { event.preventDefault(); const content = $("#content"); if (content) content.focus(); return; } const routeButton = event.target.closest("[data-route]"); if (routeButton) { event.preventDefault(); navigate(routeButton.dataset.route); return; } const actionButton = event.target.closest("[data-action]"); if (actionButton) { event.preventDefault(); handleAction(actionButton.dataset.action, actionButton, event); } });
+    document.addEventListener("change", event => { const target = event.target; if (window.TLI_Lab && window.TLI_Lab.handleChange && window.TLI_Lab.handleChange(target)) return; if (target.matches("[data-compare-id]")) { const id = target.dataset.compareId; state.compare = target.checked ? unique([...state.compare, id]).slice(-2) : state.compare.filter(value => value !== id); render(); } else if (target.matches("[data-library-filter]")) { state.library[target.dataset.libraryFilter] = target.value; state.library.q = $("#library-search") ? $("#library-search").value : state.library.q; render(); } else if (target.matches("[data-compare-select]")) { state.compare[Number(target.dataset.compareSelect)] = target.value; render(); } else if (target.matches("[data-db-filter]")) { state.dbFilter = target.value; state.dbPage = 0; render(); } });
+    let inputTimer; document.addEventListener("input", event => { const target = event.target; if (target.matches("[data-modal-search]")) { const query = target.value.toLowerCase(); $$(".picker-row", $("#modal-root")).forEach(row => { row.hidden = query && !row.textContent.toLowerCase().includes(query); }); return; } clearTimeout(inputTimer); inputTimer = setTimeout(() => { if (target.matches("[data-library-search]")) { state.library.q = target.value; render(); restoreFocus("#library-search"); } else if (target.matches("[data-db-search]")) { state.dbQuery = target.value; state.dbPage = 0; render(); restoreFocus("[data-db-search]"); } }, 120); });
+    document.addEventListener("keydown", event => { if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-action][role='button']")) { event.preventDefault(); event.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } if (event.key === "Escape" && state.modal) closeModal(); });
+    document.addEventListener("pointerdown", event => { const viewport = event.target.closest(".talent-viewport"); if (!viewport || event.target.closest("[data-action]")) return; const content = $(".talent-zoom-content", viewport); state.drag = { viewport, content, x: event.clientX, y: event.clientY, startX: state.talentView.x, startY: state.talentView.y }; viewport.setPointerCapture(event.pointerId); });
+    document.addEventListener("pointermove", event => { if (!state.drag) return; state.talentView.x = state.drag.startX + event.clientX - state.drag.x; state.talentView.y = state.drag.startY + event.clientY - state.drag.y; if (state.drag.content) state.drag.content.style.transform = `translate(${state.talentView.x}px, ${state.talentView.y}px) scale(${state.talentView.scale})`; });
+    document.addEventListener("pointerup", () => { state.drag = null; });
+    const modalRoot = $("#modal-root"); if (modalRoot) modalRoot.addEventListener("click", event => { if (event.target.matches("[data-backdrop]")) closeModal(); });
+  }
+  function restoreFocus(selector) { const node = $(selector); if (node) { node.focus(); if (node.tagName === "INPUT" && node.setSelectionRange) { try { node.setSelectionRange(node.value.length, node.value.length); } catch (error) { /* noop */ } } } }
+
+  function handleAction(action, element) {
+    if (window.TLI_Lab && window.TLI_Lab.handleAction && window.TLI_Lab.handleAction(action, element)) return;
+    const store = state.store;
+    if (action === "retry") { render(); return; }
+    if (action === "close-modal") { closeModal(); return; }
+    if (action === "new-build") { state.current = M.createBuild({ slots: state.catalog.equipmentSlotTemplate }); store.saveDraft(state.current); navigate("laboratorio"); return; }
+    if (action === "resume-draft") { state.current = store.getDraft() || M.createBuild({ slots: state.catalog.equipmentSlotTemplate }); navigate("laboratorio"); return; }
+    if (action === "discard-draft") { store.clearDraft(); state.current = null; toast("Borrador descartado."); render(); return; }
+    if (action === "save-build") { if (window.TLI_Lab) window.TLI_Lab.saveCurrent(); return; }
+    if (action === "export-build") { const build = element.dataset.id === "shared" ? state.shared : element.dataset.id ? store.get(element.dataset.id) : state.route === "inspector" ? state.inspectorBuild : state.current; if (build) exportBuild(build); return; }
+    if (action === "duplicate-build") { try { const build = store.duplicate(element.dataset.id); state.current = build; toast("Copia editable creada.", "success"); navigate(`laboratorio/${build.id}`); } catch (error) { toast(error.message, "error"); } return; }
+    if (action === "inspect-build") { navigate(element.dataset.id === "shared" ? "inspector/shared" : `inspector/${element.dataset.id}`); return; }
+    if (action === "edit-build") { try { let build; if (element.dataset.id === "shared" && state.shared) { const copy = M.clone(state.shared); copy.id = M.uid(); copy.name = `${copy.name} · copia`; copy.readOnly = false; copy.owner = "local"; copy.author = "Tú"; copy.metadata = Object.assign({}, copy.metadata, { source: "shared-duplicate", dataStatus: "saved" }); build = store.save(copy, { force: true }); } else { const original = store.get(element.dataset.id); build = original && original.readOnly ? store.duplicate(original.id) : original; } if (build) { state.current = build; navigate(`laboratorio/${build.id}`); } } catch (error) { toast(error.message, "error"); } return; }
+    if (action === "delete-build") { if (confirm("¿Eliminar esta build de la biblioteca local?")) { store.remove(element.dataset.id); toast("Build eliminada."); navigate("biblioteca"); } return; }
+    if (action === "import-build") { openImportModal(); return; }
+    if (action === "do-import") { doImport(); return; }
+    if (action === "copy-share") { copyShare(); return; }
+    if (action === "open-comparator") { navigate(`comparador?a=${encodeURIComponent(state.compare[0])}&b=${encodeURIComponent(state.compare[1])}`); return; }
+    if (action === "clear-compare") { state.compare = []; render(); return; }
+    if (action === "swap-compare") { state.compare.reverse(); render(); return; }
+    if (action === "db-tab") { state.dbTab = element.dataset.tab; state.dbQuery = ""; state.dbFilter = ""; state.dbPage = 0; render(); return; }
+    if (action === "db-page") { state.dbPage = Number(element.dataset.page); render(); return; }
+    if (action === "database-info") { openDatabaseInfo(element.dataset.kind, element.dataset.id); return; }
   }
 
-  /* ---------- PARQUES ---------- */
-  function renderParches(c) {
-    const p = D.parche;
-    c.appendChild(el(`<h2 class="section">Parches & Cambios</h2>`));
-    c.appendChild(el(`<p class="lead">${p.temporada} (inicio ${p.inicio}). Vigilancia de buffs/nerfs y reworks. ` +
-      `El laboratorio re-etiqueta los builds afectados automáticamente.</p>`));
-
-    const bal = p.balance_diciembre_2026 || {};
-    c.appendChild(el(`<h3 style="margin-top:10px">Balance diciembre 2026</h3>`));
-    c.appendChild(el(`<p class="note">Fuente: ${bal.fuente || "—"} · Confianza: ${bal.confianza || "—"} · Global: ${bal.global || "—"}</p>`));
-
-    const lines = [];
-    (bal.buffs || []).forEach(x => lines.push({ kind: "buff", obj: x.objetivo, det: x.detalle }));
-    (bal.nerfs || []).forEach(x => lines.push({ kind: "nerf", obj: x.objetivo, det: x.detalle }));
-    (bal.reworks || []).forEach(x => lines.push({ kind: "rework", obj: x.objetivo, det: x.detalle }));
-    const box = el(`<div class="card" style="margin-top:10px"></div>`); c.appendChild(box);
-    lines.forEach(l => box.appendChild(el(`<div class="patch-line">
-      <span class="dot ${l.kind}"></span>
-      <div><div class="kind">${l.kind}</div><b>${l.obj}</b><p style="margin:2px 0;color:var(--muted)">${l.det}</p></div>
-    </div>`)));
-
-    c.appendChild(el(`<h3 style="margin-top:18px">Resumen de lanzamiento SS14</h3>`));
-    const rs = p.resumen_lanzamiento || {};
-    const g = el(`<div class="grid cols-2"></div>`); c.appendChild(g);
-    Object.entries(rs).forEach(([k, v]) => g.appendChild(el(`<div class="card"><h3 style="font-size:14px">${k.replace(/_/g," ")}</h3><p>${v}</p></div>`)));
+  function exportBuild(build) { const blob = new Blob([state.store.export(build)], { type: "application/json" }); let url; if (URL.createObjectURL) url = URL.createObjectURL(blob); else url = `data:application/json;charset=utf-8,${encodeURIComponent(state.store.export(build))}`; const link = document.createElement("a"); link.href = url; link.download = `${M.slug(build.name) || "build"}.json`; document.body.appendChild(link); link.click(); link.remove(); if (url.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(url), 1000); toast("JSON exportado.", "success"); }
+  function openImportModal() { openModal("Importar build", `<p class="modal-intro">Pega un JSON exportado o un código de compartición. La importación crea una copia editable local.</p><label class="field-label">Archivo JSON<input type="file" id="import-file" accept="application/json,.json"></label><div class="or-divider"><span>o pega el contenido</span></div><textarea id="import-code" class="code-input" rows="9" placeholder="{ &quot;schemaVersion&quot;: 1, … }"></textarea><div id="import-error" class="form-error"></div>`, { footer: `<button class="button ghost" data-action="close-modal">Cancelar</button><button class="button primary" data-action="do-import">${uiIcon("upload")} Importar copia</button>` }); const file = $("#import-file"); if (file) file.addEventListener("change", async event => { const selected = event.target.files[0]; if (selected) $("#import-code").value = await selected.text(); }); }
+  function doImport() { try { const build = state.store.import($("#import-code").value); closeModal(); state.current = build; toast("Build importada como copia editable.", "success"); navigate(`laboratorio/${build.id}`); } catch (error) { const node = $("#import-error"); if (node) node.textContent = error.message; } }
+  function copyShare() { const input = $("#share-url"); if (!input) return; input.select(); const done = () => toast("Enlace copiado al portapapeles.", "success"); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(done).catch(() => { document.execCommand("copy"); done(); }); else { document.execCommand("copy"); done(); } }
+  function openDatabaseInfo(kind, id) {
+    if (kind === "hero") { const record = list(state.catalog.heroes).find(hero => hero.id === id || hero.name === id); if (!record) return; openModal(record.name, `<div class="detail-hero">${assetTag(state.assets.resolveHero(record, list(record.traits)[0]), record.name, "detail-portrait")}<div><span class="eyebrow">HÉROE · SS14</span><h3>${esc(record.name)}</h3><p>${list(record.traits).length} especializaciones documentadas.</p></div></div><div class="detail-list">${list(record.traits).map(trait => `<button class="detail-row" data-action="trait-info" data-hero-id="${esc(record.id)}" data-trait-id="${esc(trait.id)}"><span><b>${esc(trait.name)}</b><small>${esc(trait.mechanics)}</small></span>${uiIcon("arrow")}</button>`).join("")}</div>`, { wide: true }); }
+    else if (kind === "skill") { const record = list(state.catalog.skills).find(skill => skill.id === id); if (record && window.TLI_Lab) window.TLI_Lab.openSkillDetail(record, null, true); }
+    else if (kind === "tree") { const record = list(state.catalog.talentTrees).find(tree => tree.id === id); if (record && window.TLI_Lab) window.TLI_Lab.openTreeDetail(record); }
+    else if (kind === "base" || kind === "legendary") { const record = [...list(state.catalog.equipment.bases), ...list(state.catalog.equipment.legendaries)].find(item => item.id === id); if (record && window.TLI_Lab) window.TLI_Lab.openItemDetail(record, null, true); }
+    else if (["pact", "slate", "kismet", "memory", "follower"].includes(kind)) { const key = kind === "pact" ? "pactspirits" : kind === "slate" ? "divinitySlates" : kind === "kismet" ? "kismets" : kind === "memory" ? "memories" : "followers"; const records = key === "pactspirits" ? state.catalog.pactspirits : key === "divinitySlates" ? state.catalog.slates : key === "kismets" ? state.catalog.kismets : key === "memories" ? state.catalog.heroMemories : state.catalog.followers; const record = list(records).find(item => item.id === id); if (record && window.TLI_Lab) window.TLI_Lab.openSystemDetail(key, record); }
+    else if (kind === "crafting") { const record = Object.entries(state.catalog.craftingReference || {}).find(([name]) => `crafting:${name}` === id); if (record) openModal(record[0], `<div class="detail-note">${uiIcon("info")} Referencia de la instantánea; no es historial de una build.</div><pre class="reference-json">${esc(JSON.stringify(record[1], null, 2))}</pre>`, { wide: true }); }
   }
 
-  /* ---------- NOVEDADES SS14 ---------- */
-  function renderNovedades(c) {
-    c.appendChild(el(`<h2 class="section">Novedades SS14 — Tartarus</h2>`));
-    c.appendChild(el(`<p class="lead">Contenido nuevo verificado de la temporada Tartarus: legendarios, sistema de followers, skills y tier list.</p>`));
-
-    // Legendarios
-    if (D.legendarios && D.legendarios.legendarios) {
-      c.appendChild(el(`<h3 style="margin-top:12px">Legendarios nuevos</h3>`));
-      const grid = el(`<div class="grid cols-2"></div>`); c.appendChild(grid);
-      D.legendarios.legendarios.forEach(L => {
-        const stat = L.stats ? `<p style="color:var(--muted)">${L.stats}</p>` : "";
-        const efe = L.efeito ? `<p>${L.efeito}</p>` : "";
-        const sine = L.sinergia ? `<span class="tag" style="margin-top:4px">Sinergia: ${L.sinergia}</span>` : "";
-        grid.appendChild(el(`<div class="card"><h3>${L.nombre} <span class="tag">${L.tipo} · lv ${L.nivel}</span></h3>${stat}${efe}<p class="note">Drop: ${L.drop}</p>${sine}</div>`));
-      });
-    }
-
-    // Followers
-    if (D.followers) {
-      c.appendChild(el(`<h3 style="margin-top:16px">Sistema de Followers</h3>`));
-      const m = D.followers.mecanica || {};
-      c.appendChild(el(`<div class="infobox"><b>¿Cómo funciona?</b> ${m.skills || ""} ${m.prision || ""}</div>`));
-      const grid = el(`<div class="grid cols-2"></div>`); c.appendChild(grid);
-      (D.followers.especies || []).forEach(sp => grid.appendChild(el(`<div class="card"><h3>${sp.nombre}</h3><p>${sp.estilo}</p><p class="note">Ej. skills: ${sp.skills_ej.join(", ")}</p></div>`)));
-      if (D.followers.ultimate_followers_ej && D.followers.ultimate_followers_ej.length) {
-        c.appendChild(el(`<h3 style="margin-top:12px">Ultimate Followers destacados</h3>`));
-        const g2 = el(`<div class="grid cols-2"></div>`); c.appendChild(g2);
-        D.followers.ultimate_followers_ej.forEach(f => g2.appendChild(el(`<div class="card"><h3>${f.nombre}</h3><p>${f.efecto}</p></div>`)));
-      }
-    }
-
-    // Skills nuevos
-    if (D.skills_ss14 && D.skills_ss14.nuevos_active) {
-      c.appendChild(el(`<h3 style="margin-top:16px">Skills activos nuevos</h3>`));
-      const grid = el(`<div class="grid cols-2"></div>`); c.appendChild(grid);
-      D.skills_ss14.nuevos_active.filter(s => s.nombre !== "PENDIENTE").forEach(s =>
-        grid.appendChild(el(`<div class="card"><h3>${s.nombre} <span class="tag">${s.tipo}</span></h3><p>${s.desc}</p></div>`)));
-    }
-
-    // Tier list
-    if (D.tiers && D.tiers.tiers) {
-      c.appendChild(el(`<h3 style="margin-top:16px">Tier list SS14 (comunidad)</h3>`));
-      c.appendChild(el(`<p class="note">Fuente: ${(D.tiers.fuente || []).join(", ")} · ${D.tiers.nota || ""}</p>`));
-      const grouped = {};
-      Object.entries(D.tiers.tiers).forEach(([k, v]) => { (grouped[v.tier] = grouped[v.tier] || []).push([k, v]); });
-      Object.keys(grouped).sort().forEach(tier => {
-        const card = el(`<div class="card" style="margin-top:10px"><h3 style="color:var(--accent)">Tier ${tier}</h3><div class="tier-row"></div></div>`);
-        const row = $(".tier-row", card);
-        grouped[tier].forEach(([k, v]) => {
-          const nerf = v.afectado_dic2026 ? ` <span class="tag nerf">nerf dic-26</span>` : "";
-          const nota = v.nota ? ` <span class="note">${v.nota}</span>` : "";
-          row.appendChild(el(`<span class="chip">${k}<span class="tier-letter">${v.tier}</span>${nerf}${nota}</span>`));
-        });
-        c.appendChild(card);
-      });
-    }
-  }
-
-  /* ---------- SIMULADOR ---------- */
-  function renderSim(c) {
-    c.appendChild(el(`<h2 class="section">Simulador teórico</h2>`));
-    c.appendChild(el(`<p class="lead">Monte Carlo sobre los modificadores actuales de la calculadora: ` +
-      `modela la varianza de crítico y rolls de affix para dar DPS medio, p10 y p90.</p>`));
-    c.appendChild(el(`<div class="infobox">Usa los valores de la <b>Calculadora</b> (abre esa pestaña, ajusta y vuelve aquí). ` +
-      `El simulador lee el último estado calculado.</div>`));
-    const out = el(`<div class="card" id="simOut"><p class="note">Abre la Calculadora, define tus valores y pulsa "Simular".</p></div>`);
-    c.appendChild(out);
-    const btn = el(`<button class="btn" id="simBtn" style="margin-top:12px">Simular (N=20000)</button>`);
-    c.appendChild(btn);
-    btn.addEventListener("click", () => {
-      const s = window.__lastCalcState;
-      if (!s) { out.innerHTML = '<p class="note">Primero calcula en la pestaña Calculadora.</p>'; return; }
-      const n = 20000, rng = Math.random;
-      const samples = [];
-      const critMult = window.TLI_calc.num(s.crit_mult_pct) / 100;
-      const critChance = window.TLI_calc.num(s.crit_chance) / 100;
-      const cps = window.TLI_calc.num(s.casts_per_sec);
-      for (let i = 0; i < n; i++) {
-        // varianza de rolls de affix (+/-5%) y crítico explícito
-        const roll = 0.95 + rng() * 0.10;
-        const perCast = window.TLI_calc.compute(s).perCast * roll;
-        const finalHit = (rng() < critChance) ? perCast * critMult : perCast;
-        samples.push(finalHit * cps);
-      }
-      samples.sort((a, b) => a - b);
-      const mean = samples.reduce((a, b) => a + b, 0) / n;
-      const p10 = samples[Math.floor(0.10 * n)], p90 = samples[Math.floor(0.90 * n)];
-      out.innerHTML = `<div class="stat"><span class="k">DPS medio</span><span class="v">${fmt(Math.round(mean))}</span></div>
-        <div class="stat"><span class="k">p10 (bajo)</span><span class="v">${fmt(Math.round(p10))}</span></div>
-        <div class="stat"><span class="k">p90 (alto)</span><span class="v">${fmt(Math.round(p90))}</span></div>
-        <div class="stat"><span class="k">Varianza p10–p90</span><span class="v">${Math.round((p90 - p10) / mean * 100)}%</span></div>
-        <p class="note">Iteraciones: ${n}. Modela crítico y ±5% de rolls de affix.</p>`;
-    });
-  }
-
-  /* ---------- FUENTES ---------- */
-  function renderFuentes(c) {
-    c.appendChild(el(`<h2 class="section">Fuentes</h2>`));
-    c.appendChild(el(`<p class="lead">Catálogo de fuentes autorizadas. Regla de conflicto: ` +
-      `<b>oficial &gt; prensa &gt; comunidad consolidada &gt; foro</b>. Cada dato numérico enlaza a su fuente.</p>`));
-    const t = el(`<table><thead><tr><th>ID</th><th>Fuente</th><th>Tipo</th><th>Confianza</th><th>URL</th></tr></thead><tbody></tbody></table>`);
-    const tb = t.querySelector("tbody");
-    D.fuentes.fuentes.forEach(f => tb.appendChild(el(`<tr>
-      <td><code>${f.id}</code></td><td>${f.nombre}</td><td>${f.tipo}</td>
-      <td><span class="badge ${f.confianza}">${f.confianza}</span></td>
-      <td><a href="${f.url}" target="_blank" rel="noopener">link</a></td></tr>`)));
-    c.appendChild(t);
-  }
-
-  // exponer último estado de la calculadora para el simulador
-  const _compute = window.TLI_calc.compute;
-  window.TLI_calc.compute = function (s) { window.__lastCalcState = s; return _compute(s); };
-
-  go("inicio");
+  window.TLI_APP = { state, D, M, esc, fmt, compact, lines: skillLines, uiIcon, brandMark, assetTag, toast, openModal, closeModal, navigate, render, setContent, heroRecord, traitRecord, buildPortrait, skillRecord, treeRecord, itemRecord, skillLines, recordStats, systemLabel, slotLabel, buildCompletion, filteredBuilds, buildCard, exportBuild, openImportModal, openDatabaseInfo };
+  bootstrap();
 })();
