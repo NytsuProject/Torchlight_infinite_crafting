@@ -3,48 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#11151a" />
-  <title>Torchlight: Infinite — Build Laboratory</title>
-  <meta name="description" content="Laboratorio local para construir, inspeccionar, comparar y compartir builds de Torchlight: Infinite con datos versionados y trazables." />
-  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
-  <link rel="stylesheet" href="assets/css/laboratory.css?v=1" />
+  <meta name="theme-color" content="#10141b" />
+  <title>Torchlight Infinite — Diseñador IA & Inspector</title>
+  <meta name="description" content="Diseña builds de Torchlight: Infinite con IA local e inspecciona el héroe, skills, pasivas, talents y equipo con iconos del juego servidos localmente." />
+  <link rel="stylesheet" href="assets/css/laboratory.css?v=4" />
+  <link rel="stylesheet" href="assets/css/game.css?v=1" />
 </head>
 <body>
   <a class="skip-link" href="#content" data-skip-content>Saltar al contenido</a>
-  <header class="topbar">
-    <div class="brand">
+  <header class="topbar game-topbar">
+    <button class="brand brand-button" data-route="designer" aria-label="Ir al diseñador">
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3 42 13v22L24 45 6 35V13Z" stroke="currentColor" stroke-width="1.5"/><path d="M25 9c2 7-5 9-5 15 0 4 3 6 6 5 5-1 6-6 3-10 5 4 7 8 5 13a10 10 0 0 1-18-1c-1-7 4-12 9-22Z" fill="currentColor"/><path d="M18 33c1-4 5-5 7-9 2 4 5 5 5 9a6 6 0 0 1-12 0Z" fill="#171310"/></svg></span>
-      <div>
-        <h1>Torchlight Infinite <span class="accent">Lab</span></h1>
-        <p class="sub">Build Laboratory · teoría, inspección y compartición local</p>
-      </div>
-    </div>
+      <span class="brand-copy"><span class="brand-title">TORCHLIGHT <b>INFINITE</b></span><span class="sub">AI BUILD STUDIO · LOCAL INSPECTOR</span></span>
+    </button>
     <nav class="nav" id="nav" aria-label="Navegación principal">
-      <button data-route="inicio" class="active">Inicio</button>
-      <button data-route="biblioteca">Biblioteca</button>
-      <button data-route="laboratorio">Laboratorio</button>
-      <button data-route="base-datos">Base de datos</button>
-      <button data-route="comparador">Comparador</button>
-      <button data-route="teoria">Herramientas</button>
+      <button data-route="designer" class="active">Diseñador IA</button>
+      <button data-route="library">Mis builds</button>
+      <button data-route="catalog">Catálogo</button>
+      <button data-route="sources">Fuentes</button>
     </nav>
+    <span class="local-status"><span class="status-dot"></span> LOCAL / SS14</span>
   </header>
 
   <main id="content" tabindex="-1"><!-- render por app.js --></main>
 
-  <footer class="footer">
-    <p>Infinite Build Laboratory · snapshot SS14 de comunidad. Los benchmarks no son recálculos automáticos; los datos ausentes se marcan como no registrados. Consulta <button class="footer-link" data-route="fuentes">fuentes y licencias</button>.</p>
+  <footer class="footer game-footer">
+    <p><b>Torchlight Infinite · AI Build Studio</b> · propuestas locales de reglas sobre catálogos versionados. No oficial; no calcula DPS. Arte y datos del juego pertenecen a sus propietarios. <button class="footer-link" data-route="sources">Fuentes y licencias</button></p>
   </footer>
   <div id="modal-root"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Fuente única de verdad autogenerada por scripts/sync_data.py -->
-  <script src="assets/js/data.js?v=3"></script>
-  <script src="assets/js/calculator.js?v=3"></script>
-  <script src="assets/js/legacy.js?v=1"></script>
-  <script src="assets/js/model.js?v=1"></script>
-  <script src="assets/js/store.js?v=1"></script>
-  <script src="assets/js/assets.js?v=1"></script>
-  <script src="assets/js/laboratory.js?v=1"></script>
-  <script src="assets/js/app.js?v=3"></script>
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/model.js?v=2"></script>
+  <script src="assets/js/store.js?v=2"></script>
+  <script src="assets/js/assets.js?v=2"></script>
+  <script src="assets/js/designer.js?v=1"></script>
+  <script src="assets/js/inspector.js?v=1"></script>
+  <script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

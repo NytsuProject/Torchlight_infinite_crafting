@@ -121,10 +121,63 @@
   }
   function findSystem(catalog, key, name) {
     if (!catalog) return null;
+    if (key === "divinitySlates") {
+      const resolved = findSlate(catalog, { name: text(name) }, text(name));
+      return resolved.record;
+    }
     const maps = catalogMaps(catalog);
-    const map = key === "pactspirits" ? maps.pacts : key === "divinitySlates" ? maps.slates : null;
+    const map = key === "pactspirits" ? maps.pacts : null;
     if (!map) return null;
     return map.get(text(name)) || map.get(slug(name)) || map.get(normalizeName(name)) || null;
+  }
+
+  // Divinity slate IDs and names are not unique in SS14. Keep this resolver
+  // separate from the legacy name map: a partial record must never inherit
+  // pool/kind/effect from an arbitrary homonymous record.
+  function slateNormalize(value) {
+    return String(value == null ? "" : value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  }
+  function slateEffectKey(value) {
+    return slateNormalize(String(value || "").replace(/\(max active divinity:\s*\d+\)/gi, ""))
+      .replace(/_point_s(?=_|$)/g, "_point").replace(/_points(?=_|$)/g, "_point")
+      .replace(/_stack_s(?=_|$)/g, "_stack").replace(/_(\d+(?:\.\d+)?)_s(?=_|$)/g, "_$1s");
+  }
+  function findSlate(catalog, raw, fallbackName) {
+    const records = asArray(catalog && catalog.slates);
+    const isObject = Boolean(raw && typeof raw === "object" && !Array.isArray(raw));
+    const source = isObject ? raw : {};
+    const present = value => value != null && String(value) !== "";
+    const id = present(source.id) ? String(source.id) : null;
+    const pool = present(source.pool) ? String(source.pool) : null;
+    const kind = present(source.kind) ? String(source.kind) : null;
+    const effect = isObject && source.effect != null ? source.effect : (!isObject ? fallbackName : null);
+    const name = isObject ? text(source.name || source.rawName || "") : "";
+    let candidates;
+    if (!isObject) {
+      // Legacy divinity_slates components contain effect text, not stable IDs.
+      if (!String(fallbackName || "").trim()) return { record: null, ambiguous: false };
+      candidates = records.filter(entry => slateEffectKey(entry.effect) === slateEffectKey(fallbackName));
+    } else {
+      const strong = id != null || pool != null || kind != null || effect != null;
+      candidates = records.filter(entry => {
+        if (id != null && String(entry.id) !== id) return false;
+        if (pool != null && entry.pool !== pool) return false;
+        if (kind != null && entry.kind !== kind) return false;
+        if (effect != null && slateEffectKey(entry.effect) !== slateEffectKey(effect)) return false;
+        return true;
+      });
+      if (!strong) {
+        if (!name) return { record: null, ambiguous: false };
+        candidates = records.filter(entry => slateNormalize(entry.name) === slateNormalize(name));
+      } else if (name && candidates.length > 1) {
+        // A display name can narrow an incomplete ID, but a custom name must
+        // not make an otherwise unique strong identity unresolved.
+        const named = candidates.filter(entry => slateNormalize(entry.name) === slateNormalize(name));
+        if (named.length) candidates = named;
+      }
+    }
+    return { record: candidates.length === 1 ? candidates[0] : null, ambiguous: candidates.length > 1 };
   }
 
   function skillFromName(name, level, catalog) {
@@ -238,15 +291,23 @@
 
   function normalizeSystems(value, key, catalog) {
     return asArray(value).map(raw => {
-      const name = text(raw);
-      const record = findSystem(catalog, key, name);
+      const source = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+      const name = text(source.name || source.rawName || (typeof raw === "object" ? source.effect || "" : raw));
+      const resolved = key === "divinitySlates"
+        ? findSlate(catalog, raw, name)
+        : { record: findSystem(catalog, key, name), ambiguous: false };
+      const record = resolved.record;
       return {
-        id: record ? record.id : null,
-        name: record ? record.name : name,
-        rawName: name,
-        config: name,
-        level: null,
-        catalogStatus: record ? "linked" : "legacy-text",
+        ...source,
+        id: source.id || (record ? record.id : null),
+        name: source.name || (record ? record.name : name),
+        rawName: source.rawName || name,
+        config: source.config || name,
+        level: source.level == null ? null : source.level,
+        catalogStatus: source.catalogStatus || (record ? "linked" : resolved.ambiguous ? "ambiguous" : "legacy-text"),
+        ...(record && record.pool && !source.pool ? { pool: record.pool } : {}),
+        ...(record && record.kind && !source.kind ? { kind: record.kind } : {}),
+        ...(record && record.effect != null && source.effect == null ? { effect: record.effect } : {}),
       };
     });
   }
@@ -476,7 +537,7 @@
   return {
     SCHEMA_VERSION, DEFAULT_GAME_VERSION, DEFAULT_DATA_VERSION, SLOT_IDS, SYSTEM_KEYS,
     clone, uid, slug, num, createBuild, normalizeBuild, validateBuild, manualStats, talentSpent,
-    encodeShare, decodeShare, compareBuilds, findSkill, findTree, findLegendary, findSystem,
+    encodeShare, decodeShare, compareBuilds, findSkill, findTree, findLegendary, findSystem, findSlate, slateEffectKey,
     itemFromCatalog, skillFromName, supportFromName, catalogMaps, slotFromLabel,
   };
 });
