@@ -569,12 +569,13 @@ window.TLI_DATA = {
   },
   "builds": {
     "visto_en": "2026-12-29",
-    "nota": "Builds de EJEMPLO anclados a fuentes de tier list de SS14. Los numeros de estimacion son PENDIENTES hasta correr verificacion_matematica + simulacion_teorica con datos reales de affixes. No usar como guia final sin validar contra patch notes vigentes.",
+    "nota": "Builds de EJEMPLO anclados a fuentes de tier list de SS14. Los numeros de estimacion son PENDIENTE hasta correr verificacion matematica y simulacion con datos reales de affixes. No usar como guia final sin validar contra patch notes vigentes.",
     "builds": [
       {
         "id": "youga3_hounds_fangs",
         "hero": "Youga",
         "trait": "The Ultimate One",
+        "trait_id": "youga3",
         "tier": "S",
         "tier_tipo": "community_snapshot",
         "stage": [
@@ -631,9 +632,69 @@ window.TLI_DATA = {
         }
       },
       {
+        "id": "youga3_dynasty",
+        "hero": "Youga",
+        "trait": "The Ultimate One",
+        "trait_id": "youga3",
+        "tier": "S",
+        "tier_tipo": "community_snapshot",
+        "stage": [
+          "league_start"
+        ],
+        "key_skill": "Spacetime Dictator (projectiles + time manipulation)",
+        "fuentes": [
+          "tlifaq",
+          "vhpg"
+        ],
+        "notas": "Rama Dictator: proyectiles y manipulacion temporal; puede 'stave off death'.",
+        "componentes": {
+          "active_skills": [
+            "PENDIENTE"
+          ],
+          "support_skills": [
+            "PENDIENTE"
+          ],
+          "pactspirits": [
+            "PENDIENTE"
+          ],
+          "divinity_slates": [
+            "PENDIENTE"
+          ],
+          "legendary_gear": [
+            "On the Sublime (wand, SS14)"
+          ],
+          "followers": [
+            "PENDIENTE"
+          ],
+          "scaling": {
+            "primary": "spell",
+            "tags": [
+              "Spell",
+              "Projectile"
+            ]
+          }
+        },
+        "skill": {
+          "base": "PENDIENTE",
+          "added": "PENDIENTE",
+          "effectiveness": 1.0,
+          "skill_type": "spell",
+          "increased_pct": "PENDIENTE",
+          "more_pct": [],
+          "casts_per_sec": "PENDIENTE",
+          "level": 21
+        },
+        "estimacion": {
+          "dps": "PENDIENTE",
+          "ehp": "PENDIENTE",
+          "confianza": "baja"
+        }
+      },
+      {
         "id": "erika1_wind_stalker",
         "hero": "Erika",
         "trait": "Wind Stalker",
+        "trait_id": "erika1",
         "tier": "S",
         "tier_tipo": "community_snapshot",
         "stage": [
@@ -688,6 +749,463 @@ window.TLI_DATA = {
           "ehp": "PENDIENTE",
           "confianza": "baja"
         }
+      },
+      {
+        "id": "gemma2_frostbitten_heart",
+        "hero": "Gemma",
+        "trait": "Frostbitten Heart",
+        "trait_id": "gemma2",
+        "tier": "A",
+        "tier_tipo": "community_snapshot",
+        "stage": [
+          "mapping",
+          "bossing"
+        ],
+        "key_skill": "Cold Energy / Cold Pulse",
+        "fuentes": [
+          "tlifaq",
+          "vhpg"
+        ],
+        "notas": "Cold damage y control. No afectada por el nerf a freeze rings segun pruebas.",
+        "componentes": {
+          "active_skills": [
+            "PENDIENTE"
+          ],
+          "support_skills": [
+            "PENDIENTE"
+          ],
+          "pactspirits": [
+            "PENDIENTE"
+          ],
+          "divinity_slates": [
+            "PENDIENTE"
+          ],
+          "legendary_gear": [
+            "PENDIENTE"
+          ],
+          "followers": [
+            "PENDIENTE"
+          ],
+          "scaling": {
+            "primary": "spell",
+            "tags": [
+              "Cold",
+              "Spell"
+            ]
+          }
+        },
+        "skill": {
+          "base": "PENDIENTE",
+          "added": "PENDIENTE",
+          "effectiveness": 1.0,
+          "skill_type": "spell",
+          "increased_pct": "PENDIENTE",
+          "more_pct": [],
+          "casts_per_sec": "PENDIENTE",
+          "level": 20
+        },
+        "estimacion": {
+          "dps": "PENDIENTE",
+          "ehp": "PENDIENTE",
+          "confianza": "baja"
+        }
+      },
+      {
+        "id": "selena2_dance_of_the_deep",
+        "hero": "Selena",
+        "trait": "Dance of the Deep",
+        "trait_id": "selena2",
+        "tier": "A",
+        "tier_tipo": "community_snapshot",
+        "afectado_dic2026": true,
+        "stage": [
+          "mapping",
+          "endgame"
+        ],
+        "key_skill": "Terra Skills automatizados",
+        "fuentes": [
+          "tlifaq",
+          "vhpg"
+        ],
+        "notas": "NERF dic-2026: Terra skill dmg +0-20% -> -20-0% en low trait. Recalcular tras parche.",
+        "componentes": {
+          "active_skills": [
+            "PENDIENTE"
+          ],
+          "support_skills": [
+            "PENDIENTE"
+          ],
+          "pactspirits": [
+            "PENDIENTE"
+          ],
+          "divinity_slates": [
+            "PENDIENTE"
+          ],
+          "legendary_gear": [
+            "PENDIENTE"
+          ],
+          "followers": [
+            "PENDIENTE"
+          ],
+          "scaling": {
+            "primary": "spell",
+            "tags": [
+              "Terra",
+              "Spell"
+            ]
+          }
+        },
+        "skill": {
+          "base": "PENDIENTE",
+          "added": "PENDIENTE",
+          "effectiveness": 1.0,
+          "skill_type": "spell",
+          "increased_pct": "PENDIENTE",
+          "more_pct": [],
+          "casts_per_sec": "PENDIENTE",
+          "level": 20
+        },
+        "estimacion": {
+          "dps": "PENDIENTE",
+          "ehp": "PENDIENTE",
+          "confianza": "baja"
+        }
+      },
+      {
+        "id": "rehan2_seething_silhouette",
+        "hero": "Rehan",
+        "trait": "Seething Silhouette",
+        "trait_id": "rehan2",
+        "tier": "A",
+        "tier_tipo": "community_snapshot",
+        "afectado_dic2026": true,
+        "stage": [
+          "league_start",
+          "endgame"
+        ],
+        "key_skill": "Melee + spirit copy",
+        "fuentes": [
+          "tlifaq",
+          "vhpg"
+        ],
+        "notas": "NERF dic-2026: Berserk dmg +20-44% -> +10-34%; Fury's Onslaught 50-78% -> 40-68%.",
+        "componentes": {
+          "active_skills": [
+            "PENDIENTE"
+          ],
+          "support_skills": [
+            "PENDIENTE"
+          ],
+          "pactspirits": [
+            "PENDIENTE"
+          ],
+          "divinity_slates": [
+            "PENDIENTE"
+          ],
+          "legendary_gear": [
+            "PENDIENTE"
+          ],
+          "followers": [
+            "PENDIENTE"
+          ],
+          "scaling": {
+            "primary": "attack",
+            "tags": [
+              "Melee",
+              "Attack"
+            ]
+          }
+        },
+        "skill": {
+          "base": "PENDIENTE",
+          "added": "PENDIENTE",
+          "effectiveness": "PENDIENTE",
+          "skill_type": "attack",
+          "increased_pct": "PENDIENTE",
+          "more_pct": [],
+          "casts_per_sec": "PENDIENTE",
+          "level": 20
+        },
+        "estimacion": {
+          "dps": "PENDIENTE",
+          "ehp": "PENDIENTE",
+          "confianza": "baja"
+        }
+      }
+    ]
+  },
+  "tiers": {
+    "visto_en": "2026-12-29",
+    "temporada": "SS14 Tartarus",
+    "tipo": "community_snapshot",
+    "fuente": [
+      "tlifaq",
+      "vhpg"
+    ],
+    "confianza": "media",
+    "nota": "Tier list de comunidad (snapshot ~18-oct-2026). NO es ranking definitivo; cambia con cada parche. Los nerfs de dic-2026 ya afectan a varios (ver campo 'afectado_dic2026').",
+    "tiers": {
+      "youga3": {
+        "tier": "S",
+        "nota": "Hound Fangs / Dynasty / Cold Hound's Fangs. Nuevo en SS14."
+      },
+      "erika1": {
+        "tier": "S"
+      },
+      "selena1": {
+        "tier": "S"
+      },
+      "rosa2": {
+        "tier": "S",
+        "afectado_dic2026": true,
+        "nota": "Nerf a elemental dmg y Born to Cleanse en dic-2026."
+      },
+      "sage1": {
+        "tier": "S",
+        "afectado_dic2026": true,
+        "nota": "Potential establecido; nerfs a Razor Leaf/Scattered Spore/Everlasting Nectar cap en dic-2026."
+      },
+      "bing1": {
+        "tier": "S",
+        "nota": "Potential establecido (Blast Nova)."
+      },
+      "gemma2": {
+        "tier": "A"
+      },
+      "youga2": {
+        "tier": "A"
+      },
+      "rehan2": {
+        "tier": "A",
+        "afectado_dic2026": true,
+        "nota": "Nerf a Berserk dmg en dic-2026."
+      },
+      "iris2": {
+        "tier": "A"
+      },
+      "bing2": {
+        "tier": "A"
+      },
+      "thea1": {
+        "tier": "A",
+        "afectado_dic2026": true,
+        "nota": "Rework alrededor de Blessing en SS14."
+      },
+      "selena2": {
+        "tier": "A",
+        "afectado_dic2026": true,
+        "nota": "Nerf a Terra skill dmg en low trait dic-2026."
+      },
+      "thea3": {
+        "tier": "B"
+      },
+      "moto2": {
+        "tier": "B"
+      },
+      "erika3": {
+        "tier": "B"
+      }
+    }
+  },
+  "legendarios": {
+    "visto_en": "2026-12-29",
+    "temporada": "SS14 Tartarus",
+    "fuente": [
+      "vhpg",
+      "oficial_tlidb"
+    ],
+    "confianza": "alta",
+    "nota": "5 legendarios nuevos de SS14. Stats base verificadas en tlidb/VHPG.",
+    "legendarios": [
+      {
+        "id": "first_aember",
+        "nombre": "First Aember",
+        "tipo": "Guantes",
+        "nivel": 58,
+        "efeito": "Orientado a Corrosion avanzada. Puede sufrir Darkest Corrosion aunque ya este corroido; Mutation preserva base affixes y anade 1 Aember base affix (hasta 4); Chaos 100% quita 1 affix sin Bound; Desecration -> Matchless Legendary Gloves; Arrogance sube 1 tier de affix; Void sin Bound.",
+        "drop": "Caged Beast (Profound Timemark 8+)",
+        "corrosion": true
+      },
+      {
+        "id": "illusory_chimera",
+        "nombre": "Illusory Chimera",
+        "tipo": "Botas",
+        "nivel": 58,
+        "stats": "+1-2% Max Elem+Erosion Res; +2-3% XP; +40-50% Movement Speed; 3 random Legendary affixes.",
+        "drop": "Vorax encounters (Timemark 8+)",
+        "corrosion": false
+      },
+      {
+        "id": "realm_beyond_reach",
+        "nombre": "Realm Beyond Reach",
+        "tipo": "Necklace",
+        "nivel": 58,
+        "stats": "-1 a todos los Skill Levels; 2 random Necklace Aember base affixes; 1 random Constellation affix.",
+        "drop": "Global drop Abyssal+ (cambiado por parche suplementario 14-oct de War/Profound a Abyssal).",
+        "corrosion": false,
+        "nota": "El -1 skill level es desventaja aparente; usalo solo si los affixes random compensan."
+      },
+      {
+        "id": "immolating_world",
+        "nombre": "Immolating World",
+        "tipo": "Necklace",
+        "nivel": 58,
+        "stats": "Reemplaza Main Skill con Lv20 True Flame Immolation; lo dispara cada 0.6s si tienes >=20 Max Blessing stacks; intervalo afectado por Cast Speed; bonus a max Tenacity Blessing tambien aplica a Focus Blessing; 1 random Blessing affix.",
+        "drop": "Drone gameplay (Timemark 8+)",
+        "corrosion": false,
+        "sinergia": "Builds de Blessing (Thea 1, Rosa 2, etc.)"
+      },
+      {
+        "id": "on_the_sublime",
+        "nombre": "On the Sublime",
+        "tipo": "Wand",
+        "nivel": 46,
+        "stats": "+1 Spell Projectile Skill Level; +20-30% Cast Speed; +10-15% Projectile Speed; +2% Spell Projectile Damage por spell projectile reciente (hasta 10 stacks). Corroded: +2 Spell Proj levels; +35-45% CS; +20-30% PS; +3% por stack.",
+        "drop": "PENDIENTE (confirmar fuente oficial)",
+        "corrosion": true,
+        "sinergia": "Builds de Spell Projectile (Youga 3, Erika, etc.)"
+      }
+    ]
+  },
+  "followers": {
+    "visto_en": "2026-12-29",
+    "temporada": "SS14 Tartarus",
+    "fuente": [
+      "iggm",
+      "oficial_tlidb",
+      "pcgamesn"
+    ],
+    "confianza": "media-alta",
+    "nota": "Sistema de Followers (Tartarus). Exclusivo de la league. Recruit via Letters of Introduction obtenidas en contenido Tartarus.",
+    "mecanica": {
+      "prision": "Capturas prisioneros y usas un devouring auto-battler para subir su rareza. Al evolucionar a la rareza maxima, hay chance de obtener Recommendation Letter en la suppression settlement final.",
+      "skills": "Cada follower tiene hasta 3 skills: 1 fija + 2 slots. Los skill drops traen hasta 3 Supports. Algunos Supports no estan disponibles para el jugador.",
+      "especies": [
+        "Lion Queen",
+        "Lone Wolf",
+        "Mammoth",
+        "Witch Rat"
+      ],
+      "ultimate": "Deep Space puede soltar followers top-tier con Level 95 Ultimate Skills e Implicit modifiers unicos."
+    },
+    "especies": [
+      {
+        "nombre": "Lion Queen",
+        "estilo": "Hechizos elementales y area",
+        "skills_ej": [
+          "Black Hole",
+          "Blazing Meteor",
+          "Blink",
+          "Tide Well"
+        ]
+      },
+      {
+        "nombre": "Lone Wolf",
+        "estilo": "War Cries, movilidad, soporte defensivo",
+        "skills_ej": [
+          "Fearless War Cry",
+          "Frost Spike",
+          "Shadow Dash",
+          "Spiral Strike",
+          "Blink"
+        ]
+      },
+      {
+        "nombre": "Mammoth",
+        "estilo": "Melee, War Cries, recuperacion",
+        "skills_ej": [
+          "Berserking Blade",
+          "Focused Slash",
+          "Raging War Cry",
+          "Thunder Slash"
+        ]
+      },
+      {
+        "nombre": "Witch Rat",
+        "estilo": "Hechizos, area, debuffs",
+        "skills_ej": [
+          "Swift Shadow Raid (exclusivo)",
+          "Ice Shot",
+          "Black Hole",
+          "Tide Well"
+        ]
+      }
+    ],
+    "origin_skills_destacados": [
+      "Frost Shield (Lone Wolf): 100% chance al recibir dano trata tus Max Elem+Erosion Res como efectivas (aunque sea -1000); Ultimate Mod otorga max res y dmg reduction a otros skills.",
+      "Ice Shot (Witch Rat): cuantos mas projectiles, mas projectile dmg; Ultimate Mod otorga Cold Damage por buff stacks (hasta 40, multiplicativo).",
+      "Shadow Dash: enemigos afectados reciben +6% dano; 5 stacks ~30% multiplier; Ultimate inflige Frail.",
+      "Focus Slash: Fortify, Physique, Max Elem Res; 10 stacks = 10% Max Res + 50% Physique; Ultimate evita perder Fortify."
+    ],
+    "ultimate_followers_ej": [
+      {
+        "nombre": "Blade of the Silver Moon (Lone Wolf ULT)",
+        "efecto": "Teletransporte a enemigos con Attack Skills; ejecuta enemigos <12% Life al ser golpeados por Melee Skills."
+      },
+      {
+        "nombre": "Scion of Light (Lion Queen ULT)",
+        "efecto": "Otorga al jugador Elemental Shield que absorbe hasta 2,500 de Elem Damage; se recarga 8s tras romperse."
+      },
+      {
+        "nombre": "Iron Curtain (Mammoth ULT)",
+        "efecto": "Cheat Death: al morir restaura 100% Max Life y reduce dano a la mitad por 5s."
+      }
+    ],
+    "implicit_ej": [
+      {
+        "nombre": "Rampaging Rat",
+        "efecto": "+projectiles y Projectile Speed; enemigos reciben dano extra tras crit por projectile skills (sinergia Ice Shot)."
+      },
+      {
+        "nombre": "Chant of Conquest",
+        "efecto": "Garantiza Spell Aggression para jugador y follower."
+      }
+    ]
+  },
+  "skills_ss14": {
+    "visto_en": "2026-12-29",
+    "temporada": "SS14 Tartarus",
+    "fuente": [
+      "oficial_tlidb",
+      "tliwiki"
+    ],
+    "confianza": "alta",
+    "nota": "7 nuevos active skills + ~50 support skills en SS14. Aqui los active confirmados con descripcion verificada.",
+    "nuevos_active": [
+      {
+        "nombre": "Psionic Missile",
+        "tipo": "Spell Physical",
+        "desc": "Dispara 1 proyectil en arco que explota al aterrizar: 629-1048 Spell Physical Damage. El primero explota en el objetivo; el resto se distribuye alrededor. Shotgun falloff 80%."
+      },
+      {
+        "nombre": "Moon's Dawn",
+        "tipo": "Buff/Duration",
+        "desc": "Dura 8s, Cooldown 16s. (Selves of All Realms)."
+      },
+      {
+        "nombre": "Lightning Beam",
+        "tipo": "Spell Lightning",
+        "desc": "Confirmado en patch notes SS14 (detalle completo PENDIENTE)."
+      },
+      {
+        "nombre": "Voltaic Ripple",
+        "tipo": "Spell Lightning",
+        "desc": "Anillo electrico que se expande y contrae, inflige Voltage 2s, 580 Persistent Lightning Damage/s (varia 50-150%, Lucky Damage). Terra Charge +26% dano por carga consumida."
+      },
+      {
+        "nombre": "Homing Frost Bolt",
+        "tipo": "Spell Cold",
+        "desc": "Genera Frost Bolt que tarda 1s en condensar y luego busca enemigo: 792-1188 Spell Cold Damage. Cada bolt sin lanzar sube el dano; Cast Speed afecta condensacion al 55%."
+      },
+      {
+        "nombre": "Forking Thunder",
+        "tipo": "Spell Lightning",
+        "desc": "Lanza lanza electrica: 114-2175 Spell Lightning Damage. Se bifurca en 2 proyectiles secundarios al impactar; Projectile Quantity afecta nº de bifurcaciones."
+      },
+      {
+        "nombre": "PENDIENTE",
+        "tipo": "Spell",
+        "desc": "El septimo active skill de SS14 no esta identificado en las fuentes revisadas."
       }
     ]
   }

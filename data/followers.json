@@ -1,0 +1,34 @@
+{
+  "visto_en": "2026-12-29",
+  "temporada": "SS14 Tartarus",
+  "fuente": ["iggm", "oficial_tlidb", "pcgamesn"],
+  "confianza": "media-alta",
+  "nota": "Sistema de Followers (Tartarus). Exclusivo de la league. Recruit via Letters of Introduction obtenidas en contenido Tartarus.",
+  "mecanica": {
+    "prision": "Capturas prisioneros y usas un devouring auto-battler para subir su rareza. Al evolucionar a la rareza maxima, hay chance de obtener Recommendation Letter en la suppression settlement final.",
+    "skills": "Cada follower tiene hasta 3 skills: 1 fija + 2 slots. Los skill drops traen hasta 3 Supports. Algunos Supports no estan disponibles para el jugador.",
+    "especies": ["Lion Queen", "Lone Wolf", "Mammoth", "Witch Rat"],
+    "ultimate": "Deep Space puede soltar followers top-tier con Level 95 Ultimate Skills e Implicit modifiers unicos."
+  },
+  "especies": [
+    {"nombre": "Lion Queen", "estilo": "Hechizos elementales y area", "skills_ej": ["Black Hole", "Blazing Meteor", "Blink", "Tide Well"]},
+    {"nombre": "Lone Wolf", "estilo": "War Cries, movilidad, soporte defensivo", "skills_ej": ["Fearless War Cry", "Frost Spike", "Shadow Dash", "Spiral Strike", "Blink"]},
+    {"nombre": "Mammoth", "estilo": "Melee, War Cries, recuperacion", "skills_ej": ["Berserking Blade", "Focused Slash", "Raging War Cry", "Thunder Slash"]},
+    {"nombre": "Witch Rat", "estilo": "Hechizos, area, debuffs", "skills_ej": ["Swift Shadow Raid (exclusivo)", "Ice Shot", "Black Hole", "Tide Well"]}
+  ],
+  "origin_skills_destacados": [
+    "Frost Shield (Lone Wolf): 100% chance al recibir dano trata tus Max Elem+Erosion Res como efectivas (aunque sea -1000); Ultimate Mod otorga max res y dmg reduction a otros skills.",
+    "Ice Shot (Witch Rat): cuantos mas projectiles, mas projectile dmg; Ultimate Mod otorga Cold Damage por buff stacks (hasta 40, multiplicativo).",
+    "Shadow Dash: enemigos afectados reciben +6% dano; 5 stacks ~30% multiplier; Ultimate inflige Frail.",
+    "Focus Slash: Fortify, Physique, Max Elem Res; 10 stacks = 10% Max Res + 50% Physique; Ultimate evita perder Fortify."
+  ],
+  "ultimate_followers_ej": [
+    {"nombre": "Blade of the Silver Moon (Lone Wolf ULT)", "efecto": "Teletransporte a enemigos con Attack Skills; ejecuta enemigos <12% Life al ser golpeados por Melee Skills."},
+    {"nombre": "Scion of Light (Lion Queen ULT)", "efecto": "Otorga al jugador Elemental Shield que absorbe hasta 2,500 de Elem Damage; se recarga 8s tras romperse."},
+    {"nombre": "Iron Curtain (Mammoth ULT)", "efecto": "Cheat Death: al morir restaura 100% Max Life y reduce dano a la mitad por 5s."}
+  ],
+  "implicit_ej": [
+    {"nombre": "Rampaging Rat", "efecto": "+projectiles y Projectile Speed; enemigos reciben dano extra tras crit por projectile skills (sinergia Ice Shot)."},
+    {"nombre": "Chant of Conquest", "efecto": "Garantiza Spell Aggression para jugador y follower."}
+  ]
+}
