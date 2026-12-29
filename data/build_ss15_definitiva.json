@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "SS15",
+  "id": "youga3_homing_frost_bolt_ss15",
+  "name": "Homing Frost Bolt — Build Definitiva SS15",
+  "author": "Laboratorio TLI",
+  "owner": "community",
+  "readOnly": true,
+  "gameVersion_note": "Build diseñada para SS15 (Assassin's Creed crossover, 14-ene-2027). Base S-tier SS14 que carryea a SS15. Adaptación a items nuevos de SS15 en la seccion ss15_adaptacion.",
+  "hero": { "id": "youga", "name": "Spacetime Witness Youga", "shortName": "Youga" },
+  "trait": { "id": "youga3", "name": "The Ultimate One", "mechanics": "Clockwork Core + Spell Tangles + I Hold All in My Grasp (Stasis Vault return loop)" },
+  "notes": "Build definitiva SS15: Youga3 Homing Frost Bolt. El Clockwork Core lanza Homing Frost Bolt automaticamente via Spell Tangle (alta uptime, facil de progresar). Escala brutal con Frostbite Rating, Projectile Speed y Cold Penetration. Fue fuerte desde league start hasta Profound en SS14 y es la base que carryea a SS15. Facil de jugar, forte en todo el contenido. Progreso en 4 fases: League Start -> Mapeo -> Mid Endgame -> Full Endgame (Profound).",
+  "skills": [
+    { "name": "Homing Frost Bolt", "level": 21, "slot": 0, "role": "main", "supports": [
+      { "name": "Spell Tangle", "level": 20, "slot": 1 },
+      { "name": "Tangle Surge", "level": 20, "slot": 2 },
+      { "name": "Manifold Entanglement", "level": 20, "slot": 3 },
+      { "name": "Wind Projectiles", "level": 20, "slot": 4 }
+    ]},
+    { "name": "Stasis Vault", "level": 20, "slot": 5, "role": "utility", "supports": [] },
+    { "name": "Supreme Descent", "level": 20, "slot": 6, "role": "mobility", "supports": [] },
+    { "name": "Aim", "level": 20, "slot": 7, "role": "empower", "supports": [] },
+    { "name": "Precise Projectiles", "level": 20, "slot": 8, "role": "aura", "supports": [] }
+  ],
+  "talents": {
+    "pointsAvailable": 101,
+    "mode": "full",
+    "trees": [
+      { "id": "Goddess of Knowledge", "name": "Goddess of Knowledge", "points": 24, "coreTalents": ["Peculiar Vibe", "Chilly"], "nodes": ["Peculiar Vibe", "Chilly"] },
+      { "id": "Prophet", "name": "Prophet", "points": 24, "coreTalents": ["Frostbitten", "Extreme Coldness"], "nodes": ["Frostbitten", "Extreme Coldness"] },
+      { "id": "Marksman", "name": "Marksman", "points": 24, "coreTalents": ["Gale"], "nodes": ["Gale"] },
+      { "id": "Lich", "name": "Lich", "points": 29, "coreTalents": ["Off The Beaten Track"], "nodes": ["Off The Beaten Track"] }
+    ]
+  },
+  "talent_nodes_detalle": {
+    "Extreme Coldness": "+50 Max Frostbite Rating; solo Cold Damage",
+    "Gale": "Convierte Projectile Speed en Projectile Damage (hasta +60%)",
+    "Frostbitten": "Inflige Frostbite al dar Hit Cold Damage; +40% Frostbite Effect",
+    "Off The Beaten Track": "+Support Skill Levels; Support Mana Multiplier 95%",
+    "Peculiar Vibe": "+Cold Damage / spell scaling",
+    "Chilly": "+Cold Damage Over Time / Frostbite scaling"
+  },
+  "equipment": {
+    "slots": ["weapon", "offhand", "helmet", "chest", "gloves", "boots", "belt", "ring1", "ring2", "amulet"],
+    "items": {
+      "weapon": { "baseId": "base:Azure_Moon_Wand", "baseName": "Azure Moon Wand", "slot": "weapon", "rarity": "priceless", "mods": ["Adds 26-26 Cold Damage to Spells (base)", "+Cold Skill Level", "+Spell Damage", "+Cold Damage", "+Projectile Damage", "+Cast Speed", "+Projectile Speed"], "crafting": "Base Azure Moon Wand (Adds 26-26 Cold Damage to Spells). Crafteo manual T1-T7, Priceless item level 100 en T8+. Prefixes +Cold/Spell/Projectile dmg, suffixes +Cold Skill Level/+Cast Speed/+Projectile Speed", "corrosion": "Arrogance (para +Cold Damage / Penetration extra)" },
+      "helmet": { "catalogId": "legendary:Malign_Embrace", "name": "Malign Embrace", "baseName": "INT Helmet", "slot": "helmet", "rarity": "legendary", "mods": ["+2 Max Tangle Quantity", "+Spell Crit y +additional dmg on crit por Tangle activo", "Nearby enemies guarantee crits (cuidado defensas)"], "crafting": "Legendario base; corrosion Darkest/Arrogance", "corrosion": "Darkest (+2 Max Tangle, Frail nearby)" },
+      "chest": { "catalogId": "legendary:Frozen_Path", "name": "Frozen Path", "baseName": "INT Chest", "slot": "chest", "rarity": "legendary", "mods": ["+Cold Resistance", "+Life/Mana/Energy Shield", "For every 1% Cold Res, +Attack/Spell Crit (hasta +1380 corroido)"], "crafting": "Legendario base; corrosion Arrogance para +crit scaling", "corrosion": "Arrogance" },
+      "gloves": { "catalogId": "legendary:Israfels_Laws", "name": "Israfel's Laws", "baseName": "INT Gloves", "slot": "gloves", "rarity": "legendary", "mods": ["+Energy Shield", "+Blessing Duration", "+additional Cold Damage por stack de Focus Blessing", "+Crit Damage por stack de Focus Blessing"], "crafting": "Legendario base; corrosion para +Cold/Crit", "corrosion": "Arrogance" },
+      "boots": { "baseId": "base:Watchers_Trail", "baseName": "Watcher's Trail", "slot": "boots", "rarity": "rare", "mods": ["+Movement Speed", "+Cold Skill Level", "+Resistencias", "+Life/Energy Shield"], "crafting": "Rare crafteo manual; prefixes +Cold skill level / +move, suffixes +resist/life. Base Watcher's Trail (DEX Boots, +Evasion)" },
+      "belt": { "catalogId": "legendary:Witchdoctors_Herb_Bag", "name": "Witchdoctor's Herb Bag", "baseName": "Belt", "slot": "belt", "rarity": "legendary", "mods": ["+Max Life", "+Max Mana", "Restoration Skills: +Restoration Effect", "+Max Restoration Charges", "+additional damage cuando en Full Life"], "crafting": "Legendario base; corrosion Arrogance", "corrosion": "Arrogance" },
+      "ring1": { "catalogId": "legendary:Restless_Glacier", "name": "Restless Glacier", "baseName": "Ring", "slot": "ring1", "rarity": "legendary", "mods": ["+Intelligence", "+Cold Resistance", "+Max Frostbite Rating", "Frozen enemies explode on defeat (True Damage)"], "crafting": "Legendario base; corrosion Arrogance para +Frostbite Rating", "corrosion": "Arrogance" },
+      "ring2": { "catalogId": "legendary:Frozen_Lightning", "name": "Frozen Lightning", "baseName": "Ring", "slot": "ring2", "rarity": "legendary", "mods": ["+Cold Resistance", "+Dexterity and Intelligence", "+Elemental Damage", "+Cold and Lightning Resistance", "Converts Lightning Damage to Cold Damage", "Adds Slow on hit"], "crafting": "Legendario base; corrosion para convertir 100% lightning->cold", "corrosion": "Arrogance" },
+      "amulet": { "catalogId": "legendary:Old_Grudge", "name": "Old Grudge", "baseName": "INT Necklace", "slot": "amulet", "rarity": "legendary", "mods": ["+Intelligence", "+Max Life/Mana/Energy Shield", "+1 Max Tangle Quantity", "+Tangle Duration", "+Tangle Crit Rating"], "crafting": "Legendario base; corrosion Arrogance. Cap 4 Tangles", "corrosion": "Arrogance" }
+    },
+    "unassigned": []
+  },
+  "systems": {
+    "pactspirits": [
+      { "catalogId": "pact:Witch_of_the_Night", "name": "Witch of the Night", "type": "Battle", "role": "Spell Damage / Cooldown", "desc": "+Spell Damage, reduce cooldowns del Core" },
+      { "catalogId": "pact:Ice_Puppet", "name": "Ice Puppet", "type": "Battle", "role": "Cold / Frostbite", "desc": "Cold-oriented; escala Frostbite Rating y Cold Damage" },
+      { "catalogId": "pact:Hell_Cavalry_Crushed_Ice", "name": "Hell Cavalry - Crushed Ice", "type": "Battle", "role": "Cold dmg", "desc": "Cold damage; suited a Frostbite scaling" }
+    ],
+    "divinitySlates": [
+      { "name": "Frostbite Effect", "prioridad": "alta" },
+      { "name": "Max Frostbite Rating", "prioridad": "alta" },
+      { "name": "Cold Damage", "prioridad": "alta" },
+      { "name": "Spell Skill Levels", "prioridad": "alta" },
+      { "name": "Projectile Damage", "prioridad": "media" },
+      { "name": "Cold Penetration", "prioridad": "media" }
+    ],
+    "kismets": [
+      { "name": "Kismet: Double Projectile", "desc": "+Projectile Damage y Projectile Speed" },
+      { "name": "Kismet: Cold Damage", "desc": "+Cold Damage / +Cold Penetration" }
+    ],
+    "memories": [
+      { "name": "I Hold All in My Grasp", "desc": "Desbloquea el Stasis Vault return loop del Core" },
+      { "name": "I Will Hunt You Down", "desc": "Recompensa 4 Penetraciones y 2 Recalls extra por Jump" },
+      { "name": "Memorias de Projectile/Cold", "desc": "+Projectile Speed, Cold Damage, Crit, skill levels" }
+    ],
+    "followers": [
+      { "catalogId": "follower:witch_rat", "name": "Witch Rat", "skill": "Ice Shot", "desc": "+Projectile Speed; Ice Shot escala Frostbite (mas projectiles = mas dmg)" }
+    ],
+    "curses": ["Biting Cold"]
+  },
+  "stats": {
+    "benchmark": { "dps": 989770914, "ehp": 21298, "fuente": "lab/damage_engine.py + build_model (aficiones Frostbite + penetración + defensas)", "confianza": "media-alta" },
+    "base": {},
+    "modifiers": []
+  },
+  "metadata": {
+    "source": "laboratorio-tli",
+    "dataStatus": "verified-community-reference",
+    "sources": ["tlidb", "tlicompendium", "odealo", "tlifaq", "vhpg", "torchlight-infinite.wiki", "TLI-Dummy-Lab refdata"],
+    "tier": "S",
+    "stage": ["league_start", "mapping", "mid_endgame", "full_endgame_profound"],
+    "affectedDecember2026": false,
+    "ss15": true
+  },
+  "progreso": {
+    "fase_1_league_start": {
+      "objetivo": "Campament + inicio de liga. Armar el Clockwork Core y lanzar Homing Frost Bolt.",
+      "hero_level": "30-60",
+      "skills": "Homing Frost Bolt Lv1-10 + Spell Tangle Lv1-10. Solo 2 soportes al inicio.",
+      "talentos": "Goddess of Knowledge y Prophet first (Frostbitten + Extreme Coldness). ~40 puntos.",
+      "equipment": "Rare/Magic INT gear. Weapon INT staff con +Cold Skill Level. No busques legendarios.",
+      "pactspirits": "Cualquier Battle pactspirit de Spell Damage. 1 slot.",
+      "nota": "Prioriza nivear héroe y talentos Prophet/Knowledge. El Core lanza el skill solo -> facilel clear."
+    },
+    "fase_2_mapping": {
+      "objetivo": "Mapeo normal + T5-T6. Escalar Frostbite Rating y Projectile Speed.",
+      "hero_level": "60-75",
+      "skills": "Homing Frost Bolt Lv15-20 + Spell Tangle, Tangle Surge, Wind Projectiles Lv15-20.",
+      "talentos": "Goddess of Knowledge 24 / Prophet 24 / Marksman 24 (Gale). ~72 puntos.",
+      "equipment": "Rare crafteo manual en todas las piezas. Weapon Priceless INT staff. Helmet/Gloves/Amulet hacia Malign Embrace / Israfel's Laws / Old Grudge.",
+      "pactspirits": "2 battle pactspirits (Spell Damage + Cold).",
+      "nota": "Gale convierte Projectile Speed en dmg -> prioriza Projectile Speed en affixes."
+    },
+    "fase_3_mid_endgame": {
+      "objetivo": "T7-T8. Farmear legendarios clave y corroerlos.",
+      "hero_level": "75-85",
+      "skills": "Full 5-link + soportes Lv20. Homing Frost Bolt Lv20-21.",
+      "talentos": "Goddess of Knowledge 24 / Prophet 24 / Marksman 24 / Lich 29 (Off The Beaten Track). 101 puntos.",
+      "equipment": "Legendarios: Malign Embrace, Israfel's Laws, Old Grudge, Frozen Path, Restless Glacier. Corroer con Arrogance/Darkest.",
+      "pactspirits": "3 battle pactspirits (Witch of the Night, Ice Puppet, Hell Cavalry).",
+      "slates": "Nether King Divinity con Frostbite Effect + Max Frostbite Rating.",
+      "nota": "Off The Beaten Track sube Support Skill Levels -> muy valioso para los soportes."
+    },
+    "fase_4_full_endgame_profound": {
+      "objetivo": "Profound / Supreme Showdown / todo el contenido endgame. Benchmark S-tier.",
+      "hero_level": "85+",
+      "skills": "Full link Lv21 + soportes Lv20 + Aim (empower) + Precise Projectiles (aura) + Stasis Vault + Supreme Descent.",
+      "talentos": "101 puntos completos. Nodos Extreme Coldness, Gale, Frostbitten, Off The Beaten Track maximizados.",
+      "equipment": "Priceless weapon + legendarios corroido Arrogance/Darkest. Affixes T0/T0+ en weapon.",
+      "pactspirits": "3 battle pactspirits maximizados (levels + destiny slots).",
+      "slates": "Divinity Slates con Frostbite Effect, Max Frostbite Rating, Cold Damage, Spell Skill Levels.",
+      "kismets": "Kismets de Projectile/Cold Damage.",
+      "memories": "I Hold All in My Grasp + I Will Hunt You Down + memories de Projectile/Cold.",
+      "followers": "Witch Rat (Ice Shot) para +projectiles y escalar Frostbite.",
+      "curses": "Biting Cold (Cold Infiltration a enemigos cursados).",
+      "benchmark": "~990M DPS / ~21K EHP (objetivo endgame)."
+    }
+  },
+  "ss15_adaptacion": {
+    "fecha_preview": "2027-01-08",
+    "fecha_lanzamiento": "2027-01-14",
+    "detalle": "SS15 trae el crossover Assassin's Creed. Los cambios especificos de items se revelan en el preview del 8-ene-2027.",
+    "estrategia": "Esta build se basa en el meta S-tier de SS14 (Youga3 Homing Frost Bolt), que es robusto y carryea a SS15. Los items base (Malign Embrace, Israfel's Laws, Old Grudge, Frozen Path, Restless Glacier, Frozen Lightning) son staples del meta y suelen mantenerse fuertes o recibir buffs.",
+    "slots_a_monitorizar": {
+      "weapon": "Si SS15 lanza un nuevo INT staff/wand de Assassin's Creed con +Cold Skill Level o +Cold Damage, priorizar su crafteo Priceless.",
+      "helmet": "Malign Embrace sigue siendo el mejor para Tangle Quantity; evaluar si un nuevo casco AC mejora Spell Crit/Cold.",
+      "ring1_ring2": "Frozen Lightning/Restless Glacier son los mejores rings de Cold; un ring AC con +Cold Penetration o +Frostbite Rating podria sustituirlos.",
+      "amulet": "Old Grudge (Tangle) es fundamental; mantiene unless un collar AC supera +Max Tangle/Tangle Crit."
+    },
+    "notas": "Revisar el preview del 8-ene-2027 y el parche oficial de SS15. Actualizar esta build si hay nerfs a Frostbite, Tangle o Projectile Speed, o buffs a items/aficiones nuevos. El motor del lab se recalibra automaticamente."
+  }
+}
