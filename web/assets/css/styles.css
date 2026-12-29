@@ -129,3 +129,28 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .chip { background: var(--card, #1b1d24); border: 1px solid var(--border, #2a2d38); border-radius: 999px; padding: 6px 10px; font-size: 13px; }
 .tier-letter { display: inline-block; margin-left: 6px; font-weight: 800; color: var(--accent); }
 .tag.nerf { background: #3a1518; color: #ff9a9a; border: 1px solid #6b2226; }
+
+/* ============ ICONOS OFICIALES + DISEÑO DE BUILDS ============ */
+.portrait { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; border: 2px solid var(--border,#2a2d38); flex-shrink: 0; background: var(--card,#1b1d24); }
+.portrait.ph { display: inline-flex; align-items: center; justify-content: center; font-size: 22px; }
+
+.hero-block .trait .trait-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.hero-block .trait .trait-top h3 { margin: 0; font-size: 15px; }
+
+.build-card { padding: 14px; }
+.build-top { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border,#2a2d38); }
+.avatar { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 3px solid var(--accent); flex-shrink: 0; background: var(--card,#1b1d24); }
+.avatar.ph { display: inline-flex; align-items: center; justify-content: center; font-size: 30px; }
+.build-top h3 { margin: 0 0 4px; font-size: 17px; }
+.build-skill { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.skillicon { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; background: var(--card); }
+.skillicon.ph { display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.build-top b { color: var(--text); }
+
+.build-stats { display: flex; gap: 14px; margin: 10px 0; }
+.bs { flex: 1; background: var(--card-2,#20232c); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+.bs-n { font-size: 18px; font-weight: 800; }
+.bs-l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+/* Trait tags color por tipo */
+.tag { font-size: 12px; }

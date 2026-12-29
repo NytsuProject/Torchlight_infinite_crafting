@@ -72,10 +72,16 @@
   function renderHeroes(c) {
     c.appendChild(el(`<h2 class="section">Héroes & Traits</h2>`));
     c.appendChild(el(`<p class="lead">12 héroes y ${D.heroes.heroes.reduce((a,h)=>a+h.traits.length,0)} traits en SS14. ` +
-      `Las cifras dentro de cada trait cambian cada temporada; revisa la base de datos oficial para valores actuales.</p>`));
+      `Iconos oficiales del juego (base de datos tlidb). Las cifras dentro de cada trait cambian cada temporada; ` +
+      `revisa la base de datos oficial para valores actuales.</p>`));
     const toolbar = el(`<div class="toolbar"><input id="hsearch" placeholder="Buscar héroe o trait…"/></div>`);
     c.appendChild(toolbar);
     const wrap = el(`<div id="heroList"></div>`); c.appendChild(wrap);
+    const ic = D.iconos || {};
+    function portrait(tid) { return (ic.portraits && ic.portraits[tid]) || ""; }
+    function imgTag(src, alt, cls) {
+      return src ? `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"/><span class="${cls} ph" style="display:none">⚔️</span>` : `<span class="${cls} ph">⚔️</span>`;
+    }
     function draw(q) {
       wrap.innerHTML = "";
       D.heroes.heroes.forEach(h => {
@@ -85,8 +91,8 @@
           `<span class="count">${h.traits.length} traits</span></div>`));
         const g = el(`<div class="grid cols-auto"></div>`);
         h.traits.forEach(t => {
-          g.appendChild(el(`<div class="card trait"><h3>${t.nombre}</h3><p>${t.mecanica}</p>` +
-            `<span class="tag">${t.id}</span></div>`));
+          const av = portrait(t.id);
+          g.appendChild(el(`<div class="card trait"><div class="trait-top">` +            imgTag(av, t.nombre, "portrait") +            `<h3>${t.nombre}</h3></div><p>${t.mecanica}</p>` +            `<span class="tag">${t.id}</span></div>`));
         });
         block.appendChild(g); wrap.appendChild(block);
       });
@@ -121,15 +127,28 @@
   }
   function buildCard(b) {
     const comp = b.componentes || {};
+    const ic = D.iconos || {};
     const list = (arr) => (Array.isArray(arr) ? arr : []).map(x => `<span class="tag">${x}</span>`).join("") || '<span class="tag">—</span>';
     const est = b.estimacion || {};
     const fmtN = (n) => (typeof n === "number" ? n.toLocaleString("es") : (n || "—"));
     const talentos = comp.talentos ? `<div class="stat"><span class="k">Talentos</span><span class="v">${(comp.talentos.arboles||[]).join(", ")}${comp.talentos.nodos_clave ? " · " + comp.talentos.nodos_clave.join(", ") : ""}</span></div>` : "";
     const nerf = b.afectado_dic2026 ? `<span class="tag nerf">nerf dic-26</span>` : "";
-    return el(`<div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <h3>${b.hero} · ${b.trait} ${nerf}</h3><span class="badge ${b.tier}">${b.tier}</span></div>
-      <p><b>Skill:</b> ${b.key_skill}</p>
+
+    const heroImg = (ic.portraits && ic.portraits[b.trait_id]) || "";
+    const skillName = (comp.active_skills && comp.active_skills[0]) || b.key_skill || "";
+    const skillImg = (ic.skills && ic.skills[skillName]) || "";
+
+    const imgTag = (src, alt, cls) => src ? `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/><span class="${cls} ph" style="display:none">⚔️</span>` : `<span class="${cls} ph">⚔️</span>`;
+
+    return el(`<div class="card build-card">
+      <div class="build-top">
+        <div class="build-av">${imgTag(heroImg, b.hero, "avatar")}</div>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <h3>${b.hero} · ${b.trait} ${nerf}</h3><span class="badge ${b.tier}">${b.tier}</span></div>
+          <div class="build-skill">${imgTag(skillImg, skillName, "skillicon")} <b>${b.key_skill}</b></div>
+        </div>
+      </div>
       <div class="stat"><span class="k">Etapa</span><span class="v">${(b.stage||[]).join(", ")}</span></div>
       <div class="stat"><span class="k">Supports</span><span class="v">${list(comp.support_skills)}</span></div>
       <div class="stat"><span class="k">Pactspirits</span><span class="v">${list(comp.pactspirits)}</span></div>
@@ -138,8 +157,10 @@
       <div class="stat"><span class="k">Followers</span><span class="v">${list(comp.followers)}</span></div>
       ${talentos}
       <div class="stat"><span class="k">Scaling</span><span class="v">${comp.scaling ? comp.scaling.primary : "—"}</span></div>
-      <div class="stat"><span class="k">DPS (calculado)</span><span class="v" style="color:var(--accent);font-weight:700">${fmtN(est.dps)}</span></div>
-      <div class="stat"><span class="k">EHP (calculado)</span><span class="v">${fmtN(est.ehp)}</span></div>
+      <div class="build-stats">
+        <div class="bs"><div class="bs-n" style="color:var(--accent)">${fmtN(est.dps)}</div><div class="bs-l">DPS</div></div>
+        <div class="bs"><div class="bs-n">${fmtN(est.ehp)}</div><div class="bs-l">EHP</div></div>
+      </div>
       <div class="stat"><span class="k">Confianza</span><span class="v"><span class="badge ${est.confianza||"baja"}">${est.confianza||"baja"}</span></span></div>
       <p class="note">${b.notas || ""}</p>
       <p class="note">Fuentes: ${(b.fuentes||[]).join(", ")}</p>
