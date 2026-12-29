@@ -1410,5 +1410,48 @@ window.TLI_DATA = {
         "desc": "El septimo active skill de SS14 no esta identificado en las fuentes revisadas."
       }
     ]
+  },
+  "iconos": {
+    "visto_en": "2026-12-29",
+    "base_cdn": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128",
+    "fuente": "tlidb.com (base de datos oficial del juego)",
+    "nota": "Iconos oficiales del juego, servidos del CDN de tlidb. El navegador del usuario carga estos CDN directamente. Si un icono no carga, la web muestra un placeholder con emoji.",
+    "portraits": {
+      "youga3": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitYouga03128.webp",
+      "youga1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitYouga01128.webp",
+      "youga2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitYouga02128.webp",
+      "erika1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitErika01128.webp",
+      "erika2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitErika02128.webp",
+      "erika3": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitErika03128.webp",
+      "gemma1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitGemma03128.webp",
+      "gemma2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitGemma02128.webp",
+      "gemma3": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitGemma01128.webp",
+      "selena1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitSelena01128.webp",
+      "selena2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitSelena02128.webp",
+      "rehan1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitRehan01128.webp",
+      "rehan2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitRehan02128.webp",
+      "bing1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitBing01128.webp",
+      "bing2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitBing02128.webp",
+      "thea1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitThea01128.webp",
+      "thea2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitThea02128.webp",
+      "thea3": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitThea03128.webp",
+      "moto2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitMoto02128.webp",
+      "iris2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitIris02128.webp",
+      "sage1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitSage01128.webp",
+      "rosa1": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitRosa01128.webp",
+      "rosa2": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Portrait/128/UIPortraitRosa02128.webp"
+    },
+    "skills": {
+      "Hound's Fangs": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/UISkillBoneStingIcon_128.webp",
+      "Splitting Lightning Bolt": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_SplittingLightningBolt_128.webp",
+      "Thunder Spike": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_ThunderSpike_128.webp",
+      "Chromatic Shot": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/IconSkillPrismaticbolt128.webp",
+      "Frost Terra": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/IconSkillIceArea128.webp",
+      "Frost Spike": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/IconSkillFrostStab128.webp",
+      "Ice Lances": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_IceLances_128.webp",
+      "Homing Frost Bolt": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_HomingFrostBolt_128.webp",
+      "Berserking Blade": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_BerserkingBlade_128.webp",
+      "Ice Shot": "https://cdn.tlidb.com/UI/Textures/Common/Icon/Skill/CommonSkill/128/Icon_Skill_Iceshot_128.webp"
+    }
   }
 };

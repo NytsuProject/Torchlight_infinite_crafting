@@ -25,6 +25,7 @@ DATA_FILES = {
     "legendarios": "data/legendarios_ss14.json",
     "followers": "data/followers.json",
     "skills_ss14": "data/skills_ss14.json",
+    "iconos": "data/iconos.json",
 }
 
 
