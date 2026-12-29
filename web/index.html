@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torchlight Infinite — Laboratorio de Theorycrafting</title>
+  <meta name="description" content="Laboratorio vivo de theorycrafting para Torchlight: Infinite: builds actualizados, verificación matemática, simulaciones y parches." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🔥</span>
+      <div>
+        <h1>Torchlight Infinite <span class="accent">Lab</span></h1>
+        <p class="sub">Laboratorio de theorycrafting · builds · matemáticas · simulaciones</p>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-tab="inicio" class="active">Inicio</button>
+      <button data-tab="heroes">Héroes</button>
+      <button data-tab="builds">Builds</button>
+      <button data-tab="calc">Calculadora</button>
+      <button data-tab="sistemas">Sistemas</button>
+      <button data-tab="parches">Parches</button>
+      <button data-tab="sim">Simulador</button>
+      <button data-tab="fuentes">Fuentes</button>
+    </nav>
+  </header>
+
+  <main id="content"><!-- render por app.js --></main>
+
+  <footer class="footer">
+    <p>Generado por el Laboratorio de Theorycrafting. Datos verificados contra fuentes autorizadas (ver pestaña Fuentes).
+       Las tier lists son instantáneas de comunidad, no rankings definitivos.</p>
+  </footer>
+
+  <!-- Fuente unica de verdad (auto-generada por scripts/sync_data.py) -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/calculator.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

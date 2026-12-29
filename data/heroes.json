@@ -1,0 +1,60 @@
+{
+  "visto_en": "2026-12-29",
+  "fuente": "musabots",
+  "confianza": "media-alta",
+  "nota": "12 heroes, 28 traits totales en SS14. Numeros dentro de cada trait cambian cada temporada; revisar DB oficial para valores actuales.",
+  "heroes": [
+    {"nombre": "Berserker Rehan", "traits": [
+      {"id": "rehan1", "nombre": "Anger", "mecanica": "Acumula Rage al golpear y ser golpeado; entra en Berserk al llenarse."},
+      {"id": "rehan2", "nombre": "Seething Silhouette", "mecanica": "Una copia espiritu de Rehan lanza tu skill principal contigo."}
+    ]},
+    {"nombre": "Divineshot Carino", "traits": [
+      {"id": "carino1", "nombre": "Ranger of Glory", "mecanica": "Muncion especial que potencia skills de proyectil."},
+      {"id": "carino2", "nombre": "Lethal Flash", "mecanica": "Controla rango de proyectil, con Deflection para defensa."},
+      {"id": "carino3", "nombre": "Zealot of War", "mecanica": "Alterna modos de disparo y recarga al sobrecalentarse el arma."}
+    ]},
+    {"nombre": "Cateye Erika", "traits": [
+      {"id": "erika1", "nombre": "Wind Stalker", "mecanica": "Gana velocidad y Multistrike al esquivar y moverse."},
+      {"id": "erika2", "nombre": "Lightning Shadow", "mecanica": "Buffs de lightning y entumecimiento de enemigos cercanos."},
+      {"id": "erika3", "nombre": "Vendetta's Sting", "mecanica": "Melee rapido estilo asesino."}
+    ]},
+    {"nombre": "Escapist Bing", "traits": [
+      {"id": "bing1", "nombre": "Blast Nova", "mecanica": "Lanza varias bombas y las detona juntas."},
+      {"id": "bing2", "nombre": "Creative Genius", "mecanica": "Coloca Inspiration Machines que anaden efectos aleatorios."}
+    ]},
+    {"nombre": "Frostfire Gemma", "traits": [
+      {"id": "gemma1", "nombre": "Flame of Pleasure", "mecanica": "Purgatory debilita enemigos y sube tu dano."},
+      {"id": "gemma2", "nombre": "Frostbitten Heart", "mecanica": "Almacena Cold Energy y suelta Cold Pulse al llenarse."},
+      {"id": "gemma3", "nombre": "Ice-Fire Fusion", "mecanica": "Mezcla frio y fuego en Fusion Energy para Frostfire Rampage."}
+    ]},
+    {"nombre": "Oracle Thea", "traits": [
+      {"id": "thea1", "nombre": "Wisdom of The Gods", "mecanica": "Gasta Blessings para fortalecer God's Boon. (Rework SS14 alrededor de Blessing)."},
+      {"id": "thea2", "nombre": "Incarnation of The Gods", "mecanica": "Un Divine Realm que cambia sus buffs dentro/fuera."},
+      {"id": "thea3", "nombre": "Blasphemer", "mecanica": "Convierte Blessings en dano Erosion y explosiones."}
+    ]},
+    {"nombre": "Spacetime Witness Youga", "traits": [
+      {"id": "youga1", "nombre": "Spacetime Illusion", "mecanica": "Una sombra que lanza contigo, mas buffs de Twisted Spacetime."},
+      {"id": "youga2", "nombre": "Spacetime Elapse", "mecanica": "Damage over time que acelera dentro de tiempo distorsionado."},
+      {"id": "youga3", "nombre": "The Ultimate One", "mecanica": "NUEVO SS14. Spells alimentan un Clockwork Core; los crits reducen cooldowns. Ramas: Spacetime Dictator / Conqueror / Dominator (Overlord)."}
+    ]},
+    {"nombre": "Commander Moto", "traits": [
+      {"id": "moto1", "nombre": "Order Calling", "mecanica": "Comanda Synthetic Troops que Overload para fortalecerse."},
+      {"id": "moto2", "nombre": "Charge Calling", "mecanica": "Tropas embisten enemigos y se autodestruyen."}
+    ]},
+    {"nombre": "Lightbringer Rosa", "traits": [
+      {"id": "rosa1", "nombre": "High Court Chariot", "mecanica": "Un Holy Domain que atrae enemigos y buffea a Rosa."},
+      {"id": "rosa2", "nombre": "Unsullied Blade", "mecanica": "Convierte mana en dano elemental dentro del Realm of Mercury."}
+    ]},
+    {"nombre": "The Forsaken Iris", "traits": [
+      {"id": "iris1", "nombre": "Growing Breeze", "mecanica": "Acelera el crecimiento de sus Spirit Magi."},
+      {"id": "iris2", "nombre": "Vigilant Breeze", "mecanica": "Se fusiona con un Spirit Magus y potencia el dano de los otros."}
+    ]},
+    {"nombre": "Tide Whisper Selena", "traits": [
+      {"id": "selena1", "nombre": "Sing with the Tide", "mecanica": "Burbujas dejan Tides; estar en ellas anade dano."},
+      {"id": "selena2", "nombre": "Dance of the Deep", "mecanica": "Skills Terra la siguen y otorgan bonificaciones. (Nerf SS14 a Terra dmg en low trait)."}
+    ]},
+    {"nombre": "Scent Weaver Sage", "traits": [
+      {"id": "sage1", "nombre": "Licorice Note", "mecanica": "Heroe alquimista que usa elixires/recetas. (Nerfs SS14 a Razor Leaf, Scattered Spore, Everlasting Nectar cap)."}
+    ]}
+  ]
+}

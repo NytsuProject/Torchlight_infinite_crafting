@@ -1,0 +1,17 @@
+{
+  "visto_en": "2026-12-29",
+  "regla_conflicto": "oficial > prensa > comunidad consolidada > foro",
+  "fuentes": [
+    {"id": "oficial_tlidb", "nombre": "Torchlight: Infinite Wiki (patch notes)", "url": "https://tlidb.com/", "tipo": "oficial", "confianza": "alta"},
+    {"id": "tlicompendium", "nombre": "TLI Compendium - Damage for Beginners", "url": "https://tlicompendium.com/en/getting-started/damage-for-beginners", "tipo": "comunidad", "confianza": "alta"},
+    {"id": "tliwiki", "nombre": "Torchlight Infinite Wiki - Damage Calculation", "url": "https://torchlightinfinite.wiki/damage-calculation", "tipo": "comunidad", "confianza": "alta"},
+    {"id": "musabots", "nombre": "MUSA bots - 12 heroes / 28 traits", "url": "https://musabots.com/blog/torchlight-infinite-classes", "tipo": "comunidad", "confianza": "media-alta"},
+    {"id": "vhpg", "nombre": "VHPG - SS14 tier list & legendary gear", "url": "https://www.vhpg.com/", "tipo": "comunidad", "confianza": "media"},
+    {"id": "tlifaq", "nombre": "TLI FAQ - tier list actualizable", "url": "https://tlifaq.pages.dev/", "tipo": "comunidad", "confianza": "media"},
+    {"id": "inven", "nombre": "Inven Global - noticias/crossovers", "url": "https://www.invenglobal.com/", "tipo": "prensa", "confianza": "alta"},
+    {"id": "steam", "nombre": "Steam - descripcion oficial", "url": "https://store.steampowered.com/app/1974050/", "tipo": "oficial", "confianza": "alta"},
+    {"id": "pcgamesn", "nombre": "PCGamesN - cobertura de temporada", "url": "https://www.pcgamesn.com/torchlight-infinite/", "tipo": "prensa", "confianza": "media-alta"},
+    {"id": "reddit_tli", "nombre": "r/TorchlightInfinite - discusion de parche", "url": "https://www.reddit.com/r/TorchlightInfinite/", "tipo": "comunidad", "confianza": "baja-media"},
+    {"id": "arpgfinder", "nombre": "ARPG Finder - proxima temporada/countdown", "url": "https://arpgfinder.com/arpg/torchlight-infinite/", "tipo": "comunidad", "confianza": "media"}
+  ]
+}

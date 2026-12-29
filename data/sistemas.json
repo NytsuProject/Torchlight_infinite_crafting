@@ -1,0 +1,32 @@
+{
+  "estado": {
+    "temporada_vigente": "SS14 Tartarus",
+    "inicio": "2026-10-16",
+    "fin_estimado": "2027-01-15",
+    "duracion_typica_dias": 90,
+    "siguiente_temporada": "SS15 + Assassin's Creed",
+    "siguiente_inicio": "2027-01-14",
+    "preview_siguiente": "2027-01-08",
+    "heroes": 12,
+    "traits": 28,
+    "fuente_estado": ["inven", "steam", "arpgfinder"],
+    "visto_en": "2026-12-29"
+  },
+  "sistemas": [
+    {"id": "active_skills", "nombre": "Active Skills", "detalle": "Hasta 5 slots, hasta 5 links de soporte, nivel max ~21+."},
+    {"id": "support_skills", "nombre": "Support Skills", "detalle": "Modifican skill enlazada. Magnificent/Noble en slots 3 y 5 (afijos T0, nivel 5)."},
+    {"id": "activation_medium", "nombre": "Activation Medium", "detalle": "Automatiza/activa skills (p.ej. Sentry; SS14: -30% MS para automatizar main skill en Youga 3)."},
+    {"id": "pactspirits", "nombre": "Pactspirits", "detalle": "Battle (combate) y Drop (cantidad drop), hasta 3 de cada. SS14 nuevos: Witch of the Night (Combat, +Spell Damage), Twin Inquisitors (Drop, +drop Warden's Caches)."},
+    {"id": "divinity_slates", "nombre": "Divinity Slates", "detalle": "Base crafteo endgame; hasta 6 mods; legendary mediums. De Statue of the New God."},
+    {"id": "towers", "nombre": "TOWER Sequence", "detalle": "Secuencia de torre con nodos de mejoras."},
+    {"id": "corrosion", "nombre": "Corrosion / Darkest Corrosion", "detalle": "Resultados: Mutation, Chaos, Arrogance, Desecration, Void. SS14: fallar Memory Resurrection preserva la base."},
+    {"id": "vorax_grafting", "nombre": "Vorax Gear / Grafting", "detalle": "Gear libre de atributos con organos (Normal/Special/Core) y suturas."},
+    {"id": "followers", "nombre": "Followers (Tartarus)", "detalle": "NUEVO SS14. Reclutados via Letters of Introduction; usan Tartarus Skills propios. 16 celdas de prision. Especies: wolf, rat, lion, elephant."},
+    {"id": "afterlight", "nombre": "Afterlight (a nucleo)", "detalle": "Mecanica estacional SS13 pasada a nucleo en SS14 con talent constellation propia; mejoras de flujo/recompensas."},
+    {"id": "supreme_showdown", "nombre": "Supreme Showdown", "detalle": "Modo jefe rotativo. SS14 anade 'Star's Fall' (rebota esferas de energia; 3 fallos seguidos = golpe fatal)."},
+    {"id": "divine_ascent", "nombre": "Divine Ascent", "detalle": "Torre de pisos; SS14 expandida a 150. Reward Battle Pactspirit movido de piso 35 a 50."},
+    {"id": "compasses", "nombre": "Compasses", "detalle": "Mapas Netherrealm. SS14: nuevo Night Watch compass y war compass; legendarios drop desde T8; Black Tide cap 9->8."},
+    {"id": "memory_revival", "nombre": "Memory Revival", "detalle": "Capa de progresion de Memorias. SS14: reroll del resultado; fallar preserva base; affix de revival permite 4 trait a nivel max."},
+    {"id": "netherrealm", "nombre": "Netherrealm", "detalle": "Zona endgame de mapas con modificadores apilados; rotacion de mapas SS14."}
+  ]
+}

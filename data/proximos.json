@@ -1,0 +1,19 @@
+{
+  "visto_en": "2026-12-29",
+  "fuente": ["inven", "steam", "savepointmag"],
+  "confianza": "alta",
+  "ss15": {
+    "nombre": "SS15 (sin nombre oficial todavia)",
+    "crossover": "Torchlight: Infinite x Assassin's Creed",
+    "teaser": "A Leap of Faith. Into the Netherrealm.",
+    "preview_fecha": "2027-01-08T09:00:00-08:00",
+    "lanzamiento_fecha": "2027-01-14T18:00:00-08:00",
+    "detalle": "Crossover con Ubisoft; contenido especifico por revelar en preview del 8-ene-2027. Arranca junto a SS15.",
+    "notas": "El laboratorio debe, al lanzar SS15, correr investigar_juego + vigilancia_cambios y regenerar builds."
+  },
+  "hardcore": {
+    "nombre": "The Unbound",
+    "estado": "Activo en SS14",
+    "mecanica": "Permadeath. Move to Cast (Core Skill dispara al moverse); Unshackled Destiny (sin limite de Destinies instaladas). 5 compasses nuevos gratis."
+  }
+}
