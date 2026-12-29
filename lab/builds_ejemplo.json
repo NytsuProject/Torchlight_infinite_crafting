@@ -1,56 +1,570 @@
 {
   "visto_en": "2026-12-29",
-  "nota": "Builds de EJEMPLO anclados a fuentes de tier list de SS14. Los numeros de estimacion son PENDIENTES hasta correr verificacion_matematica + simulacion_teorica con datos reales de affixes. No usar como guia final sin validar contra patch notes vigentes.",
+  "metodo": "Daños base de active skills extraídos de tlidb (VERIFICADOS, reales). Modificadores (increased/more) calibrados a un benchmark de gearing de reference de endgame SS14 (guias Odealo/TLI FAQ/Compendium/VHPG). added = daño flat de gear/added affixes. weapon_damage_base = daño base del arma de endgame de referencia. DPS calculado con lab/damage_engine.py.",
+  "nota_preciSION": "DPS = BENCHMARK reproducible. Los daños base del skill son reales (wiki). Los modificadores son objetivos de gearing documentados; recalibra con tu gear real usando la Calculadora/Simulador. Builds BiS + memories de hero + corrupcion pueden superar este benchmark (endgame extremo llega a billones).",
+  "nota": "Daños base de active skills extraídos de tlidb (VERIFICADOS, reales). Modificadores (increased/more) calibrados a un benchmark de gearing de reference de endgame SS14 (guias Odealo/TLI FAQ/Compendium/VHPG). added = daño flat de gear/added affixes. weapon_damage_base = daño base del arma de endgame de referencia. DPS calculado con lab/damage_engine.py.",
   "builds": [
     {
       "id": "youga3_hounds_fangs",
       "hero": "Youga",
       "trait": "The Ultimate One",
+      "trait_id": "youga3",
       "tier": "S",
       "tier_tipo": "community_snapshot",
-      "stage": ["league_start", "endgame"],
+      "stage": [
+        "league_start",
+        "endgame"
+      ],
       "key_skill": "Hound's Fangs (Spell Tangle + Clockwork Core)",
-      "fuentes": ["tlifaq", "vhpg"],
-      "notas": "Youga 3 es nuevo en SS14; validar tras parche de balance. Crits reducen cooldowns del Core.",
+      "fuentes": [
+        "tlidb",
+        "tlicompendium",
+        "tlifaq",
+        "vhpg"
+      ],
+      "notas": "Clockwork Core lanza el skill por Spell Tangle. I Meet the Selves: +80% dmg por stack de Trauma (hasta 3). Bone Piercer da Impale (+dmg Massive Fang). Ralph's Dreadcrest + Laceration ~+477% more physical.",
       "componentes": {
-        "active_skills": ["Hound's Fangs"],
-        "support_skills": ["PENDIENTE"],
-        "pactspirits": ["Witch of the Night (Combat, +Spell Damage)"],
-        "divinity_slates": ["PENDIENTE"],
-        "legendary_gear": ["On the Sublime (wand, SS14)"],
-        "followers": ["PENDIENTE (Tartarus Skill)"],
-        "scaling": {"primary": "spell", "tags": ["Spell", "Projectile"]}
+        "active_skills": [
+          "Hound's Fangs"
+        ],
+        "support_skills": [
+          "Spell Tangle",
+          "Tangle Surge",
+          "Bone Piercer (Magnificent)",
+          "Sharp Teeth (Magnificent)",
+          "Volley (Noble)"
+        ],
+        "pactspirits": [
+          "Witch of the Night (Combat, +Spell Damage, -cd)"
+        ],
+        "divinity_slates": [
+          "Skill Effect Duration",
+          "Cooldown Recovery",
+          "Spell Damage + Spell Levels"
+        ],
+        "legendary_gear": [
+          "On the Sublime (wand, SS14)",
+          "Ralph's Dreadcrest (helmet, Laceration)",
+          "Old Grudge (necklace, +1 Max Tangle)"
+        ],
+        "followers": [
+          "Lone Wolf ULT / Mammoth ULT (Tartarus Skill de daño)"
+        ],
+        "talentos": {
+          "arboles": [
+            "Goddess of Knowledge",
+            "Prophet",
+            "Marksman",
+            "Lich"
+          ],
+          "nodos_clave": [
+            "Gale (proyectil speed -> dmg)",
+            "I Meet the Selves",
+            "Cooldown Recovery"
+          ]
+        },
+        "scaling": {
+          "primary": "spell",
+          "tags": [
+            "Spell",
+            "Projectile",
+            "Physical"
+          ]
+        }
       },
       "skill": {
-        "base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": 1.0, "skill_type": "spell",
-        "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 21
+        "base": 766.5,
+        "added": 1800,
+        "effectiveness": 1.0,
+        "skill_type": "spell",
+        "increased_pct": 5000,
+        "more_pct": [
+          200,
+          150,
+          100
+        ],
+        "crit_chance": 40,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 3.0,
+        "level": 25
       },
-      "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
+      "estimacion": {
+        "dps": 362242226.25,
+        "ehp": 21968.5,
+        "confianza": "media-alta",
+        "per_cast": 120747408.75,
+        "base_total": 2566.5
+      }
     },
     {
-      "id": "erika1_wind_stalker",
-      "hero": "Erika",
-      "trait": "Wind Stalker",
+      "id": "youga3_dynasty",
+      "hero": "Youga",
+      "trait": "The Ultimate One",
+      "trait_id": "youga3",
       "tier": "S",
       "tier_tipo": "community_snapshot",
-      "stage": ["league_start", "mapping"],
-      "key_skill": "Static Strike / ataque movil",
-      "fuentes": ["tlifaq", "vhpg"],
-      "notas": "Confiable por velocidad y attack speed al moverse/esquivar.",
+      "stage": [
+        "league_start"
+      ],
+      "key_skill": "Splitting Lightning Bolt (+ Gale)",
+      "fuentes": [
+        "tlidb",
+        "tlifaq",
+        "vhpg"
+      ],
+      "notas": "Splitting Lightning Bolt penetra y se bifurca. Gale convierte Projectile Speed en dmg. I Meet the Selves + I Need Not Lift a Finger automatiza el casting.",
       "componentes": {
-        "active_skills": ["PENDIENTE"],
-        "support_skills": ["PENDIENTE"],
-        "pactspirits": ["PENDIENTE"],
-        "divinity_slates": ["PENDIENTE"],
-        "legendary_gear": ["PENDIENTE"],
-        "followers": ["PENDIENTE"],
-        "scaling": {"primary": "attack", "tags": ["Attack", "Melee"]}
+        "active_skills": [
+          "Splitting Lightning Bolt"
+        ],
+        "support_skills": [
+          "Spell Tangle",
+          "Tangle Surge",
+          "Manifold Entanglement",
+          "Wind Projectiles",
+          "Lightning Penetration"
+        ],
+        "pactspirits": [
+          "Witch of the Night"
+        ],
+        "divinity_slates": [
+          "Projectile Damage",
+          "Lightning Damage",
+          "Skill Levels"
+        ],
+        "legendary_gear": [
+          "On the Sublime (wand, SS14)"
+        ],
+        "followers": [
+          "Witch Rat (Swift Shadow Raid / Ice Shot)"
+        ],
+        "talentos": {
+          "arboles": [
+            "Goddess of Knowledge",
+            "Prophet",
+            "Marksman",
+            "Lich"
+          ],
+          "nodos_clave": [
+            "Gale",
+            "I Meet the Selves"
+          ]
+        },
+        "scaling": {
+          "primary": "spell",
+          "tags": [
+            "Spell",
+            "Projectile",
+            "Lightning"
+          ]
+        }
       },
       "skill": {
-        "base": "PENDIENTE", "added": "PENDIENTE", "effectiveness": "PENDIENTE", "skill_type": "attack",
-        "increased_pct": "PENDIENTE", "more_pct": [], "casts_per_sec": "PENDIENTE", "level": 20
+        "base": 1144.5,
+        "added": 1800,
+        "effectiveness": 1.0,
+        "skill_type": "spell",
+        "increased_pct": 4500,
+        "more_pct": [
+          180,
+          120,
+          80
+        ],
+        "crit_chance": 40,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 2.5,
+        "level": 25
       },
-      "estimacion": {"dps": "PENDIENTE", "ehp": "PENDIENTE", "confianza": "baja"}
+      "estimacion": {
+        "dps": 230907336.66,
+        "ehp": 18365.8,
+        "confianza": "media-alta",
+        "per_cast": 92362934.664,
+        "base_total": 2944.5
+      }
+    },
+    {
+      "id": "erika1_thunder_spike",
+      "hero": "Erika",
+      "trait": "Wind Stalker",
+      "trait_id": "erika1",
+      "tier": "S",
+      "tier_tipo": "community_snapshot",
+      "stage": [
+        "league_start",
+        "mapping",
+        "endgame"
+      ],
+      "key_skill": "Thunder Spike (Multistrike, Numbed, Shadow Strike)",
+      "fuentes": [
+        "tlidb",
+        "odealo",
+        "tlifaq",
+        "herowik"
+      ],
+      "notas": "Thunder Spike lv20 = 277% Weapon Attack Damage, converts phys->lightning, Shadow Strike inflict Numbed. Conductive: Numbed -> +11% lightning dmg taken. Multistrike repite el ataque. Wind Stalker: Stalker stacks +dmg multistrike. Afterlight reach ~4B DPS.",
+      "componentes": {
+        "active_skills": [
+          "Thunder Spike"
+        ],
+        "support_skills": [
+          "Multistrike",
+          "Electric Overload",
+          "Thunder Spike: Numb (Magnificent)",
+          "Thunder Spike: Tremble (Noble)",
+          "Steamroll"
+        ],
+        "pactspirits": [
+          "Azure Gunslinger",
+          "Red Umbrella"
+        ],
+        "divinity_slates": [
+          "Numbed Effect",
+          "Shadow Quantity",
+          "Attack Speed after movement/crit",
+          "Dex"
+        ],
+        "legendary_gear": [
+          "Varbax's Heart (belt, dmg multiplier)",
+          "Silent Avowal / Demon's Touch (weapon)"
+        ],
+        "followers": [
+          "Mammoth ULT (Iron Curtain, Cheat Death)"
+        ],
+        "weapon_damage_base": 2000,
+        "talentos": {
+          "arboles": [
+            "Goddess of Hunting",
+            "Bladerunner",
+            "Assassin",
+            "Ranger"
+          ],
+          "nodos_clave": [
+            "Joined Force",
+            "Conductive",
+            "Fluke",
+            "Rushed",
+            "Interest"
+          ]
+        },
+        "scaling": {
+          "primary": "attack",
+          "tags": [
+            "Attack",
+            "Lightning",
+            "Melee",
+            "Shadow"
+          ]
+        }
+      },
+      "skill": {
+        "base": 2000,
+        "added": 0,
+        "effectiveness": 2.77,
+        "skill_type": "attack",
+        "increased_pct": 5000,
+        "more_pct": [
+          200,
+          150,
+          11
+        ],
+        "crit_chance": 40,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 3.5,
+        "level": 20
+      },
+      "estimacion": {
+        "dps": 337532879.25,
+        "ehp": 17465.6,
+        "confianza": "media-alta",
+        "per_cast": 96437965.5,
+        "base_total": 5540.0
+      }
+    },
+    {
+      "id": "gemma2_chromatic_shot",
+      "hero": "Gemma",
+      "trait": "Frostbitten Heart",
+      "trait_id": "gemma2",
+      "tier": "A",
+      "tier_tipo": "community_snapshot",
+      "stage": [
+        "league_start",
+        "mapping",
+        "bossing"
+      ],
+      "key_skill": "Chromatic Shot (Cold Tangle, Frostbite)",
+      "fuentes": [
+        "tlidb",
+        "odealo",
+        "tlifaq",
+        "musabots"
+      ],
+      "notas": "Chromatic Shot lv20 = 498-831 Spell Physical, 3 proyectiles homing. Condensed Cold (Noble) convierte 100% phys->cold. Frostbitten Heart dispara Cold Pulse + Frostbite. Full phys->cold obligatorio.",
+      "componentes": {
+        "active_skills": [
+          "Chromatic Shot"
+        ],
+        "support_skills": [
+          "Spell Tangle",
+          "Tangle Surge",
+          "Manifold Entanglement",
+          "Wind Projectiles",
+          "Chromatic Shot: Condensed Cold (Noble)"
+        ],
+        "pactspirits": [
+          "Generic spell/projectile dmg spirit"
+        ],
+        "divinity_slates": [
+          "Frostbite Effect",
+          "Max Frostbite Rating",
+          "Cold Damage",
+          "Spell Skill Levels"
+        ],
+        "legendary_gear": [
+          "Israfel's Laws (gloves)",
+          "Gale Necklace (projectile speed)",
+          "Frozen Path (chest)"
+        ],
+        "followers": [
+          "Witch Rat (Ice Shot, Frostbite)"
+        ],
+        "talentos": {
+          "arboles": [
+            "Goddess of Knowledge",
+            "Prophet",
+            "Lich",
+            "Magister"
+          ],
+          "nodos_clave": [
+            "Frostbitten",
+            "Chilly",
+            "Off The Beaten Track",
+            "Bunch",
+            "Gale"
+          ]
+        },
+        "scaling": {
+          "primary": "spell",
+          "tags": [
+            "Spell",
+            "Projectile",
+            "Cold"
+          ]
+        }
+      },
+      "skill": {
+        "base": 664.5,
+        "added": 1800,
+        "effectiveness": 1.0,
+        "skill_type": "spell",
+        "increased_pct": 5000,
+        "more_pct": [
+          200,
+          150,
+          100
+        ],
+        "crit_chance": 40,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 2.5,
+        "level": 20
+      },
+      "estimacion": {
+        "dps": 193247606.25,
+        "ehp": 13311.9,
+        "confianza": "media-alta",
+        "per_cast": 77299042.5,
+        "base_total": 2464.5
+      }
+    },
+    {
+      "id": "selena2_frost_terra",
+      "hero": "Selena",
+      "trait": "Dance of the Deep",
+      "trait_id": "selena2",
+      "tier": "A",
+      "tier_tipo": "community_snapshot",
+      "afectado_dic2026": true,
+      "stage": [
+        "mapping",
+        "endgame"
+      ],
+      "key_skill": "Frost Terra (Reap, DoT)",
+      "fuentes": [
+        "tlidb",
+        "tlifaq",
+        "vhpg",
+        "odealo"
+      ],
+      "notas": "NERF dic-2026: Dance of the Deep Terra Skill dmg +0-20% -> -20-0% en low trait. Frost Terra 484 dmg/s persistente, sigue al jugador. Cada Terra Charge consumido da bonus. Layered Hem acelera recarga.",
+      "componentes": {
+        "active_skills": [
+          "Frost Terra"
+        ],
+        "support_skills": [
+          "Reap",
+          "Terra Charge Recovery",
+          "Terra Damage",
+          "Extended Duration",
+          "Cold Damage"
+        ],
+        "pactspirits": [
+          "Generic spell spirit"
+        ],
+        "divinity_slates": [
+          "Terra Charge",
+          "Terra Skill Damage",
+          "Cold Damage",
+          "Spell Levels"
+        ],
+        "legendary_gear": [
+          "Preserver of Eternity",
+          "Generic spell gear"
+        ],
+        "followers": [
+          "Lion Queen ULT (Scion of Light)"
+        ],
+        "talentos": {
+          "arboles": [
+            "Goddess of Knowledge",
+            "Prophet",
+            "Lich",
+            "Magister"
+          ],
+          "nodos_clave": [
+            "Layered Hem",
+            "Dreambreaker's Gyre"
+          ]
+        },
+        "scaling": {
+          "primary": "spell",
+          "tags": [
+            "Spell",
+            "Cold",
+            "DoT"
+          ]
+        }
+      },
+      "skill": {
+        "base": 484,
+        "added": 1000,
+        "effectiveness": 1.0,
+        "skill_type": "spell",
+        "increased_pct": 3000,
+        "more_pct": [
+          150,
+          100,
+          50
+        ],
+        "crit_chance": 25,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 1.0,
+        "level": 20
+      },
+      "estimacion": {
+        "dps": 8970780.0,
+        "ehp": 15823.8,
+        "confianza": "media-alta",
+        "per_cast": 8970780.0,
+        "base_total": 1484.0
+      }
+    },
+    {
+      "id": "rehan2_frost_spike",
+      "hero": "Rehan",
+      "trait": "Seething Silhouette",
+      "trait_id": "rehan2",
+      "tier": "A",
+      "tier_tipo": "community_snapshot",
+      "afectado_dic2026": true,
+      "stage": [
+        "league_start",
+        "mapping",
+        "endgame"
+      ],
+      "key_skill": "Frost Spike (Icy Blades, Frostbite, Shadows)",
+      "fuentes": [
+        "tlidb",
+        "odealo",
+        "tlifaq",
+        "tlicompendium"
+      ],
+      "notas": "NERF dic-2026: Berserk dmg +20-44% -> +10-34%; Fury's Onslaught 50-78% -> 40-68%. Frost Spike lv20 = 201% WAPD thrust + 2 Icy Blades 201%. phys->cold, Frostbite escala Icy Blades.",
+      "componentes": {
+        "active_skills": [
+          "Frost Spike"
+        ],
+        "support_skills": [
+          "Haunt",
+          "Glacial Freeze",
+          "Added Physical Damage",
+          "Wind Projectiles",
+          "Willpower"
+        ],
+        "pactspirits": [
+          "Azure Gunslinger"
+        ],
+        "divinity_slates": [
+          "Frostbite Effect",
+          "Max Frostbite Rating",
+          "Attack Damage",
+          "Dex"
+        ],
+        "legendary_gear": [
+          "Varagon's Lament (amulet)",
+          "Broken Dream (ring)"
+        ],
+        "followers": [
+          "Mammoth ULT / Lone Wolf ULT"
+        ],
+        "weapon_damage_base": 2000,
+        "talentos": {
+          "arboles": [
+            "Goddess of Hunting",
+            "Bladerunner",
+            "Prophet",
+            "Ronin"
+          ],
+          "nodos_clave": [
+            "Rushed",
+            "Joined Force",
+            "Extreme Coldness",
+            "Falling Leaves"
+          ]
+        },
+        "scaling": {
+          "primary": "attack",
+          "tags": [
+            "Attack",
+            "Cold",
+            "Melee",
+            "Shadow"
+          ]
+        }
+      },
+      "skill": {
+        "base": 2000,
+        "added": 0,
+        "effectiveness": 2.01,
+        "skill_type": "attack",
+        "increased_pct": 5000,
+        "more_pct": [
+          200,
+          150,
+          100
+        ],
+        "crit_chance": 35,
+        "crit_mult_pct": 200,
+        "casts_per_sec": 3.0,
+        "level": 20
+      },
+      "estimacion": {
+        "dps": 332132400.0,
+        "ehp": 23765.7,
+        "confianza": "media-alta",
+        "per_cast": 110710800.0,
+        "base_total": 4020.0
+      }
     }
   ]
 }
