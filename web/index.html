@@ -3,43 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#10141b" />
-  <title>Torchlight Infinite — Diseñador IA & Inspector</title>
-  <meta name="description" content="Diseña builds de Torchlight: Infinite con IA local e inspecciona el héroe, skills, pasivas, talents y equipo con iconos del juego servidos localmente." />
-  <link rel="stylesheet" href="assets/css/laboratory.css?v=4" />
-  <link rel="stylesheet" href="assets/css/game.css?v=1" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Rehan Berserker — Guía Definitiva SS14 Tartarus | Torchlight Infinite</title>
+  <meta name="description" content="Guía detallada paso a paso para jugar la season actual con un Rehan Berserker en Torlight: Infinite: skills, talentos, equipo, crafteos, legendarios, mascotas y progresión de 0 a full endgame con billones de daño." />
+  <link rel="stylesheet" href="assets/css/guia.css?v=1" />
 </head>
 <body>
-  <a class="skip-link" href="#content" data-skip-content>Saltar al contenido</a>
-  <header class="topbar game-topbar">
-    <button class="brand brand-button" data-route="designer" aria-label="Ir al diseñador">
-      <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3 42 13v22L24 45 6 35V13Z" stroke="currentColor" stroke-width="1.5"/><path d="M25 9c2 7-5 9-5 15 0 4 3 6 6 5 5-1 6-6 3-10 5 4 7 8 5 13a10 10 0 0 1-18-1c-1-7 4-12 9-22Z" fill="currentColor"/><path d="M18 33c1-4 5-5 7-9 2 4 5 5 5 9a6 6 0 0 1-12 0Z" fill="#171310"/></svg></span>
-      <span class="brand-copy"><span class="brand-title">TORCHLIGHT <b>INFINITE</b></span><span class="sub">AI BUILD STUDIO · LOCAL INSPECTOR</span></span>
-    </button>
-    <nav class="nav" id="nav" aria-label="Navegación principal">
-      <button data-route="designer" class="active">Diseñador IA</button>
-      <button data-route="library">Mis builds</button>
-      <button data-route="catalog">Catálogo</button>
-      <button data-route="sources">Fuentes</button>
-    </nav>
-    <span class="local-status"><span class="status-dot"></span> LOCAL / SS14</span>
-  </header>
+  <div class="guide-shell">
+    <nav class="guide-nav" id="nav" aria-label="Navegación de la guía"></nav>
+    <main class="guide-main">
+      <section id="resumen"></section>
+      <section id="skills"></section>
+      <section id="talentos"></section>
+      <section id="equipo"></section>
+      <section id="sistemas"></section>
+      <section id="progreso"></section>
+      <section id="datos"></section>
+    </main>
+  </div>
 
-  <main id="content" tabindex="-1"><!-- render por app.js --></main>
-
-  <footer class="footer game-footer">
-    <p><b>Torchlight Infinite · AI Build Studio</b> · propuestas locales de reglas sobre catálogos versionados. No oficial; no calcula DPS. Arte y datos del juego pertenecen a sus propietarios. <button class="footer-link" data-route="sources">Fuentes y licencias</button></p>
-  </footer>
-  <div id="modal-root"></div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Fuente única de verdad autogenerada por scripts/sync_data.py -->
-  <script src="assets/js/data.js?v=4"></script>
-  <script src="assets/js/model.js?v=2"></script>
-  <script src="assets/js/store.js?v=4"></script>
-  <script src="assets/js/assets.js?v=2"></script>
-  <script src="assets/js/designer.js?v=1"></script>
-  <script src="assets/js/inspector.js?v=2"></script>
-  <script src="assets/js/app.js?v=2"></script>
+  <!-- Fuente única de verdad autogenerada por scripts/sync_data.py (contiene TLI_DATA.builds) -->
+  <script src="assets/js/data.js?v=5"></script>
+  <script src="assets/js/guia.js?v=1"></script>
+  <script>window.TLI_GUIA && window.TLI_GUIA.init();</script>
 </body>
 </html>
