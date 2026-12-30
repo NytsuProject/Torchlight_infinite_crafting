@@ -1,0 +1,156 @@
+/* Guia TLI — Rehan Berserker SS14. Estilos guia, no compendium. */
+:root {
+  --bg: #0d1117;
+  --bg-elev: #161b22;
+  --bg-card: #1a2129;
+  --border: #2d3744;
+  --text: #e6edf3;
+  --text-dim: #9aa7b4;
+  --accent: #e0a458;
+  --accent-2: #c97050;
+  --phys: #d4a05a;
+  --good: #5fb97a;
+  --warn: #d4965a;
+  --danger: #c96a6a;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 600px at 70% -10%, #1c2733 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+
+/* Layout */
+.guide-shell { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+.guide-nav {
+  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+  background: var(--bg-elev); border-right: 1px solid var(--border); padding: 20px 16px;
+}
+.guide-nav .brand { font-weight: 800; font-size: 15px; letter-spacing: .3px; margin-bottom: 4px; }
+.guide-nav .brand small { display:block; color: var(--text-dim); font-weight: 500; font-size: 12px; margin-top:2px;}
+.guide-nav ul { list-style: none; padding: 0; margin: 18px 0 0; }
+.guide-nav li { margin: 2px 0; }
+.guide-nav a {
+  display: block; padding: 8px 12px; border-radius: 8px; color: var(--text-dim);
+  text-decoration: none; font-size: 14px; border: 1px solid transparent; transition: .15s;
+}
+.guide-nav a:hover { color: var(--text); background: var(--bg-card); }
+.guide-nav a.active { color: var(--accent); background: rgba(224,164,88,.1); border-color: rgba(224,164,88,.3); }
+.guide-main { padding: 36px 44px 80px; max-width: 980px; }
+
+/* Hero */
+.guide-hero {
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+  background: linear-gradient(135deg, rgba(224,164,88,.10), rgba(201,112,80,.06));
+  margin-bottom: 28px;
+}
+.guide-hero .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 1.5px; font-size: 12px; text-transform: uppercase; }
+.guide-hero h1 { margin: 8px 0 4px; font-size: 30px; }
+.guide-hero .sub { color: var(--text-dim); font-size: 16px; margin-bottom: 18px; }
+.guide-hero .trait {
+  display:inline-flex; align-items:center; gap:8px; background: var(--bg-card);
+  border:1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 13px; margin: 4px 6px 4px 0;
+}
+.guide-hero .trait b { color: var(--accent); }
+
+/* KPI */
+.kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 18px 0 0; }
+.kpi { background: var(--bg-card); border:1px solid var(--border); border-radius: 10px; padding: 14px; }
+.kpi span { display:block; color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.kpi b { font-size: 22px; }
+.kpi small { color: var(--text-dim); font-size: 12px; }
+
+/* Section */
+.section { margin: 40px 0; scroll-margin-top: 20px; }
+.section-head { display:flex; align-items:baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.section-head .num { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: 1px; }
+.section-head h2 { margin: 0; font-size: 23px; }
+.section-head .desc { color: var(--text-dim); font-size: 14px; width: 100%; }
+
+/* Cards */
+.card { background: var(--bg-card); border:1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 17px; }
+.card h4 { margin: 14px 0 6px; font-size: 14px; color: var(--accent); }
+
+/* Skill bar */
+.skill-bar { display: flex; gap: 12px; flex-wrap: wrap; }
+.skill-slot {
+  flex: 1; min-width: 180px; background: var(--bg-elev); border:1px solid var(--border);
+  border-radius: 10px; padding: 14px; border-top: 3px solid var(--accent);
+}
+.skill-slot .lvl { color: var(--accent); font-weight: 700; font-size: 13px; }
+.skill-slot .name { font-weight: 700; font-size: 16px; margin: 2px 0; }
+.skill-slot .role { color: var(--text-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.skill-slot p { margin: 8px 0 0; font-size: 13px; color: var(--text-dim); }
+
+.support-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.support-list li { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 14px; display:flex; justify-content: space-between; gap: 10px; }
+.support-list li:last-child { border-bottom: none; }
+.support-list .nm { font-weight: 600; }
+.support-list .lv { color: var(--accent); font-weight: 700; font-size: 12px; }
+
+/* Talents */
+.talent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.talent-tree { background: var(--bg-card); border:1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.talent-tree h3 { margin: 0 0 4px; font-size: 16px; }
+.talent-tree .pts { color: var(--text-dim); font-size: 12px; margin-bottom: 10px; }
+.talent-core { display:flex; align-items:flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+.talent-core:last-child { border-bottom: none; }
+.talent-core .rank {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(224,164,88,.15);
+  border:1px solid rgba(224,164,88,.4); color: var(--accent); display:flex; align-items:center; justify-content:center; font-weight: 800; font-size: 13px;
+}
+.talent-core .nm { font-weight: 700; font-size: 14px; }
+.talent-core .mods { color: var(--text-dim); font-size: 12px; }
+
+/* Equipment */
+.gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.gear-item { background: var(--bg-card); border:1px solid var(--border); border-radius: var(--radius); padding: 14px; border-left: 3px solid var(--phys); }
+.gear-item.legendary { border-left-color: var(--accent); }
+.gear-item .slot { color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.gear-item .name { font-weight: 700; font-size: 15px; margin: 2px 0; }
+.gear-item .rarity { font-size: 11px; padding: 2px 8px; border-radius: 999px; display:inline-block; margin-bottom: 6px; }
+.rarity-legendary { background: rgba(224,164,88,.15); color: var(--accent); }
+.rarity-rare { background: rgba(120,160,200,.12); color: #8ab4d8; }
+.affix-list { list-style: none; padding: 0; margin: 6px 0; }
+.affix-list li { font-size: 13px; padding: 3px 0; padding-left: 14px; position: relative; color: var(--text); }
+.affix-list li::before { content: "›"; position: absolute; left: 0; color: var(--accent); }
+.craft-box { background: var(--bg-elev); border:1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 12.5px; }
+.craft-box b { color: var(--accent); }
+.craft-box.corr { border-color: rgba(201,112,80,.4); }
+
+/* Systems */
+.sys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.sys-card { background: var(--bg-card); border:1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.sys-card h3 { margin: 0 0 8px; font-size: 15px; }
+.sys-card .item { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.sys-card .item:last-child { border-bottom: none; }
+.sys-card .item b { display:block; }
+.sys-card .item small { color: var(--text-dim); }
+
+/* Progression phases */
+.phase { background: var(--bg-card); border:1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; border-top: 3px solid var(--accent); }
+.phase .tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 700; }
+.phase h3 { margin: 4px 0 6px; font-size: 18px; }
+.phase .obj { color: var(--text-dim); margin-bottom: 12px; font-size: 14px; }
+.phase dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.phase dt { color: var(--accent); font-weight: 700; }
+.phase dd { margin: 0; color: var(--text); }
+
+/* Note */
+.note { background: rgba(224,164,88,.07); border:1px solid rgba(224,164,88,.25); border-radius: 10px; padding: 14px; font-size: 14px; }
+.note b { color: var(--accent); }
+
+.footer { color: var(--text-dim); font-size: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+@media (max-width: 820px) {
+  .guide-shell { grid-template-columns: 1fr; }
+  .guide-nav { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  .kpis { grid-template-columns: repeat(2,1fr); }
+  .guide-main { padding: 24px 18px 60px; }
+}
