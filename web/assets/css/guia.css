@@ -294,3 +294,45 @@ a { color: var(--accent); }
 .rank-pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
 .rank-pill.ranked { background: var(--accent, #c9a0d8); color: #141824; }
 .rank-pill.empty { background: var(--border, #2a3142); color: var(--muted, #8892a8); }
+
+/* === Progress matrix + stage cards (clear progression view) === */
+.prog-matrix-section { background: var(--card, #1a1f2e); border: 1px solid var(--border, #2a3142); border-radius: 12px; padding: 16px; margin-bottom: 22px; }
+.prog-matrix-wrap { overflow-x: auto; }
+.prog-matrix { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 13px; min-width: 640px; }
+.prog-matrix th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted, #8892a8); padding: 4px 6px; text-align: center; }
+.prog-matrix th.corner { text-align: left; }
+.prog-matrix td { text-align: center; padding: 0; }
+.prog-matrix .core-name { text-align: left !important; padding: 4px 8px 4px 0 !important; white-space: nowrap; }
+.prog-matrix .core-name b { display: block; font-weight: 600; }
+.prog-matrix .core-name small { font-size: 10px; color: var(--muted, #8892a8); }
+.prog-matrix .mcell { width: 52px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+.prog-matrix .mcell span { opacity: .95; }
+.prog-matrix .m0 { background: var(--border, #2a3142); color: var(--muted, #8892a8); }
+.prog-matrix .m1 { background: rgba(120,170,230,.25); color: #9ec5ff; }
+.prog-matrix .m2 { background: rgba(150,120,220,.35); color: #c9a0ff; }
+.prog-matrix .m3 { background: var(--accent, #c9a0d8); color: #141824; }
+.matrix-legend { display: flex; gap: 16px; margin-top: 12px; font-size: 12px; color: var(--muted, #8892a8); flex-wrap: wrap; }
+.matrix-legend span { display: flex; align-items: center; gap: 6px; }
+.matrix-legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.matrix-legend i.m0 { background: var(--border, #2a3142); }
+.matrix-legend i.m1 { background: rgba(120,170,230,.5); }
+.matrix-legend i.m2 { background: rgba(150,120,220,.7); }
+.matrix-legend i.m3 { background: var(--accent, #c9a0d8); }
+
+.prog-stages-section { margin-bottom: 22px; }
+.stage-cards { display: flex; flex-direction: column; gap: 12px; }
+.stage-card { background: var(--card, #1a1f2e); border: 1px solid var(--border, #2a3142); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all .15s; }
+.stage-card:hover { border-color: var(--accent, #c9a0d8); }
+.stage-card.active { border-color: var(--accent, #c9a0d8); box-shadow: 0 0 0 1px var(--accent, #c9a0d8); }
+.stage-card-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg, #141824); border-bottom: 1px solid var(--border, #2a3142); flex-wrap: wrap; }
+.stage-lvl { font-weight: 800; font-size: 15px; color: var(--text, #e0e6f0); background: var(--accent, #c9a0d8); color: #141824; padding: 4px 12px; border-radius: 8px; }
+.stage-fase { font-size: 13px; color: var(--muted, #8892a8); font-weight: 600; }
+.stage-pts { margin-left: auto; font-size: 12px; color: var(--muted, #8892a8); font-weight: 600; }
+.stage-card-body { padding: 14px 16px; }
+.inc-list { display: flex; flex-direction: column; gap: 8px; }
+.inc-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--bg, #141824); border-radius: 8px; font-size: 13px; }
+.inc-tree { font-size: 11px; color: var(--muted, #8892a8); background: var(--border, #2a3142); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+.inc-name { font-weight: 600; color: var(--text, #e0e6f0); }
+.inc-pts { margin-left: auto; color: #9ec5ff; font-weight: 700; }
+.inc-rank { color: var(--accent, #c9a0d8); font-weight: 700; font-size: 12px; }
+.stage-card-copy { margin-top: 12px; }
