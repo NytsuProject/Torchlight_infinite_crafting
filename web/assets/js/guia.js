@@ -132,8 +132,30 @@
           : `<circle class="rank-badge empty" cx="22" cy="22" r="10"></circle><text class="rank-text empty" x="22" y="26" text-anchor="middle">0</text>`}
       </g>`;
     }).join("");
-    const maxX = Math.max(620, ...nodes.map(n => positions.get(n.id).x + 45));
-    const maxY = Math.max(390, ...nodes.map(n => positions.get(n.id).y + 50));
+
+    // Core talents como nodos SVG con su rank asignado (puntos visibles en el tablero)
+    const coreList = list(tree.coreTalents);
+    const coreRowY = Math.max(390, ...nodes.map(n => positions.get(n.id).y + 50)) + 70;
+    const coreNodes = coreList.map((core, ci) => {
+      const selected = allocated.get(core.id);
+      const rank = selected ? (Number(selected.points) || 0) : 0;
+      const x = 64 + ci * 92;
+      const label = core.name || core.id;
+      const mods = list(core.mods).join(" · ");
+      return `<g class="talent-node core-node ${selected ? "selected" : ""} type-4" transform="translate(${x},${coreRowY})" role="button" tabindex="0" aria-label="${esc(label)}">
+        <title>${esc(label)} · ${esc(mods)} · ${selected ? "RANK " + rank : "sin puntos"}</title>
+        <circle class="node-outline" r="29"></circle>
+        <circle class="node-disc" r="25"></circle>
+        <text class="node-fallback" text-anchor="middle" y="6">${esc(label.slice(0, 2).toUpperCase())}</text>
+        <text class="node-type-dot" text-anchor="middle" y="-34">◆</text>
+        ${selected ? `<circle class="rank-badge" cx="22" cy="22" r="11"></circle><text class="rank-text" x="22" y="26" text-anchor="middle">${rank}</text>`
+          : `<circle class="rank-badge empty" cx="22" cy="22" r="10"></circle><text class="rank-text empty" x="22" y="26" text-anchor="middle">0</text>`}
+      </g>`;
+    }).join("");
+    const coreDivider = coreList.length ? `<line x1="30" y1="${coreRowY - 30}" x2="${64 + coreList.length * 92}" y2="${coreRowY - 30}" class="talent-link" stroke-dasharray="4 4" opacity="0.5"></line>` : "";
+
+    const maxX = Math.max(620, 64 + coreList.length * 92, ...nodes.map(n => positions.get(n.id).x + 45));
+    const maxY = coreList.length ? coreRowY + 50 : Math.max(390, ...nodes.map(n => positions.get(n.id).y + 50));
     const cores = list(tree.coreTalents).map(core => {
       const selected = allocated.get(core.id);
       return `<div class="core-talent ${selected ? "selected" : ""}">
@@ -143,10 +165,10 @@
       </div>`;
     }).join("");
     return `<div class="talent-board">
-      <div class="talent-board-top"><span>▲ ${esc(tree.name)}</span><span class="count">${nodes.length} nodos · ${list(tree.links).length} conexiones</span></div>
-      <svg class="talent-svg" viewBox="0 0 ${maxX} ${maxY}" role="img" aria-label="Árbol ${esc(tree.name)}">${links}${nodeMarkup}</svg>
+      <div class="talent-board-top"><span>▲ ${esc(tree.name)}</span><span class="count">${nodes.length} nodos · ${list(tree.links).length} conexiones · ${coreList.filter(c => allocated.get(c.id)).length} cores con puntos</span></div>
+      <svg class="talent-svg" viewBox="0 0 ${maxX} ${maxY}" role="img" aria-label="Árbol ${esc(tree.name)}">${links}${nodeMarkup}${coreDivider}${coreNodes}</svg>
       <div class="core-talent-section">
-        <div class="subsection-heading">CORE TALENTS<small>Seleccionados por la propuesta</small></div>
+        <div class="subsection-heading">CORE TALENTS<small>Seleccionados por la propuesta · rank = puntos asignados</small></div>
         <div class="core-talent-grid">${cores || `<p class="muted">No hay core talents registrados.</p>`}</div>
       </div>
     </div>`;
@@ -184,27 +206,54 @@
       boardsHtml;
   }
 
+  // Diseño propio por slot (como el compendium): cada pieza se muestra en su
+  // slot con diseño visual, rareza, afijos, corrosión y crafteo.
+  const SLOT_META = {
+    weapon: { label: "Arma", glyph: "⚔", color: "#e0a458" },
+    offhand: { label: "Arma secundaria", glyph: "🗡", color: "#c97050" },
+    helmet: { label: "Casco", glyph: "🎩", color: "#8ab4d8" },
+    chest: { label: "Armadura", glyph: "🛡", color: "#5fb97a" },
+    gloves: { label: "Guantes", glyph: "🧤", color: "#d4a05a" },
+    boots: { label: "Botas", glyph: "🥾", color: "#b07a5a" },
+    belt: { label: "Cinturón", glyph: "🎽", color: "#9a8a7a" },
+    ring1: { label: "Anillo 1", glyph: "💍", color: "#c9a0d8" },
+    ring2: { label: "Anillo 2", glyph: "💍", color: "#c9a0d8" },
+    amulet: { label: "Colgante", glyph: "📿", color: "#d8c090" }
+  };
   function renderEquipo(b) {
     const items = (b.equipment && b.equipment.items) || {};
-    const slotLabel = { weapon: "Arma", offhand: "Arma secundaria", helmet: "Casco", chest: "Armadura", gloves: "Guantes", boots: "Botas", belt: "Cinturón", ring1: "Anillo 1", ring2: "Anillo 2", amulet: "Colgante" };
     const slots = list(b.equipment && b.equipment.slots);
+    const count = slots.filter(s => items[s]).length;
     el("equipo").innerHTML =
-      `<div class="section-head"><span class="num">03</span><h2>Equipo y crafteo</h2><div class="desc">Cada pieza con afijos, corrosión y crafteo. Los legendarios son el núcleo del daño.</div></div>` +
-      `<div class="gear-grid">` +
+      `<div class="section-head"><span class="num">03</span><h2>Equipo y crafteo</h2><div class="desc">Panel de equipamiento: cada pieza con su diseño propio, rareza, afijos, corrosión y crafteo. Los legendarios son el núcleo del daño.</div></div>` +
+      `<div class="gear-panel">` +
       slots.map(s => {
         const it = items[s];
-        if (!it) return "";
+        const meta = SLOT_META[s] || { label: s, glyph: "⬛", color: "#888" };
+        if (!it) {
+          return `<div class="gear-slot empty">
+            <div class="gear-visual" style="border-color:${meta.color}33"><span style="color:${meta.color}">${meta.glyph}</span></div>
+            <div class="gear-copy"><b>${esc(meta.label)}</b><small>Espacio vacío</small></div>
+          </div>`;
+        }
         const rarity = (it.rarity || "rare").toLowerCase();
         const affixes = list(it.affixes || it.mods);
-        return `<div class="gear-item ${rarity === "legendary" ? "legendary" : ""}">
-          <div class="slot">${esc(slotLabel[s] || s)}</div>
-          <div class="name">${esc(it.name)}</div>
-          <span class="rarity rarity-${rarity}">${esc(it.rarity || "Rare")} · ${esc(it.type || "")}</span>
-          <ul class="affix-list">${affixes.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
-          <div class="craft-box ${it.corrosion ? "corr" : ""}"><b>Crafteo / Corrosión:</b> ${esc(it.crafting || "")}${it.corrosion ? `<br><b>Corrosión:</b> ${esc(it.corrosion)}` : ""}</div>
+        return `<div class="gear-slot filled rarity-${rarity}" style="--slot-color:${meta.color}">
+          <div class="gear-visual rarity-${rarity}" style="border-color:${meta.color}">
+            <span class="gear-glyph">${meta.glyph}</span>
+            <span class="rarity-tag rarity-${rarity}">${esc(it.rarity || "Rare")}</span>
+          </div>
+          <div class="gear-copy">
+            <div class="gear-slot-label">${esc(meta.label)}</div>
+            <b>${esc(it.name)}</b>
+            <small>${esc(it.type || "")} · ${affixes.length} afijos</small>
+            <ul class="affix-list compact">${affixes.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+            <div class="craft-box ${it.corrosion ? "corr" : ""}"><b>Crafteo:</b> ${esc(it.crafting || "")}${it.corrosion ? `<br><b>Corrosión:</b> ${esc(it.corrosion)}` : ""}</div>
+          </div>
         </div>`;
       }).join("") +
-      `</div>`;
+      `</div>` +
+      `<div class="note"><b>Dual wield:</b> Mountain Howling (main) + Varagon's Attack (offhand). Con <b>Joined Force</b> (Bladerunner), el offhand aporta 60% de su daño al main hand. Corrosión <b>Arrogance</b> en ambas armas y en el anillo Stream of Steel para maximizar el daño físico.</div>`;
   }
 
   function renderSystems(b) {
