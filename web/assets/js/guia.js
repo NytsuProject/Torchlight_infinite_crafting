@@ -219,11 +219,48 @@
     const tmap = treesByName();
     const spent = list(trees).reduce((sum, t) => sum + list(t.coreTalents).reduce((s, c) => s + (Number(c.points) || 0), 0), 0);
     const levelingPlan = list(b.talents && b.talents.levelingPlan);
-    const order = [];
+
+    // Mapa final de cores (id -> {tree, name, short}) para encajar el plan
+    const coreMeta = new Map();
     list(trees).forEach(t => list(t.coreTalents).forEach(c => {
-      const rec = tmap[t.name] && tmap[t.name].coreTalents.find(x => x.id === c.nodeId);
-      order.push({ name: c.name, tree: t.name, mods: rec ? list(rec.mods).join(" · ") : "" });
+      const short = String(c.nodeId).split(":core:")[1];
+      coreMeta.set(c.nodeId, { tree: t.name, name: c.name, short });
     }));
+
+    // Order de inversión (leveling order): cores en orden del plan
+    const order = [];
+    if (levelingPlan.length) {
+      levelingPlan[0].cores.forEach(c => {
+        const meta = coreMeta.get(c.id) || { tree: c.tree, name: c.name };
+        order.push(meta);
+      });
+    } else {
+      list(trees).forEach(t => list(t.coreTalents).forEach(c => order.push({ tree: t.name, name: c.name })));
+    }
+
+    // Calcular incrementos por etapa (qué puntos se pongan en cada etapa)
+    let stagesWithIncrements = [];
+    if (levelingPlan.length) {
+      let prev = {};
+      levelingPlan.forEach((p, i) => {
+        const increments = [];
+        p.cores.forEach(c => {
+          const before = prev[c.short] || 0;
+          if (c.rank > before) {
+            increments.push({ tree: c.tree, name: c.name, short: c.short, delta: c.rank - before, rank: c.rank });
+          }
+        });
+        prev = {};
+        p.cores.forEach(c => { prev[c.short] = c.rank; });
+        stagesWithIncrements.push({ plan: p, increments });
+      });
+    }
+
+    // Refresh stageRanks para el tablero SVG
+    if (levelingPlan.length) {
+      stageRanks = {};
+      levelingPlan[state.stage].cores.forEach(c => { stageRanks[c.short] = c.rank; });
+    }
 
     let boardsHtml = "";
     trees.forEach(t => {
@@ -237,60 +274,79 @@
     });
 
     if (levelingPlan.length) {
-      // stage tabs
-      const tabs = levelingPlan.map((p, i) =>
-        `<button class="stage-tab ${i === state.stage ? "active" : ""}" data-stage="${i}">${esc(p.nivel)}<small>+${p.puntosEstaEtapa} pts</small></button>`
-      ).join("");
+      // === MATRIZ DE PROGRESO: filas = cores, columnas = etapas ===
+      const stageCols = levelingPlan.map(p => p.nivel);
+      const matrixRows = levelingPlan[0].cores.map(c => {
+        const cells = levelingPlan.map(p => {
+          const r = (p.cores.find(x => x.short === c.short) || {}).rank || 0;
+          const filled = r; // 0-3
+          const cls = filled === 0 ? "m0" : filled === 1 ? "m1" : filled === 2 ? "m2" : "m3";
+          return `<td class="mcell ${cls}"><span>${filled || "·"}</span></td>`;
+        }).join("");
+        return `<tr><td class="core-name"><b>${esc(c.name)}</b><small>${esc(c.tree)}</small></td>${cells}</tr>`;
+      }).join("");
+      const matrixHead = `<thead><tr><th class="corner">Core talent</th>${stageCols.map(s => `<th>${esc(s)}</th>`).join("")}</tr></thead>`;
 
-      const stage = levelingPlan[state.stage];
-      // lista copiable: cada core con su rank en la etapa
-      const copyLines = stage.cores.filter(c => c.rank > 0).map(c => `${c.tree}: ${c.name} = RANK ${c.rank}`);
-      const copyBlock = copyLines.length
-        ? `<div class="copy-block"><span class="copy-label">📋 COPIAR PROGRESO (${stage.nivel})</span><pre class="copy-pre">${esc(copyLines.join("\n"))}</pre><button class="copy-btn" data-copy="${state.stage}">Copiar</button></div>`
-        : `<p class="muted">Sin puntos asignados en esta etapa.</p>`;
-
-      // tabla compacta de todos los cores con rank de la etapa
-      const tableRows = stage.cores.map(c => `
-        <tr class="${c.rank > 0 ? "ranked" : "dim"}">
-          <td class="nm">${esc(c.name)}</td>
-          <td class="tree-cell">${esc(c.tree)}</td>
-          <td class="rank-cell"><span class="rank-pill ${c.rank > 0 ? "ranked" : "empty"}">${c.rank > 0 ? "RANK " + c.rank : "—"}</span></td>
-        </tr>`).join("");
+      // === TARJETAS POR ETAPA (timeline vertical) ===
+      const stageCards = stagesWithIncrements.map((s, i) => {
+        const p = s.plan;
+        const incHtml = s.increments.length
+          ? s.increments.map(inc => `<div class="inc-item"><span class="inc-tree">${esc(inc.tree)}</span><span class="inc-name">${esc(inc.name)}</span><span class="inc-pts">+${inc.delta} pts</span><span class="inc-rank">→ rank ${inc.rank}</span></div>`).join("")
+          : `<p class="muted">Sin puntos nuevos esta etapa (se mantienen los anteriores).</p>`;
+        // texto copiable de la etapa
+        const copyText = s.increments.length
+          ? s.increments.map(inc => `${inc.tree}: ${inc.name} = RANK ${inc.rank}`).join("\n")
+          : `${p.nivel}: (sin puntos nuevos)`;
+        return `<div class="stage-card ${i === state.stage ? "active" : ""}" data-stage="${i}">
+          <div class="stage-card-head">
+            <span class="stage-lvl">${esc(p.nivel)}</span>
+            <span class="stage-fase">${esc(p.fase)}</span>
+            <span class="stage-pts">+${p.puntosEstaEtapa} pts · acum ${p.puntosAcumulado}</span>
+          </div>
+          <div class="stage-card-body">
+            <div class="inc-list">${incHtml}</div>
+            <div class="stage-card-copy"><button class="copy-btn" data-stage="${i}">📋 Copiar esta etapa</button></div>
+          </div>
+          <pre class="stage-copy-pre" hidden>${esc(copyText)}</pre>
+        </div>`;
+      }).join("");
 
       el("talentos").innerHTML =
-        `<div class="section-head"><span class="num">02</span><h2>Tablero de talentos</h2><div class="desc">${esc(b.talents && b.talents.pointsAvailable)} puntos invertidos · ${spent} en cores. Selecciona una etapa para ver los puntos colocados en ese momento.</div></div>` +
+        `<div class="section-head"><span class="num">02</span><h2>Progreso de talentos — paso a paso</h2><div class="desc">${esc(b.talents && b.talents.pointsAvailable)} puntos disponibles · ${spent} en cores al final. La matriz muestra el RANK de cada core en cada etapa. Las tarjetas indican qué puntos poner en cada nivel. Nada inventado: el último nivel es el build verificado.</div></div>` +
         `<div class="leveling-section" style="margin-bottom:18px">
-          <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">ORDER DE INVERSIÓN (LEVELING ORDER)</div>
+          <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">CREADO EN EL ARBOL (LEVELING ORDER)</div>
           <div class="leveling-order">${order.map((o, i) => `<div class="leveling-step"><span class="n">${i + 1}</span><span>${esc(o.name)}</span></div>${i < order.length - 1 ? `<span class="leveling-arrow">→</span>` : ""}`).join("")}</div>
         </div>` +
-        `<div class="stage-plan">
-          <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">PROGRESIÓN DE PUNTOS POR ETAPA</div>
-          <div class="stage-tabs">${tabs}</div>
-          <div class="stage-detail">
-            <div class="stage-summary"><b>${esc(stage.nivel)}</b> · ${esc(stage.fase)} · +${stage.puntosEstaEtapa} pts esta etapa · ${stage.puntosAcumulado} pts acumulados</div>
-            ${copyBlock}
-            <table class="stage-table"><thead><tr><th>Core talent</th><th>Árbol</th><th>Rank en etapa</th></tr></thead><tbody>${tableRows}</tbody></table>
-          </div>
+        `<div class="prog-matrix-section">
+          <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">MATRIZ DE PROGRESO (rank por etapa)</div>
+          <div class="prog-matrix-wrap"><table class="prog-matrix">${matrixHead}<tbody>${matrixRows}</tbody></table></div>
+          <div class="matrix-legend"><span><i class="m0"></i>sin puntos</span><span><i class="m1"></i>rank 1</span><span><i class="m2"></i>rank 2</span><span><i class="m3"></i>rank 3</span></div>
         </div>` +
+        `<div class="prog-stages-section">
+          <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">PUNTOS POR ETAPA (qué poner en cada nivel)</div>
+          <div class="stage-cards">${stageCards}</div>
+        </div>` +
+        `<div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:22px 0 10px">TABLERO (etapa seleccionada: ${esc(levelingPlan[state.stage].nivel)})</div>` +
         boardsHtml;
 
-      // bind stage tabs
-      Array.from(el("talentos").querySelectorAll(".stage-tab")).forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.stage = Number(btn.getAttribute("data-stage"));
+      // bind: clic en tarjeta -> selecciona etapa
+      Array.from(el("talentos").querySelectorAll(".stage-card")).forEach(card => {
+        card.addEventListener("click", e => {
+          if (e.target.closest(".copy-btn")) return;
+          state.stage = Number(card.getAttribute("data-stage"));
           renderTalents(b, catalog);
         });
       });
-      // bind copy buttons
+      // bind: copy buttons
       Array.from(el("talentos").querySelectorAll(".copy-btn")).forEach(btn => {
         btn.addEventListener("click", () => {
-          const i = Number(btn.getAttribute("data-copy"));
-          const lines = levelingPlan[i].cores.filter(c => c.rank > 0).map(c => `${c.tree}: ${c.name} = RANK ${c.rank}`);
-          const text = lines.join("\n");
+          const i = Number(btn.getAttribute("data-stage"));
+          const inc = stagesWithIncrements[i].increments;
+          const text = inc.length ? inc.map(x => `${x.tree}: ${x.name} = RANK ${x.rank}`).join("\n") : `${stagesWithIncrements[i].plan.nivel}: (sin puntos nuevos)`;
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(() => { btn.textContent = "¡Copiado!"; setTimeout(() => btn.textContent = "Copiar", 1200); });
+            navigator.clipboard.writeText(text).then(() => { btn.textContent = "✓ Copiado"; setTimeout(() => btn.textContent = "📋 Copiar esta etapa", 1200); });
           } else {
-            const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); btn.textContent = "¡Copiado!"; setTimeout(() => btn.textContent = "Copiar", 1200); } catch(e){} document.body.removeChild(ta); }
+            const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); btn.textContent = "✓ Copiado"; setTimeout(() => btn.textContent = "📋 Copiar esta etapa", 1200); } catch(e){} document.body.removeChild(ta); }
         });
       });
     } else {
