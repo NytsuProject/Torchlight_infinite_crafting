@@ -191,6 +191,7 @@ a { color: var(--accent); }
 .talent-board .rank-text { fill: #3b250e; font-size: 12px; font-weight: 900; pointer-events: none; }
 .talent-board .rank-text.empty { fill: #6a4b22; }
 .talent-board .node-fallback { fill: #ffe4a5; font-size: 9px; font-weight: 700; }
+.talent-board .core-node-img { pointer-events: none; }
 .talent-board .core-talent-section {
   position: relative; z-index: 1; border-top: 1px solid rgba(255,224,159,.45);
   background: rgba(20,25,29,.95); padding: 14px;
@@ -252,6 +253,7 @@ a { color: var(--accent); }
   position: relative;
 }
 .gear-visual .gear-glyph { font-size: 26px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.gear-visual .gear-icon { width: 42px; height: 42px; object-fit: contain; }
 .gear-visual.rarity-legendary { background: linear-gradient(135deg, rgba(224,164,88,.18), rgba(201,112,80,.08)); }
 .gear-visual.rarity-rare { background: linear-gradient(135deg, rgba(90,138,184,.16), rgba(0,0,0,.2)); }
 .rarity-tag {

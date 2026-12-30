@@ -15,16 +15,44 @@
     return String(n);
   }
 
-  // Catálogo cargado bajo demanda (web/assets/data/lab_catalog.json)
+  // Catálogo + assets cargado bajo demanda (web/assets/data/*)
   let CATALOG = null;
   let CATALOG_LOADED = false;
   let CATALOG_ERROR = null;
+  let ASSET_REGISTRY = null;
+
+  function fetchJson(url) {
+    return fetch(url).then(r => { if (!r.ok) throw new Error(url + " no disponible"); return r.json(); });
+  }
+
   function loadCatalog() {
     if (CATALOG_LOADED) return Promise.resolve(CATALOG);
-    return fetch("assets/data/lab_catalog.json")
-      .then(r => { if (!r.ok) throw new Error("catálogo no disponible"); return r.json(); })
-      .then(d => { CATALOG = d; CATALOG_LOADED = true; return d; })
-      .catch(e => { CATALOG_ERROR = e.message; CATALOG_LOADED = true; return null; });
+    return Promise.all([
+      fetchJson("assets/data/lab_catalog.json"),
+      fetchJson("assets/data/asset_manifest.json").catch(() => ({})),
+      fetchJson("assets/data/reference_assets.json").catch(() => ({}))
+    ]).then(([cat, manifest, refAssets]) => {
+      CATALOG = cat;
+      // AssetRegistry: catalogo + manifesto + iconos legacy + reference assets
+      if (window.TLI_Assets && window.TLI_Assets.AssetRegistry) {
+        ASSET_REGISTRY = new window.TLI_Assets.AssetRegistry(cat, manifest, {}, refAssets);
+      }
+      CATALOG_LOADED = true;
+      return cat;
+    }).catch(e => { CATALOG_ERROR = e.message; CATALOG_LOADED = true; return null; });
+  }
+
+  // Resuelve el icono original del juego para un item de equipo
+  function itemIcon(item) {
+    if (!ASSET_REGISTRY) return null;
+    const rec = ASSET_REGISTRY.resolveItem(item);
+    return rec && rec.src ? rec.src : null;
+  }
+  // Resuelve icono de core talent
+  function coreIcon(core, tree) {
+    if (!ASSET_REGISTRY) return null;
+    const rec = ASSET_REGISTRY.resolveTalent(core, tree);
+    return rec && rec.src ? rec.src : null;
   }
   function treesByName() {
     const map = {};
@@ -142,11 +170,12 @@
       const x = 64 + ci * 92;
       const label = core.name || core.id;
       const mods = list(core.mods).join(" · ");
+      const coreImg = coreIcon(core, tree);
       return `<g class="talent-node core-node ${selected ? "selected" : ""} type-4" transform="translate(${x},${coreRowY})" role="button" tabindex="0" aria-label="${esc(label)}">
         <title>${esc(label)} · ${esc(mods)} · ${selected ? "RANK " + rank : "sin puntos"}</title>
         <circle class="node-outline" r="29"></circle>
         <circle class="node-disc" r="25"></circle>
-        <text class="node-fallback" text-anchor="middle" y="6">${esc(label.slice(0, 2).toUpperCase())}</text>
+        ${coreImg ? `<image class="core-node-img" href="${esc(coreImg)}" x="-21" y="-21" width="42" height="42" preserveAspectRatio="xMidYMid meet"></image>` : `<text class="node-fallback" text-anchor="middle" y="6">${esc(label.slice(0, 2).toUpperCase())}</text>`}
         <text class="node-type-dot" text-anchor="middle" y="-34">◆</text>
         ${selected ? `<circle class="rank-badge" cx="22" cy="22" r="11"></circle><text class="rank-text" x="22" y="26" text-anchor="middle">${rank}</text>`
           : `<circle class="rank-badge empty" cx="22" cy="22" r="10"></circle><text class="rank-text empty" x="22" y="26" text-anchor="middle">0</text>`}
@@ -238,9 +267,10 @@
         }
         const rarity = (it.rarity || "rare").toLowerCase();
         const affixes = list(it.affixes || it.mods);
+        const icon = itemIcon(it);
         return `<div class="gear-slot filled rarity-${rarity}" style="--slot-color:${meta.color}">
           <div class="gear-visual rarity-${rarity}" style="border-color:${meta.color}">
-            <span class="gear-glyph">${meta.glyph}</span>
+            ${icon ? `<img class="gear-icon" src="${esc(icon)}" alt="${esc(it.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="gear-glyph" style="display:none">${meta.glyph}</span>` : `<span class="gear-glyph">${meta.glyph}</span>`}
             <span class="rarity-tag rarity-${rarity}">${esc(it.rarity || "Rare")}</span>
           </div>
           <div class="gear-copy">
