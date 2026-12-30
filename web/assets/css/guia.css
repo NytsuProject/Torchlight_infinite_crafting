@@ -212,6 +212,10 @@ a { color: var(--accent); }
 .talent-board .core-talent b { display: block; font-size: 13px; }
 .talent-board .core-talent small { display: block; color: #a79d8b; font-size: 10px; }
 .talent-board .core-talent .core-state { color: #f7d47e; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.talent-board .talent-node.core-node .node-outline { stroke: #f5d6ff; stroke-width: 3; }
+.talent-board .talent-node.core-node .node-disc { fill: #4a2b52; stroke: #d6a8ff; stroke-width: 2; }
+.talent-board .talent-node.core-node.selected .node-outline { stroke: #fff4c4; stroke-width: 4; filter: drop-shadow(0 0 7px #d6a8ff); }
+.talent-board .talent-node.core-node.selected .node-disc { fill: #6a3b7a; stroke: #fff0b0; }
 .talent-board .node-info {
   position: relative; z-index: 1; padding: 10px 14px; background: rgba(20,25,29,.92);
   border-top: 1px solid rgba(255,224,159,.25); font-size: 12px; color: #ffe9b8; min-height: 40px;
@@ -226,3 +230,40 @@ a { color: var(--accent); }
 }
 .leveling-step .n { width: 22px; height: 22px; border-radius: 50%; background: rgba(224,164,88,.15); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
 .leveling-arrow { color: var(--text-dim); }
+
+/* ===== Panel de equipo con diseño propio por slot ===== */
+.gear-panel {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.gear-slot {
+  display: flex; gap: 12px; align-items: stretch;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; position: relative; overflow: hidden;
+  border-left: 3px solid var(--slot-color, var(--accent));
+}
+.gear-slot.filled.rarity-legendary { border-left-color: var(--accent); box-shadow: 0 0 0 1px rgba(224,164,88,.15) inset; }
+.gear-slot.filled.rarity-rare { border-left-color: #5a8ab8; }
+.gear-slot.empty { opacity: .55; border-style: dashed; }
+.gear-visual {
+  flex: none; width: 56px; height: 56px; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255,255,255,.04), rgba(0,0,0,.2));
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.gear-visual .gear-glyph { font-size: 26px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.gear-visual.rarity-legendary { background: linear-gradient(135deg, rgba(224,164,88,.18), rgba(201,112,80,.08)); }
+.gear-visual.rarity-rare { background: linear-gradient(135deg, rgba(90,138,184,.16), rgba(0,0,0,.2)); }
+.rarity-tag {
+  position: absolute; bottom: 3px; right: 3px; font-size: 9px; font-weight: 800;
+  padding: 1px 5px; border-radius: 4px; text-transform: uppercase; letter-spacing: .5px;
+}
+.rarity-tag.rarity-legendary { background: rgba(224,164,88,.85); color: #2a1a08; }
+.rarity-tag.rarity-rare { background: rgba(90,138,184,.85); color: #0a1a28; }
+.gear-copy { flex: 1; min-width: 0; }
+.gear-slot-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--slot-color, var(--accent)); font-weight: 700; }
+.gear-copy b { display: block; font-size: 15px; margin: 1px 0; }
+.gear-copy small { color: var(--text-dim); font-size: 11px; }
+.affix-list.compact { margin: 6px 0; }
+.affix-list.compact li { font-size: 12px; padding: 2px 0 2px 12px; }
+.gear-slot .craft-box { margin-top: 6px; font-size: 11.5px; }
