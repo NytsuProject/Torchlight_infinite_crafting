@@ -1,4 +1,4 @@
-// Guia TLI — Rehan Berserker SS14. Renderizador de guia (no compendium).
+// Guia TLI — Rehan Berserker SS14. Renderizador de guia (diseño tablero talentos SVG).
 (function () {
   "use strict";
   function el(id) { return document.getElementById(id); }
@@ -15,14 +15,32 @@
     return String(n);
   }
 
+  // Catálogo cargado bajo demanda (web/assets/data/lab_catalog.json)
+  let CATALOG = null;
+  let CATALOG_LOADED = false;
+  let CATALOG_ERROR = null;
+  function loadCatalog() {
+    if (CATALOG_LOADED) return Promise.resolve(CATALOG);
+    return fetch("assets/data/lab_catalog.json")
+      .then(r => { if (!r.ok) throw new Error("catálogo no disponible"); return r.json(); })
+      .then(d => { CATALOG = d; CATALOG_LOADED = true; return d; })
+      .catch(e => { CATALOG_ERROR = e.message; CATALOG_LOADED = true; return null; });
+  }
+  function treesByName() {
+    const map = {};
+    if (CATALOG && CATALOG.talentTrees) {
+      CATALOG.talentTrees.forEach(t => { map[t.name] = t; map[t.id] = t; });
+    }
+    return map;
+  }
+
   function build() {
     const data = window.TLI_DATA || {};
     const builds = list(data.builds && data.builds.builds);
-    const b = builds.find(x => x.id === "rehan_berserker_ss14_guia") || builds[builds.length - 1] || null;
-    if (!b) return null;
-    return b;
+    return builds.find(x => x.id === "rehan_berserker_ss14_guia") || builds[builds.length - 1] || null;
   }
 
+  // ===== Nav =====
   function renderNav(b) {
     const items = [
       ["resumen", "Resumen"],
@@ -79,24 +97,91 @@
       `<div class="note"><b>Cadena de soportes del Berserking Blade:</b> Added Physical Damage (daño fijo físico), Multistrike (repeticiones), Berserking Blade: Decimate + Rampage (daño por cast), Critical Strike Rating Increase (crit). Con Seething Silhouette, el espíritu de Rehan lanza Berserking Blade contigo → el daño por cast se duplica.</div>`;
   }
 
-  function renderTalents(b) {
+  // ===== Tablero de talentos SVG (replica del diseño anterior / TLI Compendium) =====
+  function talentBoard(tree, treeState, build) {
+    const nodes = list(tree.nodes);
+    // estado: nodes + coreTalents seleccionados
+    const stateNodes = [...list(treeState && treeState.nodes), ...list(treeState && treeState.coreTalents)];
+    const allocated = new Map(stateNodes.map(n => [n.nodeId || n.id, n]));
+    const positions = new Map(nodes.map((node, index) => {
+      const col = node.col == null ? index % 7 : Number(node.col);
+      const row = node.row == null ? Math.floor(index / 7) : Number(node.row);
+      return [node.id, { x: 64 + col * 88, y: 54 + row * 78 }];
+    }));
+    const links = list(tree.links).map(link => {
+      const from = positions.get(link.from); const to = positions.get(link.to);
+      if (!from || !to) return "";
+      const active = allocated.has(link.from) && allocated.has(link.to);
+      return `<line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" class="talent-link ${active ? "active" : ""}"></line>`;
+    }).join("");
+    const nodeMarkup = nodes.map(node => {
+      const position = positions.get(node.id);
+      const selected = allocated.get(node.id);
+      const rank = selected ? (Number(selected.points) || 0) : 0;
+      const typeDot = node.type === 4 ? "◆" : node.type === 3 ? "●" : "·";
+      const label = node.name || node.id;
+      const mods = list(node.mods).join(" · ");
+      // nodo: outline + disc + inicial/fallback + rank badge
+      return `<g class="talent-node ${selected ? "selected" : ""} type-${esc(node.type || "micro")}" transform="translate(${position.x},${position.y})" role="button" tabindex="0" aria-label="${esc(label)}">
+        <title>${esc(label)} · ${esc(mods)}</title>
+        <circle class="node-outline" r="29"></circle>
+        <circle class="node-disc" r="25"></circle>
+        <text class="node-fallback" text-anchor="middle" y="6">${esc(label.slice(0, 3).toUpperCase())}</text>
+        <text class="node-type-dot" text-anchor="middle" y="-34">${typeDot}</text>
+        ${selected ? `<circle class="rank-badge" cx="22" cy="22" r="11"></circle><text class="rank-text" x="22" y="26" text-anchor="middle">${rank}</text>`
+          : `<circle class="rank-badge empty" cx="22" cy="22" r="10"></circle><text class="rank-text empty" x="22" y="26" text-anchor="middle">0</text>`}
+      </g>`;
+    }).join("");
+    const maxX = Math.max(620, ...nodes.map(n => positions.get(n.id).x + 45));
+    const maxY = Math.max(390, ...nodes.map(n => positions.get(n.id).y + 50));
+    const cores = list(tree.coreTalents).map(core => {
+      const selected = allocated.get(core.id);
+      return `<div class="core-talent ${selected ? "selected" : ""}">
+        <div class="core-icon">${esc(core.name.slice(0, 2).toUpperCase())}</div>
+        <span><b>${esc(core.name)}</b><small>Req. ${esc(core.requiredPoints == null ? "—" : core.requiredPoints)} pts</small></span>
+        <span class="core-state">${selected ? `RANK ${esc(selected.points || 1)}` : "DISPONIBLE"}</span>
+      </div>`;
+    }).join("");
+    return `<div class="talent-board">
+      <div class="talent-board-top"><span>▲ ${esc(tree.name)}</span><span class="count">${nodes.length} nodos · ${list(tree.links).length} conexiones</span></div>
+      <svg class="talent-svg" viewBox="0 0 ${maxX} ${maxY}" role="img" aria-label="Árbol ${esc(tree.name)}">${links}${nodeMarkup}</svg>
+      <div class="core-talent-section">
+        <div class="subsection-heading">CORE TALENTS<small>Seleccionados por la propuesta</small></div>
+        <div class="core-talent-grid">${cores || `<p class="muted">No hay core talents registrados.</p>`}</div>
+      </div>
+    </div>`;
+  }
+
+  function renderTalents(b, catalog) {
     const trees = list(b.talents && b.talents.trees);
+    const tmap = treesByName();
+    const spent = list(trees).reduce((sum, t) => sum + list(t.coreTalents).reduce((s, c) => s + (Number(c.points) || 0), 0), 0);
+    // Leveling order: core talents en orden de inversión
+    const order = [];
+    list(trees).forEach(t => list(t.coreTalents).forEach(c => {
+      const rec = tmap[t.name] && tmap[t.name].coreTalents.find(x => x.id === c.nodeId);
+      order.push({ name: c.name, tree: t.name, mods: rec ? list(rec.mods).join(" · ") : "" });
+    }));
+
+    let boardsHtml = "";
+    trees.forEach(t => {
+      const rec = tmap[t.name];
+      if (rec) {
+        boardsHtml += talentBoard(rec, t, b);
+      } else {
+        // fallback: tabla de cores si no hay catálogo
+        boardsHtml += `<div class="card"><h3>${esc(t.name)}</h3><p class="muted">Catálogo de árbol no disponible para renderizar el tablero.</p>
+          <ul class="support-list">${list(t.coreTalents).map(c => `<li><span class="nm">${esc(c.name)}</span><span class="lv">RANK ${esc(c.points)}</span></li>`).join("")}</ul></div>`;
+      }
+    });
+
     el("talentos").innerHTML =
-      `<div class="section-head"><span class="num">02</span><h2>Talentos</h2><div class="desc">${esc(b.talents && b.talents.pointsAvailable)} puntos. Los cores marcan la filosofía del build. Pónlos en este orden.</div></div>` +
-      `<div class="talent-grid">` +
-      trees.map(t => {
-        const cores = list(t.coreTalents);
-        return `<div class="talent-tree">
-          <h3>${esc(t.name)}</h3>
-          <div class="pts">${esc(t.points)} puntos invertidos</div>
-          ${cores.map(c => `<div class="talent-core">
-            <div class="rank">${esc(c.points)}</div>
-            <div><div class="nm">${esc(c.name || c.nodeId)}</div><div class="mods">${esc(c.config || c.mods || "")}</div></div>
-          </div>`).join("")}
-        </div>`;
-      }).join("") +
-      `</div>` +
-      `<div class="note"><b>Orden de inversión:</b> 1) Bladerunner → <b>Joined Force</b> (dual wield, offhand 60%). 2) Goddess of Hunting → <b>Rushed</b> (+dmg tras mover). 3) Ronin → <b>Falling Leaves</b> (+Attack Damage) y <b>Tradeoff</b> (+Melee Damage dual wield).</div>`;
+      `<div class="section-head"><span class="num">02</span><h2>Tablero de talentos</h2><div class="desc">${esc(b.talents && b.talents.pointsAvailable)} puntos invertidos · ${spent} en cores. Nodos, conexiones y ranks como en el juego.</div></div>` +
+      `<div class="leveling-section" style="margin-bottom:18px">
+        <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">ORDER DE INVERSIÓN (LEVELING ORDER)</div>
+        <div class="leveling-order">${order.map((o, i) => `<div class="leveling-step"><span class="n">${i + 1}</span><span>${esc(o.name)}</span></div>${i < order.length - 1 ? `<span class="leveling-arrow">→</span>` : ""}`).join("")}</div>
+      </div>` +
+      boardsHtml;
   }
 
   function renderEquipo(b) {
@@ -125,12 +210,12 @@
   function renderSystems(b) {
     const sys = b.systems || {};
     const blocks = [
-      ["Pactspirits", sys.pactspirits, "mascotas"],
-      ["Divinity Slates", sys.divinitySlates, "slates"],
-      ["Kismets", sys.kismets, "kismets"],
-      ["Hero Memories", sys.memories, "memories"],
-      ["Followers", sys.followers, "follower"],
-      ["Curses", sys.curses, "curse"]
+      ["Pactspirits", sys.pactspirits],
+      ["Divinity Slates", sys.divinitySlates],
+      ["Kismets", sys.kismets],
+      ["Hero Memories", sys.memories],
+      ["Followers", sys.followers],
+      ["Curses", sys.curses]
     ];
     el("sistemas").innerHTML =
       `<div class="section-head"><span class="num">04</span><h2>Mascotas y sistemas</h2><div class="desc">Pactspirits, slates, kismets, memorias, follower y curses que conforman el build.</div></div>` +
@@ -181,11 +266,11 @@
       `<div class="footer">Código de referencia MIT · Datos y arte del juego pertenecen a sus respectivos propietarios. Build orientada a SS14 Tartarus (season actual).</div>`;
   }
 
-  function render(b) {
+  function render(b, catalog) {
     renderNav(b);
     renderHero(b);
     renderSkills(b);
-    renderTalents(b);
+    renderTalents(b, catalog);
     renderEquipo(b);
     renderSystems(b);
     renderProgreso(b);
@@ -195,18 +280,20 @@
   function init() {
     const b = build();
     if (!b) { el("root").innerHTML = "<p>No se encontró la build Rehan Berserker en los datos.</p>"; return; }
-    render(b);
-    // scroll spy
-    const links = Array.from(document.querySelectorAll("[data-nav]"));
-    const sections = ["resumen","skills","talentos","equipo","sistemas","progreso","datos"].map(id => el(id)).filter(Boolean);
-    function onScroll() {
-      const y = window.scrollY + 120;
-      let active = sections[0];
-      for (const s of sections) { if (s.offsetTop <= y) active = s; }
-      links.forEach(l => l.classList.toggle("active", l.getAttribute("data-nav") === (active && active.id)));
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    loadCatalog().then(cat => {
+      render(b, cat);
+      // scroll spy
+      const links = Array.from(document.querySelectorAll("[data-nav]"));
+      const sections = ["resumen","skills","talentos","equipo","sistemas","progreso","datos"].map(id => el(id)).filter(Boolean);
+      function onScroll() {
+        const y = window.scrollY + 120;
+        let active = sections[0];
+        for (const s of sections) { if (s.offsetTop <= y) active = s; }
+        links.forEach(l => l.classList.toggle("active", l.getAttribute("data-nav") === (active && active.id)));
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    });
   }
 
   window.TLI_GUIA = { init };
