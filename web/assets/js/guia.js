@@ -15,6 +15,11 @@
     return String(n);
   }
 
+  // Estado de UI
+  const state = { stage: 0 };
+  // stageRanks: mapa shortId -> rank para la etapa seleccionada (refresco en render)
+  let stageRanks = {};
+
   // Catálogo + assets cargado bajo demanda (web/assets/data/*)
   let CATALOG = null;
   let CATALOG_LOADED = false;
@@ -126,7 +131,7 @@
   }
 
   // ===== Tablero de talentos SVG (replica del diseño anterior / TLI Compendium) =====
-  function talentBoard(tree, treeState, build) {
+  function talentBoard(tree, treeState, build, stageRanks) {
     const nodes = list(tree.nodes);
     // estado: nodes + coreTalents seleccionados
     const stateNodes = [...list(treeState && treeState.nodes), ...list(treeState && treeState.coreTalents)];
@@ -165,8 +170,11 @@
     const coreList = list(tree.coreTalents);
     const coreRowY = Math.max(390, ...nodes.map(n => positions.get(n.id).y + 50)) + 70;
     const coreNodes = coreList.map((core, ci) => {
-      const selected = allocated.get(core.id);
-      const rank = selected ? (Number(selected.points) || 0) : 0;
+      const allocatedNow = allocated.get(core.id);
+      // rank de la etapa seleccionada (si existe en stageRanks) o el final del build
+      const short = String(core.id).split(":core:")[1];
+      const rank = (stageRanks && stageRanks[short] != null) ? Number(stageRanks[short]) : (allocatedNow ? (Number(allocatedNow.points) || 0) : 0);
+      const selected = allocatedNow || (rank > 0);
       const x = 64 + ci * 92;
       const label = core.name || core.id;
       const mods = list(core.mods).join(" · ");
@@ -186,15 +194,18 @@
     const maxX = Math.max(620, 64 + coreList.length * 92, ...nodes.map(n => positions.get(n.id).x + 45));
     const maxY = coreList.length ? coreRowY + 50 : Math.max(390, ...nodes.map(n => positions.get(n.id).y + 50));
     const cores = list(tree.coreTalents).map(core => {
-      const selected = allocated.get(core.id);
-      return `<div class="core-talent ${selected ? "selected" : ""}">
+      const allocatedNow = allocated.get(core.id);
+      const short = String(core.id).split(":core:")[1];
+      const rank = (stageRanks && stageRanks[short] != null) ? Number(stageRanks[short]) : (allocatedNow ? (Number(allocatedNow.points) || 0) : 0);
+      const on = rank > 0;
+      return `<div class="core-talent ${on ? "selected" : ""}">
         <div class="core-icon">${esc(core.name.slice(0, 2).toUpperCase())}</div>
         <span><b>${esc(core.name)}</b><small>Req. ${esc(core.requiredPoints == null ? "—" : core.requiredPoints)} pts</small></span>
-        <span class="core-state">${selected ? `RANK ${esc(selected.points || 1)}` : "DISPONIBLE"}</span>
+        <span class="core-state">${on ? `RANK ${esc(rank)}` : "DISPONIBLE"}</span>
       </div>`;
     }).join("");
     return `<div class="talent-board">
-      <div class="talent-board-top"><span>▲ ${esc(tree.name)}</span><span class="count">${nodes.length} nodos · ${list(tree.links).length} conexiones · ${coreList.filter(c => allocated.get(c.id)).length} cores con puntos</span></div>
+      <div class="talent-board-top"><span>▲ ${esc(tree.name)}</span><span class="count">${nodes.length} nodos · ${list(tree.links).length} conexiones · ${coreList.filter(c => (stageRanks && stageRanks[String(c.id).split(":core:")[1]] != null ? Number(stageRanks[String(c.id).split(":core:")[1]]) : (allocated.get(c.id) ? Number(allocated.get(c.id).points) : 0)) > 0).length} cores con puntos</span></div>
       <svg class="talent-svg" viewBox="0 0 ${maxX} ${maxY}" role="img" aria-label="Árbol ${esc(tree.name)}">${links}${nodeMarkup}${coreDivider}${coreNodes}</svg>
       <div class="core-talent-section">
         <div class="subsection-heading">CORE TALENTS<small>Seleccionados por la propuesta · rank = puntos asignados</small></div>
@@ -207,7 +218,7 @@
     const trees = list(b.talents && b.talents.trees);
     const tmap = treesByName();
     const spent = list(trees).reduce((sum, t) => sum + list(t.coreTalents).reduce((s, c) => s + (Number(c.points) || 0), 0), 0);
-    // Leveling order: core talents en orden de inversión
+    const levelingPlan = list(b.talents && b.talents.levelingPlan);
     const order = [];
     list(trees).forEach(t => list(t.coreTalents).forEach(c => {
       const rec = tmap[t.name] && tmap[t.name].coreTalents.find(x => x.id === c.nodeId);
@@ -218,21 +229,78 @@
     trees.forEach(t => {
       const rec = tmap[t.name];
       if (rec) {
-        boardsHtml += talentBoard(rec, t, b);
+        boardsHtml += talentBoard(rec, t, b, stageRanks);
       } else {
-        // fallback: tabla de cores si no hay catálogo
         boardsHtml += `<div class="card"><h3>${esc(t.name)}</h3><p class="muted">Catálogo de árbol no disponible para renderizar el tablero.</p>
           <ul class="support-list">${list(t.coreTalents).map(c => `<li><span class="nm">${esc(c.name)}</span><span class="lv">RANK ${esc(c.points)}</span></li>`).join("")}</ul></div>`;
       }
     });
 
-    el("talentos").innerHTML =
-      `<div class="section-head"><span class="num">02</span><h2>Tablero de talentos</h2><div class="desc">${esc(b.talents && b.talents.pointsAvailable)} puntos invertidos · ${spent} en cores. Nodos, conexiones y ranks como en el juego.</div></div>` +
-      `<div class="leveling-section" style="margin-bottom:18px">
-        <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">ORDER DE INVERSIÓN (LEVELING ORDER)</div>
-        <div class="leveling-order">${order.map((o, i) => `<div class="leveling-step"><span class="n">${i + 1}</span><span>${esc(o.name)}</span></div>${i < order.length - 1 ? `<span class="leveling-arrow">→</span>` : ""}`).join("")}</div>
-      </div>` +
-      boardsHtml;
+    if (levelingPlan.length) {
+      // stage tabs
+      const tabs = levelingPlan.map((p, i) =>
+        `<button class="stage-tab ${i === state.stage ? "active" : ""}" data-stage="${i}">${esc(p.nivel)}<small>+${p.puntosEstaEtapa} pts</small></button>`
+      ).join("");
+
+      const stage = levelingPlan[state.stage];
+      // lista copiable: cada core con su rank en la etapa
+      const copyLines = stage.cores.filter(c => c.rank > 0).map(c => `${c.tree}: ${c.name} = RANK ${c.rank}`);
+      const copyBlock = copyLines.length
+        ? `<div class="copy-block"><span class="copy-label">📋 COPIAR PROGRESO (${stage.nivel})</span><pre class="copy-pre">${esc(copyLines.join("\n"))}</pre><button class="copy-btn" data-copy="${state.stage}">Copiar</button></div>`
+        : `<p class="muted">Sin puntos asignados en esta etapa.</p>`;
+
+      // tabla compacta de todos los cores con rank de la etapa
+      const tableRows = stage.cores.map(c => `
+        <tr class="${c.rank > 0 ? "ranked" : "dim"}">
+          <td class="nm">${esc(c.name)}</td>
+          <td class="tree-cell">${esc(c.tree)}</td>
+          <td class="rank-cell"><span class="rank-pill ${c.rank > 0 ? "ranked" : "empty"}">${c.rank > 0 ? "RANK " + c.rank : "—"}</span></td>
+        </tr>`).join("");
+
+      el("talentos").innerHTML =
+        `<div class="section-head"><span class="num">02</span><h2>Tablero de talentos</h2><div class="desc">${esc(b.talents && b.talents.pointsAvailable)} puntos invertidos · ${spent} en cores. Selecciona una etapa para ver los puntos colocados en ese momento.</div></div>` +
+        `<div class="leveling-section" style="margin-bottom:18px">
+          <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">ORDER DE INVERSIÓN (LEVELING ORDER)</div>
+          <div class="leveling-order">${order.map((o, i) => `<div class="leveling-step"><span class="n">${i + 1}</span><span>${esc(o.name)}</span></div>${i < order.length - 1 ? `<span class="leveling-arrow">→</span>` : ""}`).join("")}</div>
+        </div>` +
+        `<div class="stage-plan">
+          <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">PROGRESIÓN DE PUNTOS POR ETAPA</div>
+          <div class="stage-tabs">${tabs}</div>
+          <div class="stage-detail">
+            <div class="stage-summary"><b>${esc(stage.nivel)}</b> · ${esc(stage.fase)} · +${stage.puntosEstaEtapa} pts esta etapa · ${stage.puntosAcumulado} pts acumulados</div>
+            ${copyBlock}
+            <table class="stage-table"><thead><tr><th>Core talent</th><th>Árbol</th><th>Rank en etapa</th></tr></thead><tbody>${tableRows}</tbody></table>
+          </div>
+        </div>` +
+        boardsHtml;
+
+      // bind stage tabs
+      Array.from(el("talentos").querySelectorAll(".stage-tab")).forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.stage = Number(btn.getAttribute("data-stage"));
+          renderTalents(b, catalog);
+        });
+      });
+      // bind copy buttons
+      Array.from(el("talentos").querySelectorAll(".copy-btn")).forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy"));
+          const lines = levelingPlan[i].cores.filter(c => c.rank > 0).map(c => `${c.tree}: ${c.name} = RANK ${c.rank}`);
+          const text = lines.join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => { btn.textContent = "¡Copiado!"; setTimeout(() => btn.textContent = "Copiar", 1200); });
+          } else {
+            const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); btn.textContent = "¡Copiado!"; setTimeout(() => btn.textContent = "Copiar", 1200); } catch(e){} document.body.removeChild(ta); }
+        });
+      });
+    } else {
+      el("talentos").innerHTML =
+        `<div class="section-head"><span class="num">02</span><h2>Tablero de talentos</h2><div class="desc">${esc(b.talents && b.talents.pointsAvailable)} puntos invertidos · ${spent} en cores.</div></div>` +
+        `<div class="leveling-section" style="margin-bottom:18px">
+          <div class="subsection-heading" style="color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">ORDER DE INVERSIÓN (LEVELING ORDER)</div>
+          <div class="leveling-order">${order.map((o, i) => `<div class="leveling-step"><span class="n">${i + 1}</span><span>${esc(o.name)}</span></div>${i < order.length - 1 ? `<span class="leveling-arrow">→</span>` : ""}`).join("")}</div>
+        </div>` + boardsHtml;
+    }
   }
 
   // Diseño propio por slot (como el compendium): cada pieza se muestra en su
@@ -349,6 +417,12 @@
     renderNav(b);
     renderHero(b);
     renderSkills(b);
+    // stageRanks: shortId -> rank de la etapa seleccionada (para que el tablero muestre esa etapa)
+    const lp = list(b.talents && b.talents.levelingPlan);
+    if (lp.length) {
+      stageRanks = {};
+      lp[state.stage].cores.forEach(c => { stageRanks[c.short] = c.rank; });
+    }
     renderTalents(b, catalog);
     renderEquipo(b);
     renderSystems(b);

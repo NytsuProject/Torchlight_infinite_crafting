@@ -1262,7 +1262,561 @@
             ]
           }
         ],
-        "unmapped": []
+        "unmapped": [],
+        "levelingPlan": [
+          {
+            "fase": "League Start",
+            "nivel": "Lvl 1-20",
+            "puntosEstaEtapa": 4,
+            "puntosAcumulado": 4,
+            "cores": [
+              {
+                "id": "Bladerunner:core:joined_force",
+                "short": "joined_force",
+                "tree": "Bladerunner",
+                "name": "Joined Force",
+                "rank": 1
+              },
+              {
+                "id": "Bladerunner:core:quick_advancement",
+                "short": "quick_advancement",
+                "tree": "Bladerunner",
+                "name": "Quick Advancement",
+                "rank": 0
+              },
+              {
+                "id": "Bladerunner:core:preemptive_strike",
+                "short": "preemptive_strike",
+                "tree": "Bladerunner",
+                "name": "Preemptive Strike",
+                "rank": 0
+              },
+              {
+                "id": "Bladerunner:core:waiting_attack",
+                "short": "waiting_attack",
+                "tree": "Bladerunner",
+                "name": "Waiting Attack",
+                "rank": 0
+              },
+              {
+                "id": "Goddess_of_Hunting:core:rushed",
+                "short": "rushed",
+                "tree": "Goddess of Hunting",
+                "name": "Rushed",
+                "rank": 1
+              },
+              {
+                "id": "Goddess_of_Hunting:core:perception",
+                "short": "perception",
+                "tree": "Goddess of Hunting",
+                "name": "Perception",
+                "rank": 0
+              },
+              {
+                "id": "Goddess_of_Hunting:core:steady_accumulation",
+                "short": "steady_accumulation",
+                "tree": "Goddess of Hunting",
+                "name": "Steady Accumulation",
+                "rank": 0
+              },
+              {
+                "id": "Goddess_of_Hunting:core:third_times_a_charm",
+                "short": "third_times_a_charm",
+                "tree": "Goddess of Hunting",
+                "name": "Third time's a charm",
+                "rank": 0
+              },
+              {
+                "id": "Ronin:core:falling_leaves",
+                "short": "falling_leaves",
+                "tree": "Ronin",
+                "name": "Falling Leaves",
+                "rank": 1
+              },
+              {
+                "id": "Ronin:core:tradeoff",
+                "short": "tradeoff",
+                "tree": "Ronin",
+                "name": "Tradeoff",
+                "rank": 1
+              },
+              {
+                "id": "Ronin:core:endless_fervor",
+                "short": "endless_fervor",
+                "tree": "Ronin",
+                "name": "Endless Fervor",
+                "rank": 0
+              },
+              {
+                "id": "Ronin:core:centralize",
+                "short": "centralize",
+                "tree": "Ronin",
+                "name": "Centralize",
+                "rank": 0
+              }
+            ]
+          },
+          {
+            "fase": "Consolidar daño",
+            "nivel": "Lvl 20-40",
+            "puntosEstaEtapa": 6,
+            "puntosAcumulado": 10,
+            "cores": [
+              {
+                "id": "Bladerunner:core:joined_force",
+                "short": "joined_force",
+                "tree": "Bladerunner",
+                "name": "Joined Force",
+                "rank": 2
+              },
+              {
+                "id": "Bladerunner:core:quick_advancement",
+                "short": "quick_advancement",
+                "tree": "Bladerunner",
+                "name": "Quick Advancement",
+                "rank": 1
+              },
+              {
+                "id": "Bladerunner:core:preemptive_strike",
+                "short": "preemptive_strike",
+                "tree": "Bladerunner",
+                "name": "Preemptive Strike",
+                "rank": 1
+              },
+              {
+                "id": "Bladerunner:core:waiting_attack",
+                "short": "waiting_attack",
+                "tree": "Bladerunner",
+                "name": "Waiting Attack",
+                "rank": 0
+              },
+              {
+                "id": "Goddess_of_Hunting:core:rushed",
+                "short": "rushed",
+                "tree": "Goddess of Hunting",
+                "name": "Rushed",
+                "rank": 2
+              },
+              {
+                "id": "Goddess_of_Hunting:core:perception",
+                "short": "perception",
+                "tree": "Goddess of Hunting",
+                "name": "Perception",
+                "rank": 0
+              },
+              {
+                "id": "Goddess_of_Hunting:core:steady_accumulation",
+                "short": "steady_accumulation",
+                "tree": "Goddess of Hunting",
+                "name": "Steady Accumulation",
+                "rank": 0
+              },
+              {
+                "id": "Goddess_of_Hunting:core:third_times_a_charm",
+                "short": "third_times_a_charm",
+                "tree": "Goddess of Hunting",
+                "name": "Third time's a charm",
+                "rank": 0
+              },
+              {
+                "id": "Ronin:core:falling_leaves",
+                "short": "falling_leaves",
+                "tree": "Ronin",
+                "name": "Falling Leaves",
+                "rank": 2
+              },
+              {
+                "id": "Ronin:core:tradeoff",
+                "short": "tradeoff",
+                "tree": "Ronin",
+                "name": "Tradeoff",
+                "rank": 2
+              },
+              {
+                "id": "Ronin:core:endless_fervor",
+                "short": "endless_fervor",
+                "tree": "Ronin",
+                "name": "Endless Fervor",
+                "rank": 0
+              },
+              {
+                "id": "Ronin:core:centralize",
+                "short": "centralize",
+                "tree": "Ronin",
+                "name": "Centralize",
+                "rank": 0
+              }
+            ]
+          },
+          {
+            "fase": "Abrir el árbol",
+            "nivel": "Lvl 40-60",
+            "puntosEstaEtapa": 9,
+            "puntosAcumulado": 19,
+            "cores": [
+              {
+                "id": "Bladerunner:core:joined_force",
+                "short": "joined_force",
+                "tree": "Bladerunner",
+                "name": "Joined Force",
+                "rank": 3
+              },
+              {
+                "id": "Bladerunner:core:quick_advancement",
+                "short": "quick_advancement",
+                "tree": "Bladerunner",
+                "name": "Quick Advancement",
+                "rank": 1
+              },
+              {
+                "id": "Bladerunner:core:preemptive_strike",
+                "short": "preemptive_strike",
+                "tree": "Bladerunner",
+                "name": "Preemptive Strike",
+                "rank": 1
+              },
+              {
+                "id": "Bladerunner:core:waiting_attack",
+                "short": "waiting_attack",
+                "tree": "Bladerunner",
+                "name": "Waiting Attack",
+                "rank": 0
+              },
+              {
+                "id": "Goddess_of_Hunting:core:rushed",
+                "short": "rushed",
+                "tree": "Goddess of Hunting",
+                "name": "Rushed",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:perception",
+                "short": "perception",
+                "tree": "Goddess of Hunting",
+                "name": "Perception",
+                "rank": 1
+              },
+              {
+                "id": "Goddess_of_Hunting:core:steady_accumulation",
+                "short": "steady_accumulation",
+                "tree": "Goddess of Hunting",
+                "name": "Steady Accumulation",
+                "rank": 1
+              },
+              {
+                "id": "Goddess_of_Hunting:core:third_times_a_charm",
+                "short": "third_times_a_charm",
+                "tree": "Goddess of Hunting",
+                "name": "Third time's a charm",
+                "rank": 1
+              },
+              {
+                "id": "Ronin:core:falling_leaves",
+                "short": "falling_leaves",
+                "tree": "Ronin",
+                "name": "Falling Leaves",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:tradeoff",
+                "short": "tradeoff",
+                "tree": "Ronin",
+                "name": "Tradeoff",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:endless_fervor",
+                "short": "endless_fervor",
+                "tree": "Ronin",
+                "name": "Endless Fervor",
+                "rank": 1
+              },
+              {
+                "id": "Ronin:core:centralize",
+                "short": "centralize",
+                "tree": "Ronin",
+                "name": "Centralize",
+                "rank": 1
+              }
+            ]
+          },
+          {
+            "fase": "Transición T4-T6",
+            "nivel": "Lvl 60-80",
+            "puntosEstaEtapa": 8,
+            "puntosAcumulado": 27,
+            "cores": [
+              {
+                "id": "Bladerunner:core:joined_force",
+                "short": "joined_force",
+                "tree": "Bladerunner",
+                "name": "Joined Force",
+                "rank": 3
+              },
+              {
+                "id": "Bladerunner:core:quick_advancement",
+                "short": "quick_advancement",
+                "tree": "Bladerunner",
+                "name": "Quick Advancement",
+                "rank": 2
+              },
+              {
+                "id": "Bladerunner:core:preemptive_strike",
+                "short": "preemptive_strike",
+                "tree": "Bladerunner",
+                "name": "Preemptive Strike",
+                "rank": 2
+              },
+              {
+                "id": "Bladerunner:core:waiting_attack",
+                "short": "waiting_attack",
+                "tree": "Bladerunner",
+                "name": "Waiting Attack",
+                "rank": 1
+              },
+              {
+                "id": "Goddess_of_Hunting:core:rushed",
+                "short": "rushed",
+                "tree": "Goddess of Hunting",
+                "name": "Rushed",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:perception",
+                "short": "perception",
+                "tree": "Goddess of Hunting",
+                "name": "Perception",
+                "rank": 2
+              },
+              {
+                "id": "Goddess_of_Hunting:core:steady_accumulation",
+                "short": "steady_accumulation",
+                "tree": "Goddess of Hunting",
+                "name": "Steady Accumulation",
+                "rank": 2
+              },
+              {
+                "id": "Goddess_of_Hunting:core:third_times_a_charm",
+                "short": "third_times_a_charm",
+                "tree": "Goddess of Hunting",
+                "name": "Third time's a charm",
+                "rank": 2
+              },
+              {
+                "id": "Ronin:core:falling_leaves",
+                "short": "falling_leaves",
+                "tree": "Ronin",
+                "name": "Falling Leaves",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:tradeoff",
+                "short": "tradeoff",
+                "tree": "Ronin",
+                "name": "Tradeoff",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:endless_fervor",
+                "short": "endless_fervor",
+                "tree": "Ronin",
+                "name": "Endless Fervor",
+                "rank": 2
+              },
+              {
+                "id": "Ronin:core:centralize",
+                "short": "centralize",
+                "tree": "Ronin",
+                "name": "Centralize",
+                "rank": 2
+              }
+            ]
+          },
+          {
+            "fase": "Mid Endgame T7-T8",
+            "nivel": "Lvl 80-90",
+            "puntosEstaEtapa": 8,
+            "puntosAcumulado": 35,
+            "cores": [
+              {
+                "id": "Bladerunner:core:joined_force",
+                "short": "joined_force",
+                "tree": "Bladerunner",
+                "name": "Joined Force",
+                "rank": 3
+              },
+              {
+                "id": "Bladerunner:core:quick_advancement",
+                "short": "quick_advancement",
+                "tree": "Bladerunner",
+                "name": "Quick Advancement",
+                "rank": 3
+              },
+              {
+                "id": "Bladerunner:core:preemptive_strike",
+                "short": "preemptive_strike",
+                "tree": "Bladerunner",
+                "name": "Preemptive Strike",
+                "rank": 3
+              },
+              {
+                "id": "Bladerunner:core:waiting_attack",
+                "short": "waiting_attack",
+                "tree": "Bladerunner",
+                "name": "Waiting Attack",
+                "rank": 2
+              },
+              {
+                "id": "Goddess_of_Hunting:core:rushed",
+                "short": "rushed",
+                "tree": "Goddess of Hunting",
+                "name": "Rushed",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:perception",
+                "short": "perception",
+                "tree": "Goddess of Hunting",
+                "name": "Perception",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:steady_accumulation",
+                "short": "steady_accumulation",
+                "tree": "Goddess of Hunting",
+                "name": "Steady Accumulation",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:third_times_a_charm",
+                "short": "third_times_a_charm",
+                "tree": "Goddess of Hunting",
+                "name": "Third time's a charm",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:falling_leaves",
+                "short": "falling_leaves",
+                "tree": "Ronin",
+                "name": "Falling Leaves",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:tradeoff",
+                "short": "tradeoff",
+                "tree": "Ronin",
+                "name": "Tradeoff",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:endless_fervor",
+                "short": "endless_fervor",
+                "tree": "Ronin",
+                "name": "Endless Fervor",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:centralize",
+                "short": "centralize",
+                "tree": "Ronin",
+                "name": "Centralize",
+                "rank": 3
+              }
+            ]
+          },
+          {
+            "fase": "Full Endgame / Profound",
+            "nivel": "Lvl 90-100+",
+            "puntosEstaEtapa": 1,
+            "puntosAcumulado": 36,
+            "cores": [
+              {
+                "id": "Bladerunner:core:joined_force",
+                "short": "joined_force",
+                "tree": "Bladerunner",
+                "name": "Joined Force",
+                "rank": 3
+              },
+              {
+                "id": "Bladerunner:core:quick_advancement",
+                "short": "quick_advancement",
+                "tree": "Bladerunner",
+                "name": "Quick Advancement",
+                "rank": 3
+              },
+              {
+                "id": "Bladerunner:core:preemptive_strike",
+                "short": "preemptive_strike",
+                "tree": "Bladerunner",
+                "name": "Preemptive Strike",
+                "rank": 3
+              },
+              {
+                "id": "Bladerunner:core:waiting_attack",
+                "short": "waiting_attack",
+                "tree": "Bladerunner",
+                "name": "Waiting Attack",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:rushed",
+                "short": "rushed",
+                "tree": "Goddess of Hunting",
+                "name": "Rushed",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:perception",
+                "short": "perception",
+                "tree": "Goddess of Hunting",
+                "name": "Perception",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:steady_accumulation",
+                "short": "steady_accumulation",
+                "tree": "Goddess of Hunting",
+                "name": "Steady Accumulation",
+                "rank": 3
+              },
+              {
+                "id": "Goddess_of_Hunting:core:third_times_a_charm",
+                "short": "third_times_a_charm",
+                "tree": "Goddess of Hunting",
+                "name": "Third time's a charm",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:falling_leaves",
+                "short": "falling_leaves",
+                "tree": "Ronin",
+                "name": "Falling Leaves",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:tradeoff",
+                "short": "tradeoff",
+                "tree": "Ronin",
+                "name": "Tradeoff",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:endless_fervor",
+                "short": "endless_fervor",
+                "tree": "Ronin",
+                "name": "Endless Fervor",
+                "rank": 3
+              },
+              {
+                "id": "Ronin:core:centralize",
+                "short": "centralize",
+                "tree": "Ronin",
+                "name": "Centralize",
+                "rank": 3
+              }
+            ]
+          }
+        ]
       },
       "equipment": {
         "slots": [
